@@ -3,27 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mantesalva | The Flame-Assembled Brioche Burger</title>
+  <title>Mann té Salva Restaurant | The Taste From Skies</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=El+Messiri:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
+    :root {
+      --brand-gold: #D5B36A;
+      --brand-gold-light: #E8CF96;
+      --brand-gold-dark: #A68542;
+    }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Montserrat', sans-serif;
       background-color: #080605;
       overflow-x: hidden;
     }
-    .serif-title {
-      font-family: 'Playfair Display', serif;
+    .font-wordmark {
+      font-family: 'El Messiri', sans-serif;
+    }
+    .font-restaurant {
+      font-family: 'Cinzel', serif;
+    }
+    .font-tagline {
+      font-family: 'Montserrat', sans-serif;
     }
     .espresso-bg {
       background: radial-gradient(circle at 75% 50%, #1a100a 0%, #080605 70%);
     }
     .glow-orange {
       filter: blur(60px);
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(234, 88, 12, 0.05) 60%, transparent 100%);
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(213, 179, 106, 0.08) 60%, transparent 100%);
     }
     .plate-container {
       perspective: 1200px;
@@ -32,7 +43,7 @@
       transform: rotateX(58deg);
       box-shadow: 0 40px 70px rgba(0, 0, 0, 0.9), 
                   inset 0 0 30px rgba(0, 0, 0, 0.8),
-                  0 -5px 25px rgba(234, 88, 12, 0.15);
+                  0 -5px 25px rgba(213, 179, 106, 0.18);
       background: radial-gradient(ellipse at center, #242220 0%, #141312 60%, #0d0c0c 100%);
     }
     .flame-particle {
@@ -64,50 +75,102 @@
 
       <main class="relative w-full max-w-[1920px] mx-auto h-screen flex z-10">
 
-        <section class="w-[38%] min-w-[360px] p-10 lg:p-16 flex flex-col justify-between border-r border-stone-800/40 bg-gradient-to-r from-black/60 to-transparent backdrop-blur-sm z-20">
+        <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity & Blueprint -->
+        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between border-r border-[#D5B36A]/20 bg-gradient-to-r from-black/75 to-transparent backdrop-blur-sm z-20">
           
-          <div class="space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full text-xs font-semibold tracking-wider text-amber-400 uppercase">
-              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-              Mantesalva • Flame-Crafted
+          <!-- Custom SVG Logo Lockup matching Mann té Salva -->
+          <div class="space-y-3">
+            <div class="w-full max-w-[340px]">
+              <svg viewBox="0 0 460 280" class="w-full h-auto drop-shadow-[0_6px_24px_rgba(213,179,106,0.18)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Top Crown & Rosette Medallion -->
+                <path d="M214 26C214 22 219 21 221 25C223 28 227 27 230 16C233 27 237 28 239 25C241 21 246 22 246 26C246 29 242 31 239 29M221 29C218 31 214 29 214 26" stroke="#D5B36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="230" cy="74" r="42" stroke="#D5B36A" stroke-width="2.2"/>
+                <circle cx="230" cy="74" r="36" fill="#D5B36A"/>
+                <!-- Geometric Arabesque Star Petals -->
+                <g stroke="#080605" stroke-width="1.8" fill="none">
+                  <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66"/>
+                  <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66" transform="rotate(45 230 74)"/>
+                  <circle cx="230" cy="74" r="11" fill="#D5B36A" stroke="#080605" stroke-width="1.8"/>
+                  <circle cx="230" cy="74" r="4"/>
+                </g>
+
+                <!-- Left & Right Scroll Flourishes beside Medallion -->
+                <path d="M90 112H184" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M180 112C155 112 142 100 142 84C142 71 152 63 163 65C172 67 176 76 171 83C167 89 159 89 156 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M148 112C132 112 122 105 122 97C122 92 126 89 130 91C133 93 133 97 130 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+
+                <path d="M276 112H370" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M280 112C305 112 318 100 318 84C318 71 308 63 297 65C288 67 284 76 289 83C293 89 301 89 304 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M312 112C328 112 338 105 338 97C338 92 334 89 330 91C327 93 327 97 330 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Wordmark: mann [té] salva -->
+                <text x="196" y="166" text-anchor="end" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">mann</text>
+                <!-- Double dots under n's -->
+                <circle cx="144" cy="176" r="2.6" fill="#F5F0E6"/>
+                <circle cx="153" cy="176" r="2.6" fill="#F5F0E6"/>
+                <circle cx="177" cy="176" r="2.6" fill="#F5F0E6"/>
+                <circle cx="186" cy="176" r="2.6" fill="#F5F0E6"/>
+
+                <!-- Gold Medallion "té" -->
+                <circle cx="223" cy="154" r="19" fill="#D5B36A"/>
+                <text x="223" y="161" text-anchor="middle" fill="#080605" font-family="'El Messiri', sans-serif" font-weight="700" font-size="22">té</text>
+
+                <text x="252" y="166" text-anchor="start" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">salva</text>
+                <!-- Double dots under s -->
+                <circle cx="261" cy="176" r="2.6" fill="#F5F0E6"/>
+                <circle cx="270" cy="176" r="2.6" fill="#F5F0E6"/>
+
+                <!-- Lower Ornamental Divider -->
+                <path d="M95 196H365" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M95 196C95 206 104 212 112 208C117 205 117 199 112 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M365 196C365 206 356 212 348 208C343 205 343 199 348 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- RESTAURANT & THE TASTE FROM SKIES -->
+                <text x="230" y="234" text-anchor="middle" fill="#F5F0E6" font-family="'Cinzel', serif" font-weight="700" font-size="23" letter-spacing="7">RESTAURANT</text>
+                <text x="230" y="255" text-anchor="middle" fill="#D5B36A" font-family="'Montserrat', sans-serif" font-weight="500" font-size="11.5" letter-spacing="3.5">THE TASTE FROM SKIES</text>
+                <line x1="205" y1="268" x2="255" y2="268" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
             </div>
-            <h1 class="serif-title text-4xl lg:text-5xl font-extrabold text-stone-50 tracking-tight leading-tight pt-1">
-              MANTESALVA<br/>
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">BRIOCHE FLAME</span>
+
+            <h1 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6] tracking-wide pt-1">
+              Brioche Flame <span class="text-[#D5B36A]">Signature</span>
             </h1>
-            <p class="text-stone-400 text-sm lg:text-base leading-relaxed max-w-sm">
+            <p class="font-tagline text-stone-400 text-xs lg:text-sm leading-relaxed max-w-sm">
               Eight layers of precision-grilled ingredients, hovering in suspended heat above a forged charcoal hearth.
             </p>
-            <div class="flex items-center gap-2.5 pt-2 text-xs text-amber-400/90 font-medium">
+            <div class="flex items-center gap-2.5 pt-1 text-xs text-[#D5B36A] font-medium tracking-wide">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
               <span id="scroll-hint">Scroll down to assemble the burger</span>
             </div>
           </div>
 
-          <div class="space-y-2.5">
-            <span class="text-[10px] uppercase tracking-widest text-stone-500 font-bold block">Build Blueprint</span>
-            <div class="space-y-2 text-xs">
-              <div id="tracker-8" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Layer 8: Top Brioche Bun</div>
+          <!-- Ingredient Layer Tracker -->
+          <div class="space-y-2">
+            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Build Blueprint</span>
+            <div class="space-y-1.5 text-xs font-tagline">
+              <div id="tracker-8" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Layer 8: Top Brioche Bun</div>
               <div id="tracker-7" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-green-500"></span> Layer 7: Ruffled Lettuce</div>
               <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-red-500"></span> Layer 6: Ripe Tomato (2 slices)</div>
               <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Layer 5: Red Onion Rings (3)</div>
               <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-700"></span> Layer 4: Smoky Bacon (2 strips)</div>
               <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Layer 3: Melted Cheese Slice</div>
               <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-900"></span> Layer 2: Fire-Grilled Beef Patty</div>
-              <div id="tracker-1" class="flex items-center gap-2.5 text-stone-200 font-semibold"><span class="w-2 h-2 rounded-full bg-amber-600"></span> Layer 1: Bottom Brioche Bun</div>
+              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Layer 1: Bottom Brioche Bun</div>
             </div>
           </div>
 
-          <div class="space-y-3">
-            <button class="w-full py-4 px-6 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-stone-950 font-extrabold text-sm uppercase tracking-wider rounded-xl transition duration-300 transform active:scale-98 shadow-xl shadow-orange-500/20 flex items-center justify-center gap-2">
+          <!-- Primary Call To Action -->
+          <div class="space-y-2.5">
+            <button class="font-restaurant w-full py-3.5 px-6 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] hover:brightness-110 text-stone-950 font-bold text-xs lg:text-sm uppercase tracking-[0.18em] rounded-xl transition duration-300 transform active:scale-98 shadow-xl shadow-[#D5B36A]/20 flex items-center justify-center gap-2">
               Order Flame-Grilled Burger
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
             </button>
-            <p class="text-[11px] text-stone-500 text-center">Crafted fresh on order • Local firewood grilling</p>
+            <p class="font-tagline text-[10px] tracking-[0.15em] uppercase text-stone-500 text-center">Mann té Salva • The Taste From Skies</p>
           </div>
 
         </section>
 
+        <!-- RIGHT 62% COLUMN: Cinematic Burger Stage -->
         <section class="w-[62%] relative flex items-center justify-center h-screen select-none overflow-hidden">
           
           <div class="relative w-full h-full flex flex-col justify-end items-center pb-[8%]">
@@ -258,7 +321,7 @@
 
               <!-- FIXED CHARCOAL PLATE CENTERED DIRECTLY UNDER BURGER -->
               <div class="plate-container absolute bottom-0 left-1/2 -translate-x-1/2 w-[540px] h-[180px] flex items-center justify-center pointer-events-none z-0">
-                <div class="charcoal-plate w-full h-full rounded-[50%] border-t border-stone-700/50"></div>
+                <div class="charcoal-plate w-full h-full rounded-[50%] border-t border-[#D5B36A]/30"></div>
               </div>
 
             </div>
@@ -353,7 +416,7 @@
 
     function updateTrackers(t) {
       const checkActive = (minTime) => {
-        return t >= minTime ? 'text-amber-400 font-bold' : 'text-stone-400 font-normal';
+        return t >= minTime ? 'text-[#D5B36A] font-semibold' : 'text-stone-400 font-normal';
       };
       trackers[2].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.1)}`;
       trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.1)}`;
@@ -435,9 +498,9 @@
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(249, 115, 22, ${this.alpha})`;
+        ctx.fillStyle = `rgba(213, 179, 106, ${this.alpha})`;
         ctx.shadowBlur = 6;
-        ctx.shadowColor = '#f97316';
+        ctx.shadowColor = '#D5B36A';
         ctx.fill();
       }
     }
