@@ -1,33 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mann té Salva Restaurant | The Taste From Skies</title>
+  <title>Mann té Salva Restaurant | The Taste From Skies — Sopore</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=El+Messiri:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=El+Messiri:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --brand-gold: #D5B36A;
       --brand-gold-light: #E8CF96;
+      --brand-dark: #070605;
+      --brand-surface: #0F0D0B;
     }
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: #030303;
+      background-color: var(--brand-dark);
+      color: #F5F0E6;
       overflow-x: hidden;
     }
     .font-wordmark { font-family: 'El Messiri', sans-serif; }
-    .font-restaurant { font-family: 'Cinzel', serif; }
-    .font-tagline { font-family: 'Montserrat', sans-serif; }
+    .font-serif-luxury { font-family: 'Cinzel', serif; }
+    .font-sans-clean { font-family: 'Montserrat', sans-serif; }
 
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DFA8 0%, #D5B36A 50%, #A9823A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-border {
+      border-color: rgba(213, 179, 106, 0.22);
+    }
+    .glass-nav {
+      background: rgba(7, 6, 5, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(213, 179, 106, 0.16);
+    }
     .flame-particle {
       position: absolute;
       bottom: 12%;
       border-radius: 50% 50% 20% 20%;
-      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.55) 40%, rgba(253, 224, 71, 0.75) 100%);
+      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.5) 40%, rgba(253, 224, 71, 0.7) 100%);
       filter: blur(4px);
       mix-blend-mode: screen;
       animation: riseFlame var(--duration) ease-in-out infinite alternate;
@@ -35,158 +51,496 @@
     }
     @keyframes riseFlame {
       0% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--opacity); }
-      100% { transform: translateY(-65px) scale(0.55) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
+      100% { transform: translateY(-60px) scale(0.55) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
     }
   </style>
 </head>
-<body class="bg-[#030303] text-stone-100 relative">
+<body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black">
 
-  <div id="scroll-track" class="relative h-[420vh] w-full">
+  <!-- STICKY TOP NAVIGATION -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <!-- Brand Crest & Wordmark -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <svg viewBox="0 0 100 100" class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="44" stroke="#D5B36A" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="37" fill="#D5B36A"/>
+          <g stroke="#070605" stroke-width="2" fill="none">
+            <polygon points="50,18 59,41 82,50 59,59 50,82 41,59 18,50 41,41"/>
+            <polygon points="50,18 59,41 82,50 59,59 50,82 41,59 18,50 41,41" transform="rotate(45 50 50)"/>
+            <circle cx="50" cy="50" r="11" fill="#D5B36A" stroke="#070605" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="leading-none">
+          <div class="font-wordmark text-xl lg:text-2xl font-bold tracking-wide text-[#F5F0E6]">
+            mann <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D5B36A] text-[#070605] text-xs font-bold align-middle mx-0.5">té</span> salva
+          </div>
+          <span class="font-serif-luxury text-[9px] tracking-[0.32em] text-[#D5B36A] uppercase block mt-1">Restaurant</span>
+        </div>
+      </a>
 
-    <div class="sticky top-0 h-screen w-full overflow-hidden bg-[#030303]">
+      <!-- Desktop Menu Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.18em] text-stone-300">
+        <a href="#home" class="hover:text-[#D5B36A] transition-colors">Home</a>
+        <a href="#about" class="hover:text-[#D5B36A] transition-colors">About Us</a>
+        <a href="#menu" class="hover:text-[#D5B36A] transition-colors">Menu</a>
+        <a href="#ambiance" class="hover:text-[#D5B36A] transition-colors">Experience</a>
+        <a href="#testimonials" class="hover:text-[#D5B36A] transition-colors">Testimonials</a>
+        <a href="#contact" class="hover:text-[#D5B36A] transition-colors">Contact</a>
+      </nav>
 
-      <!-- FULL-BLEED REAL PHOTOGRAPH STAGE (Right-Aligned Composition) -->
-      <div class="absolute inset-0 flex items-center justify-end pointer-events-none z-0">
-        <div class="relative w-full h-full flex items-center justify-center">
+      <!-- Reservation CTA -->
+      <div class="flex items-center gap-3">
+        <button onclick="openReservationModal()" class="font-serif-luxury px-5 py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold uppercase tracking-[0.2em] rounded transition-all duration-300">
+          Reservation
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: SCROLL-DRIVEN REAL BURGER HERO -->
+  <section id="home" class="relative">
+    <div id="scroll-track" class="relative h-[340vh] w-full">
+      <div class="sticky top-0 h-screen w-full overflow-hidden bg-[#030303]">
+
+        <!-- Real Photograph Canvas -->
+        <div class="absolute inset-0 flex items-center justify-end pointer-events-none z-0">
           <canvas id="burger-canvas" class="w-full h-full object-cover"></canvas>
+        </div>
+
+        <!-- Left Readability Vignette -->
+        <div class="absolute inset-y-0 left-0 w-full md:w-[52%] bg-gradient-to-r from-[#030303] via-[#030303]/92 to-transparent pointer-events-none z-10"></div>
+        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
+
+        <!-- Ambient Embers & Subtle Plate Flames -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-10">
+          <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-60"></canvas>
+          <div id="flame-left" class="hidden md:block absolute bottom-[11%] left-[44%] w-[120px] h-[110px] opacity-75"></div>
+          <div id="flame-right" class="hidden md:block absolute bottom-[11%] right-[4%] w-[120px] h-[110px] opacity-75"></div>
+        </div>
+
+        <!-- Hero Content Overlay -->
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-10 h-screen flex items-center z-20 pt-16">
+          <div class="w-full md:w-[48%] space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D5B36A]/30 bg-[#D5B36A]/10">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D5B36A] animate-pulse"></span>
+              <span class="font-serif-luxury text-[11px] tracking-[0.25em] uppercase text-[#E8CF96]">Mann té Salva • Sopore</span>
+            </div>
+
+            <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+              The Taste <br/>
+              <span class="gold-gradient-text">From Skies</span>
+            </h1>
+
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-md font-light">
+              Experience culinary bliss as we bring you <strong class="text-[#E8CF96] font-medium">The Taste From Skies</strong> — a divine fusion of flavors inspired by an ancient blessing, crafted fresh in Sopore.
+            </p>
+
+            <!-- Live Scroll Assembly Pill -->
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-stone-300">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#D5B36A" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
+              <span id="scroll-hint">Scroll down to assemble our Signature Flame Burger</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/20 hover:brightness-110 transition">
+                Book a Table
+              </button>
+              <a href="#menu" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition">
+                Explore Menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DISCOVER CULINARY EXCELLENCE & OUR STORY -->
+  <section id="about" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto border-t gold-border">
+    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- Left Column: Headline & Pillars -->
+      <div class="lg:col-span-5 space-y-6">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Our Heritage &amp; Story</span>
+        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold leading-snug">
+          Discover Culinary Excellence at <span class="gold-gradient-text">Mann té Salva</span>
+        </h2>
+        <p class="text-stone-400 text-sm leading-relaxed">
+          <em>"Crafting Culinary Dreams, One Plate at a Time."</em> Indulge in a symphony of flavors and a celebration of artistry that transcends mere dining. We fuse passion with authentic ingredients to pay homage to tradition while embracing innovation.
+        </p>
+
+        <!-- 3 Brand Pillars -->
+        <div class="space-y-4 pt-4">
+          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
+            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">Savoring Tradition, Embracing Innovation</h3>
+            <p class="text-xs text-stone-400 mt-1 leading-relaxed">A harmonious blend of timeless Kashmiri &amp; Mughlai flavors with modern culinary artistry.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
+            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">From Our Kitchen to Your Heart</h3>
+            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Every dish is a crafted expression of passion, precision, and pure delight.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
+            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">Epicurean Symphony</h3>
+            <p class="text-xs text-stone-400 mt-1 leading-relaxed">An orchestration of exquisite tastes where every bite tells a tale of culinary brilliance.</p>
+          </div>
         </div>
       </div>
 
-      <!-- Subtle Dark Gradient Vignette on Left 40% for Crisp Logo & Text Legibility -->
-      <div class="absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#030303] via-[#030303]/92 to-transparent pointer-events-none z-10"></div>
+      <!-- Right Column: The Story of Man o Salwa & Values -->
+      <div class="lg:col-span-7 space-y-8 bg-[#0F0D0B] p-8 lg:p-12 rounded-2xl border gold-border relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-[#D5B36A]/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-10 bg-[#D5B36A]"></span>
+            <span class="font-serif-luxury text-xs uppercase tracking-[0.25em] text-[#D5B36A]">The Meaning Behind Our Name</span>
+          </div>
+          <h3 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6]">
+            The Blessing of <span class="text-[#D5B36A]">Man-o-Salwa</span>
+          </h3>
+          <p class="text-stone-300 text-sm leading-relaxed">
+            <strong>Man-o-Salwa</strong> was a heavenly meal gifted to Bani Israel during the time of Prophet Musa (AS) when they requested sustenance to fulfill their hunger. <em>Al-Mann</em> — a sweet, honey-like drizzle descending from the skies onto trees and rocks — and <em>Al-Salwa</em> — tender roasted quail — stood as a timeless symbol of divine nourishment and gratitude.
+          </p>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            At <strong class="text-[#F5F0E6]">Mann té Salva</strong>, hospitality is an <em>amanah</em> (sacred trust). Our team is guided by honesty, discipline, and excellence — striving to serve every guest with dignity, sincerity, and care so that every meal carries warmth and <em>barakah</em>.
+          </p>
+        </div>
 
-      <!-- Ambient Embers & Subtle Plate Rim Flames -->
-      <div class="absolute inset-0 pointer-events-none overflow-hidden z-10">
-        <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-65"></canvas>
-        <div id="flame-left" class="absolute bottom-[11%] left-[44%] w-[130px] h-[120px] opacity-80"></div>
-        <div id="flame-right" class="absolute bottom-[11%] right-[4%] w-[130px] h-[120px] opacity-80"></div>
+        <!-- Quick Stats / Highlights -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t gold-border text-center">
+          <div>
+            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">100%</div>
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Freshly Prepared</div>
+          </div>
+          <div>
+            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">Sopore</div>
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Bypass, Mominabad</div>
+          </div>
+          <div>
+            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">7 Days</div>
+            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Family Fine Dining</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: THE EXPERIENCE (COZY PLACE, GOOD VIBES, RELAX ATMOSPHERE) -->
+  <section id="ambiance" class="py-20 px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Dine In Comfort</span>
+        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">More Than Just a Meal</h2>
+        <p class="text-stone-400 text-sm">At Mann té Salva, we don't just serve food — we create memories that leave an indelible mark on your palate and heart.</p>
       </div>
 
-      <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity & Scroll Guide -->
-      <main class="relative w-full max-w-[1920px] mx-auto h-screen flex z-20">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
+          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
+          </div>
+          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Cozy Place</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Where Every Meal Embraces You in Warmth — thoughtfully designed seating for families, friends, and intimate dinners.</p>
+        </div>
 
-        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between">
-          
-          <div class="space-y-3">
-            <div class="w-full max-w-[320px]">
-              <svg viewBox="0 0 460 280" class="w-full h-auto drop-shadow-[0_6px_24px_rgba(213,179,106,0.18)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M214 26C214 22 219 21 221 25C223 28 227 27 230 16C233 27 237 28 239 25C241 21 246 22 246 26C246 29 242 31 239 29M221 29C218 31 214 29 214 26" stroke="#D5B36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="230" cy="74" r="42" stroke="#D5B36A" stroke-width="2.2"/>
-                <circle cx="230" cy="74" r="36" fill="#D5B36A"/>
-                <g stroke="#030303" stroke-width="1.8" fill="none">
-                  <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66"/>
-                  <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66" transform="rotate(45 230 74)"/>
-                  <circle cx="230" cy="74" r="11" fill="#D5B36A" stroke="#030303" stroke-width="1.8"/>
-                  <circle cx="230" cy="74" r="4"/>
-                </g>
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
+          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
+          </div>
+          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Good Vibes</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Where Great Food and Positive Energy Converge — attentive hospitality and sizzling platters straight from the flame.</p>
+        </div>
 
-                <path d="M90 112H184" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M180 112C155 112 142 100 142 84C142 71 152 63 163 65C172 67 176 76 171 83C167 89 159 89 156 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M148 112C132 112 122 105 122 97C122 92 126 89 130 91C133 93 133 97 130 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
+          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+          </div>
+          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Relax Atmosphere</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Unwind and Dine in Tranquil Surroundings — step away from the rush of the bypass into calm, curated comfort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                <path d="M276 112H370" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M280 112C305 112 318 100 318 84C318 71 308 63 297 65C288 67 284 76 289 83C293 89 301 89 304 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M312 112C328 112 338 105 338 97C338 92 334 89 330 91C327 93 327 97 330 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+  <!-- SECTION 4: CURATED MENU & SPECIALTIES -->
+  <section id="menu" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="space-y-3">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Curated Selection</span>
+        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Our Signature Menu</h2>
+        <p class="text-stone-400 text-sm max-w-xl">
+          A curated selection exemplifying the pinnacle of flavor, creativity, and tradition — from flame-grilled burgers and sizzling tikkas to artisanal desserts.
+        </p>
+      </div>
 
-                <text x="196" y="166" text-anchor="end" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">mann</text>
-                <circle cx="144" cy="176" r="2.6" fill="#F5F0E6"/>
-                <circle cx="153" cy="176" r="2.6" fill="#F5F0E6"/>
-                <circle cx="177" cy="176" r="2.6" fill="#F5F0E6"/>
-                <circle cx="186" cy="176" r="2.6" fill="#F5F0E6"/>
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="menu-tabs">
+        <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#D5B36A] text-[#070605] font-bold transition">All</button>
+        <button onclick="filterMenu('burgers')" data-cat="burgers" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Flame Burgers</button>
+        <button onclick="filterMenu('grill')" data-cat="grill" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Grills &amp; Platters</button>
+        <button onclick="filterMenu('desserts')" data-cat="desserts" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Desserts &amp; Drinks</button>
+      </div>
+    </div>
 
-                <circle cx="223" cy="154" r="19" fill="#D5B36A"/>
-                <text x="223" y="161" text-anchor="middle" fill="#030303" font-family="'El Messiri', sans-serif" font-weight="700" font-size="22">té</text>
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid md:grid-cols-2 gap-6">
+      <!-- Burgers -->
+      <div data-category="burgers" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Double Flame Brioche Signature</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] uppercase tracking-wider font-semibold">Chef's Star</span>
+          </div>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Double char-grilled beef patties, melted aged cheddar, crispy smoked bacon, jalapeños, vine tomato &amp; glazed sesame brioche.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹349</span>
+      </div>
 
-                <text x="252" y="166" text-anchor="start" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">salva</text>
-                <circle cx="261" cy="176" r="2.6" fill="#F5F0E6"/>
-                <circle cx="270" cy="176" r="2.6" fill="#F5F0E6"/>
+      <div data-category="burgers" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Mann té Salva Royal Zinger</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Golden spiced crispy chicken fillet, smoky chipotle aioli, crisp iceberg lettuce, pickles &amp; toasted brioche bun.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹269</span>
+      </div>
 
-                <path d="M95 196H365" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M95 196C95 206 104 212 112 208C117 205 117 199 112 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
-                <path d="M365 196C365 206 356 212 348 208C343 205 343 199 348 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
+      <!-- Grills & Platters -->
+      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Sizzling Tandoori Murgh Tikka Platter</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] uppercase tracking-wider font-semibold">Signature</span>
+          </div>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Charcoal-roasted boneless chicken marinated in Kashmiri spices, served sizzling with mint chutney &amp; pickled onions.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹429</span>
+      </div>
 
-                <text x="230" y="234" text-anchor="middle" fill="#F5F0E6" font-family="'Cinzel', serif" font-weight="700" font-size="23" letter-spacing="7">RESTAURANT</text>
-                <text x="230" y="255" text-anchor="middle" fill="#D5B36A" font-family="'Montserrat', sans-serif" font-weight="500" font-size="11.5" letter-spacing="3.5">THE TASTE FROM SKIES</text>
-                <line x1="205" y1="268" x2="255" y2="268" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
+      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Braised Lamb Shank &amp; Saffron Jus</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Slow-cooked tender lamb shanks glazed with aromatic spices, fresh coriander, and rich slow-simmered reduction.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹599</span>
+      </div>
 
-            <h1 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6] tracking-wide pt-1">
-              Double Flame <span class="text-[#D5B36A]">Signature</span>
-            </h1>
-            <p class="font-tagline text-stone-400 text-xs lg:text-sm leading-relaxed max-w-sm">
-              Glazed sesame brioche, double flame-seared beef patties, aged cheddar melt, crispy smoked bacon, jalapeños &amp; garden-crisp greens.
-            </p>
-            <div class="flex items-center gap-2.5 pt-1 text-xs text-[#D5B36A] font-medium tracking-wide">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
-              <span id="scroll-hint">Scroll down to assemble the burger</span>
+      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Garden Mezze &amp; Herb Dip Platter</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Crisp julienned farm cucumbers, sweet carrots, lime wedges &amp; velvety green herb yogurt dip.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹199</span>
+      </div>
+
+      <!-- Desserts & Specialties -->
+      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Royal Banana Split Sundae</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Tri-scoop artisan vanilla, Belgian chocolate &amp; strawberry gelato over caramelized banana with hot fudge &amp; cherries.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹249</span>
+      </div>
+
+      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Toasted Brioche with Whipped Cream &amp; Berries</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Golden caramelized brioche topped with vanilla bean cream, fresh orchard berries &amp; honey drizzle.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹229</span>
+      </div>
+
+      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
+        <div>
+          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Cheesy Berry Waffle Cake</h3>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Crisp golden waffle layered with mascarpone cream cheese, sliced strawberries &amp; warm maple glaze.</p>
+        </div>
+        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹259</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: TESTIMONIALS -->
+  <section id="testimonials" class="py-20 px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Guest Impressions</span>
+        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Words From Our Guests</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
+          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
+          <p class="text-stone-300 text-sm leading-relaxed italic">
+            "Hands down the finest dining spot on Sopore Bypass. The sizzling platters arrive steaming hot, and the hospitality from the entire Mann té Salva staff makes family dinners feel truly special."
+          </p>
+          <div class="pt-2 border-t gold-border">
+            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Tariq Ahmad</div>
+            <div class="text-[11px] text-stone-500">Sopore, J&amp;K</div>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
+          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
+          <p class="text-stone-300 text-sm leading-relaxed italic">
+            "The Double Flame Brioche Burger and tandoori starters are unmatched in flavor and presentation. Warm lighting, calm ambiance, and genuinely respectful service."
+          </p>
+          <div class="pt-2 border-t gold-border">
+            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Sana Mir</div>
+            <div class="text-[11px] text-stone-500">Baramulla, J&amp;K</div>
+          </div>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
+          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
+          <p class="text-stone-300 text-sm leading-relaxed italic">
+            "Every dish feels crafted with care — from the fresh starters to their signature desserts. Easily our go-to place in Mominabad for celebrations and weekend dinners."
+          </p>
+          <div class="pt-2 border-t gold-border">
+            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Zubair Lone</div>
+            <div class="text-[11px] text-stone-500">Srinagar, J&amp;K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: LOCATION, HOURS & FOOTER -->
+  <footer id="contact" class="pt-20 pb-12 px-6 lg:px-10 max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b gold-border">
+      
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="font-wordmark text-2xl font-bold text-[#F5F0E6]">
+          mann <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D5B36A] text-[#070605] text-xs font-bold align-middle mx-0.5">té</span> salva
+        </div>
+        <p class="text-xs text-stone-400 leading-relaxed">
+          At Mann té Salva, we don't just serve food — we create memories. With every plate, we aim to surpass your expectations, leaving an indelible mark on your palate and heart. Welcome to Mann té Salva, where every taste is a masterpiece.
+        </p>
+      </div>
+
+      <!-- Our Location -->
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Our Location</h4>
+        <p class="text-xs text-stone-300 leading-relaxed">
+          Bypass, Mominabad, Sopore,<br/>
+          Jammu and Kashmir 193201
+        </p>
+        <a href="https://maps.google.com/?q=Mann+te+Salva+Bypass+Mominabad+Sopore+Jammu+and+Kashmir+193201" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-[#D5B36A] hover:underline font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+          Get Directions
+        </a>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="lg:col-span-2 space-y-4">
+        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Quick Links</h4>
+        <ul class="space-y-2.5 text-xs text-stone-400">
+          <li><a href="#home" class="hover:text-[#D5B36A] transition">Home</a></li>
+          <li><a href="#about" class="hover:text-[#D5B36A] transition">About Us</a></li>
+          <li><a href="#menu" class="hover:text-[#D5B36A] transition">Menu</a></li>
+          <li><a href="#testimonials" class="hover:text-[#D5B36A] transition">Testimonials</a></li>
+          <li><a href="#contact" class="hover:text-[#D5B36A] transition">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Opening Hours -->
+      <div class="lg:col-span-3 space-y-4">
+        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Opening Hours</h4>
+        <div class="space-y-3 text-xs">
+          <div class="flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#D5B36A] mt-1 shrink-0"></span>
+            <div>
+              <div class="text-stone-200 font-medium">All Weekdays Except Friday</div>
+              <div class="text-stone-400 mt-0.5">11:30 am to 08:30 pm</div>
             </div>
           </div>
-
-          <!-- Ingredient Layer Tracker -->
-          <div class="space-y-2">
-            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Build Blueprint</span>
-            <div class="space-y-1.5 text-xs font-tagline">
-              <div id="tracker-7" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#E8CF96]"></span> Glazed Sesame Brioche Crown</div>
-              <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-green-500"></span> Jalapeños &amp; Crisp Leaf Lettuce</div>
-              <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-red-500"></span> Vine-Ripened Tomato &amp; Cheddar</div>
-              <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-900"></span> Upper Char-Grilled Beef Patty</div>
-              <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Second Lettuce, Tomato &amp; Cheddar</div>
-              <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Lower Beef Patty &amp; Crispy Bacon</div>
-              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Toasted Brioche Heel on Slate Plate</div>
+          <div class="flex items-start gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#D5B36A] mt-1 shrink-0"></span>
+            <div>
+              <div class="text-stone-200 font-medium">Friday</div>
+              <div class="text-stone-400 mt-0.5">02:00 pm to 08:30 pm</div>
             </div>
           </div>
-
-          <div class="space-y-2.5">
-            <button class="font-restaurant w-full py-3.5 px-6 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] hover:brightness-110 text-stone-950 font-bold text-xs lg:text-sm uppercase tracking-[0.18em] rounded-xl transition duration-300 transform active:scale-98 shadow-xl shadow-[#D5B36A]/20 flex items-center justify-center gap-2">
-              Order Double Flame Burger
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-            </button>
-            <p class="font-tagline text-[10px] tracking-[0.15em] uppercase text-stone-500 text-center">Mann té Salva • The Taste From Skies</p>
-          </div>
-
-        </section>
-
-      </main>
+        </div>
+        <button onclick="openReservationModal()" class="font-serif-luxury mt-2 w-full py-2.5 px-4 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold uppercase tracking-[0.2em] rounded transition">
+          Reservation
+        </button>
+      </div>
 
     </div>
 
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
+      <p>© 2026 Mann té Salva Restaurant. All Rights Reserved.</p>
+      <p class="font-serif-luxury tracking-[0.2em] uppercase text-[#D5B36A]/80">The Taste From Skies • Sopore</p>
+    </div>
+  </footer>
+
+  <!-- TABLE RESERVATION MODAL -->
+  <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0F0D0B] border border-[#D5B36A]/40 rounded-2xl max-w-md w-full p-8 relative space-y-6 shadow-2xl">
+      <button onclick="closeReservationModal()" class="absolute top-5 right-5 text-stone-400 hover:text-white text-xl leading-none">&times;</button>
+      <div class="space-y-1">
+        <span class="font-serif-luxury text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Sopore</span>
+        <h3 class="font-serif-luxury text-2xl font-bold text-[#F5F0E6]">Reserve a Table</h3>
+        <p class="text-xs text-stone-400">Bypass, Mominabad, Sopore • Open 11:30 am – 08:30 pm (Fri from 02:00 pm)</p>
+      </div>
+
+      <form onsubmit="submitReservation(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Guest Name</label>
+          <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Guests</label>
+            <select class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+              <option>2 Guests</option>
+              <option>4 Guests</option>
+              <option>6 Guests</option>
+              <option>Family Table (8+)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Time</label>
+            <input type="time" value="19:30" required class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+          </div>
+        </div>
+        <div>
+          <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Phone Number</label>
+          <input type="tel" required placeholder="+91 9XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+        </div>
+        <button type="submit" class="font-serif-luxury w-full py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold uppercase tracking-[0.2em] rounded-lg hover:brightness-110 transition">
+          Confirm Reservation
+        </button>
+      </form>
+      <div id="reservation-confirm" class="hidden p-4 rounded-xl bg-[#D5B36A]/15 border border-[#D5B36A]/40 text-xs text-[#E8CF96] text-center">
+        Thank you! Your table request at Mann té Salva (Sopore) has been noted. We look forward to welcoming you.
+      </div>
+    </div>
   </div>
 
   <script>
+    // 1. REAL BURGER PHOTO SCROLL ASSEMBLY
     const scrollTrack = document.getElementById('scroll-track');
     const scrollHint = document.getElementById('scroll-hint');
     const burgerCanvas = document.getElementById('burger-canvas');
     const bCtx = burgerCanvas.getContext('2d');
 
-    const trackers = {
-      7: document.getElementById('tracker-7'),
-      6: document.getElementById('tracker-6'),
-      5: document.getElementById('tracker-5'),
-      4: document.getElementById('tracker-4'),
-      3: document.getElementById('tracker-3'),
-      2: document.getElementById('tracker-2'),
-      1: document.getElementById('tracker-1'),
-    };
-
-    // Real photograph image loader
     const burgerImg = new Image();
     burgerImg.src = './burger.png';
 
-    // Exact normalized vertical boundaries (0.0 to 1.0 of image height) matched to burger.png:
-    // Top of crown ~0.31, bottom of heel ~0.77, horizontal burger box x: 0.45..0.85
     const SLICES = [
-      // Bottom-to-top assembly order:
-      { id: 1, yStart: 0.705, yEnd: 0.785, maxLift: 0,    tStart: 0.0, tEnd: 0.0 }, // Bottom bun (fixed on plate)
-      { id: 2, yStart: 0.650, yEnd: 0.705, maxLift: 28,   tStart: 0.0, tEnd: 1.0 }, // Lower patty & bacon
-      { id: 3, yStart: 0.595, yEnd: 0.650, maxLift: 64,   tStart: 0.6, tEnd: 1.7 }, // Lower lettuce, tomato & cheddar
-      { id: 4, yStart: 0.525, yEnd: 0.595, maxLift: 105,  tStart: 1.3, tEnd: 2.5 }, // Upper char-grilled beef patty
-      { id: 5, yStart: 0.485, yEnd: 0.525, maxLift: 150,  tStart: 2.0, tEnd: 3.2 }, // Upper tomato & melted cheddar
-      { id: 6, yStart: 0.435, yEnd: 0.485, maxLift: 198,  tStart: 2.7, tEnd: 3.9 }, // Jalapenos & upper ruffled lettuce
-      { id: 7, yStart: 0.285, yEnd: 0.435, maxLift: 255,  tStart: 3.3, tEnd: 4.5 }, // Sesame brioche top bun
+      { id: 1, yStart: 0.705, yEnd: 0.785, maxLift: 0,    tStart: 0.0, tEnd: 0.0 },
+      { id: 2, yStart: 0.650, yEnd: 0.705, maxLift: 28,   tStart: 0.0, tEnd: 1.0 },
+      { id: 3, yStart: 0.595, yEnd: 0.650, maxLift: 64,   tStart: 0.6, tEnd: 1.7 },
+      { id: 4, yStart: 0.525, yEnd: 0.595, maxLift: 105,  tStart: 1.3, tEnd: 2.5 },
+      { id: 5, yStart: 0.485, yEnd: 0.525, maxLift: 150,  tStart: 2.0, tEnd: 3.2 },
+      { id: 6, yStart: 0.435, yEnd: 0.485, maxLift: 198,  tStart: 2.7, tEnd: 3.9 },
+      { id: 7, yStart: 0.285, yEnd: 0.435, maxLift: 255,  tStart: 3.3, tEnd: 4.5 },
     ];
 
-    // Offscreen canvas holding the isolated burger pixels (with pure black studio background keyed out for floating layers)
     const isolatedBurgerCanvas = document.createElement('canvas');
     const isoCtx = isolatedBurgerCanvas.getContext('2d');
     let imgReady = false;
@@ -196,7 +550,6 @@
       isolatedBurgerCanvas.height = burgerImg.naturalHeight;
       isoCtx.drawImage(burgerImg, 0, 0);
 
-      // Softly key out near-black background pixels inside the burger bounding box so lifted slices float cleanly without black boxes
       const w = isolatedBurgerCanvas.width;
       const h = isolatedBurgerCanvas.height;
       const imgData = isoCtx.getImageData(0, 0, w, h);
@@ -234,19 +587,14 @@
 
       const iw = burgerImg.naturalWidth;
       const ih = burgerImg.naturalHeight;
-
-      // Cover-fit scaling preserving aspect ratio & right-heavy framing
       const scale = Math.max(cw / iw, ch / ih);
       const drawW = iw * scale;
       const drawH = ih * scale;
-      const offsetX = (cw - drawW) * 0.65; // Keep right-aligned composition
-      const offsetY = (ch - drawH) * 0.55;
+      const offsetX = (cw - drawW) * 0.68;
+      const offsetY = (ch - drawH) * 0.56;
 
-      // 1. Draw the untouched base photograph (plate, table surface, and everything below the burger stack)
       bCtx.drawImage(burgerImg, 0, 0, iw, ih, offsetX, offsetY, drawW, drawH);
 
-      // 2. When exploded (virtualTime < 4.5), mask out the static burger body above the bottom bun on the base layer
-      //    and draw each real photographic slice lifted smoothly upward
       const explodeAmount = Math.max(0, 1 - virtualTime / 4.5);
       if (explodeAmount > 0.002) {
         const maskX = offsetX + iw * 0.43 * scale;
@@ -254,7 +602,6 @@
         const maskTop = offsetY + ih * 0.26 * scale;
         const maskBottom = offsetY + ih * 0.71 * scale;
 
-        // Clear the static upper burger region on the base plate so lifted layers reveal pure dark studio backdrop behind them
         const grad = bCtx.createRadialGradient(
           maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.1,
           maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.65
@@ -265,12 +612,11 @@
         bCtx.fillStyle = grad;
         bCtx.fillRect(maskX, maskTop, maskW, maskBottom - maskTop);
 
-        // Draw each real photographic slice from bottom to top
         const bx = iw * 0.43;
         const bw = iw * 0.45;
 
         SLICES.forEach((slice) => {
-          if (slice.id === 1) return; // Bottom bun remains seated on the plate
+          if (slice.id === 1) return;
           const progress = slice.tEnd > slice.tStart
             ? Math.max(0, Math.min(1, (virtualTime - slice.tStart) / (slice.tEnd - slice.tStart)))
             : 1;
@@ -283,7 +629,6 @@
           const dw = bw * scale;
           const dh = sh * scale;
 
-          // Realistic soft contact shadow beneath each floating slice
           if (liftPx > 1) {
             bCtx.save();
             bCtx.shadowColor = 'rgba(0, 0, 0, 0.9)';
@@ -298,59 +643,74 @@
       }
     }
 
-    function updateTrackers(t) {
-      const checkActive = (minTime) =>
-        t >= minTime ? 'text-[#D5B36A] font-semibold' : 'text-stone-400 font-normal';
-
-      trackers[2].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.0)}`;
-      trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.7)}`;
-      trackers[4].className = `flex items-center gap-2.5 transition-colors ${checkActive(2.5)}`;
-      trackers[5].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.2)}`;
-      trackers[6].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.9)}`;
-      trackers[7].className = `flex items-center gap-2.5 transition-colors ${checkActive(4.5)}`;
-
-      scrollHint.textContent = t >= 4.5
-        ? "Burger assembled • Scroll up to inspect every layer"
-        : "Scroll down to assemble the burger";
-    }
-
     function handleScroll() {
       const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
       if (maxScroll <= 0) return;
       const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
       const virtualTime = progress * 4.8;
       renderFrame(virtualTime);
-      updateTrackers(virtualTime);
+
+      scrollHint.textContent = virtualTime >= 4.5
+        ? "Signature Burger assembled • Continue scrolling to explore menu & story"
+        : "Scroll down to assemble our Signature Flame Burger";
     }
 
     window.addEventListener('scroll', () => requestAnimationFrame(handleScroll), { passive: true });
     window.addEventListener('resize', () => requestAnimationFrame(handleScroll));
 
-    // Subtle warm flames beside the plate
+    // 2. MENU FILTERING
+    function filterMenu(category) {
+      document.querySelectorAll('.menu-tab').forEach(btn => {
+        const isTarget = btn.dataset.cat === category;
+        btn.className = isTarget
+          ? 'menu-tab active px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#D5B36A] text-[#070605] font-bold transition'
+          : 'menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition';
+      });
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+
+    // 3. RESERVATION MODAL
+    function openReservationModal() {
+      const modal = document.getElementById('reservation-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeReservationModal() {
+      const modal = document.getElementById('reservation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function submitReservation(e) {
+      e.preventDefault();
+      document.getElementById('reservation-confirm').classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('reservation-confirm').classList.add('hidden');
+        closeReservationModal();
+      }, 2800);
+    }
+
+    // 4. FLAMES & EMBERS
     function generateFlames(containerId, count) {
       const container = document.getElementById(containerId);
+      if (!container) return;
       for (let i = 0; i < count; i++) {
         const p = document.createElement('div');
         p.className = 'flame-particle';
-        const size = Math.random() * 20 + 12;
-        const left = Math.random() * 85;
-        const duration = Math.random() * 1.5 + 1.0;
-        const rot = Math.random() * 40 - 20;
-        const opacity = Math.random() * 0.45 + 0.35;
-
+        const size = Math.random() * 18 + 10;
         p.style.width = `${size}px`;
         p.style.height = `${size * 1.5}px`;
-        p.style.left = `${left}%`;
+        p.style.left = `${Math.random() * 85}%`;
         p.style.bottom = `${Math.random() * 15}%`;
-        p.style.setProperty('--duration', `${duration}s`);
-        p.style.setProperty('--rot', `${rot}deg`);
-        p.style.setProperty('--opacity', opacity);
+        p.style.setProperty('--duration', `${Math.random() * 1.5 + 1.0}s`);
+        p.style.setProperty('--rot', `${Math.random() * 40 - 20}deg`);
+        p.style.setProperty('--opacity', Math.random() * 0.4 + 0.3);
         p.style.animationDelay = `${Math.random() * 1.5}s`;
         container.appendChild(p);
       }
     }
 
-    // Golden Embers Particle Canvas
     const canvas = document.getElementById('embers-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -371,9 +731,9 @@
         this.x = canvas.width * 0.45 + Math.random() * (canvas.width * 0.5);
         this.y = canvas.height * 0.92;
         this.vx = (Math.random() - 0.6) * 0.7;
-        this.vy = -(Math.random() * 1.4 + 0.5);
-        this.size = Math.random() * 2.0 + 0.7;
-        this.alpha = Math.random() * 0.65 + 0.25;
+        this.vy = -(Math.random() * 1.3 + 0.5);
+        this.size = Math.random() * 1.8 + 0.6;
+        this.alpha = Math.random() * 0.6 + 0.2;
         this.life = Math.random() * 180 + 100;
       }
       update() {
@@ -387,23 +747,20 @@
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(213, 179, 106, ${this.alpha})`;
-        ctx.shadowBlur = 5;
-        ctx.shadowColor = '#D5B36A';
         ctx.fill();
       }
     }
 
-    for (let i = 0; i < 55; i++) particles.push(new Ember());
+    for (let i = 0; i < 45; i++) particles.push(new Ember());
 
     function animateEmbers() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.shadowBlur = 0;
       particles.forEach(p => { p.update(); p.draw(); });
       requestAnimationFrame(animateEmbers);
     }
 
-    generateFlames('flame-left', 14);
-    generateFlames('flame-right', 16);
+    generateFlames('flame-left', 12);
+    generateFlames('flame-right', 14);
     animateEmbers();
   </script>
 </body>
