@@ -14,7 +14,6 @@
       --brand-gold: #D5B36A;
       --brand-gold-light: #E8CF96;
       --brand-dark: #070605;
-      --brand-surface: #0F0D0B;
     }
     body {
       font-family: 'Montserrat', sans-serif;
@@ -39,20 +38,6 @@
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(213, 179, 106, 0.16);
     }
-    .flame-particle {
-      position: absolute;
-      bottom: 12%;
-      border-radius: 50% 50% 20% 20%;
-      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.5) 40%, rgba(253, 224, 71, 0.7) 100%);
-      filter: blur(4px);
-      mix-blend-mode: screen;
-      animation: riseFlame var(--duration) ease-in-out infinite alternate;
-      opacity: var(--opacity);
-    }
-    @keyframes riseFlame {
-      0% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--opacity); }
-      100% { transform: translateY(-60px) scale(0.55) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
-    }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black">
@@ -60,7 +45,6 @@
   <!-- STICKY TOP NAVIGATION -->
   <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all">
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-      <!-- Brand Crest & Wordmark -->
       <a href="#home" class="flex items-center gap-3 group">
         <svg viewBox="0 0 100 100" class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="44" stroke="#D5B36A" stroke-width="2.5"/>
@@ -79,7 +63,6 @@
         </div>
       </a>
 
-      <!-- Desktop Menu Links -->
       <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.18em] text-stone-300">
         <a href="#home" class="hover:text-[#D5B36A] transition-colors">Home</a>
         <a href="#about" class="hover:text-[#D5B36A] transition-colors">About Us</a>
@@ -89,7 +72,6 @@
         <a href="#contact" class="hover:text-[#D5B36A] transition-colors">Contact</a>
       </nav>
 
-      <!-- Reservation CTA -->
       <div class="flex items-center gap-3">
         <button onclick="openReservationModal()" class="font-serif-luxury px-5 py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold uppercase tracking-[0.2em] rounded transition-all duration-300">
           Reservation
@@ -98,62 +80,40 @@
     </div>
   </header>
 
-  <!-- SECTION 1: SCROLL-DRIVEN REAL BURGER HERO -->
-  <section id="home" class="relative">
-    <div id="scroll-track" class="relative h-[340vh] w-full">
-      <div class="sticky top-0 h-screen w-full overflow-hidden bg-[#030303]">
+  <!-- SECTION 1: CLEAN FULL-BLEED FLAME BURGER HERO (NO SCROLLING EFFECT) -->
+  <section id="home" class="relative min-h-screen w-full overflow-hidden bg-[#070504] flex items-center">
+    <!-- Full-bleed watermark-free burger photograph -->
+    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature Burger" class="absolute inset-0 w-full h-full object-cover object-[68%_center] select-none pointer-events-none z-0" />
 
-        <!-- Real Photograph Canvas -->
-        <div class="absolute inset-0 flex items-center justify-end pointer-events-none z-0">
-          <canvas id="burger-canvas" class="w-full h-full object-cover"></canvas>
+    <!-- Left-side gradient for crisp text contrast -->
+    <div class="absolute inset-y-0 left-0 w-full md:w-[54%] bg-gradient-to-r from-[#070504] via-[#070504]/85 to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
+
+    <!-- Hero Copy -->
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 w-full py-28 z-20">
+      <div class="w-full md:w-[46%] space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D5B36A]/35 bg-[#D5B36A]/10 backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D5B36A]"></span>
+          <span class="font-serif-luxury text-[11px] tracking-[0.25em] uppercase text-[#E8CF96]">Mann té Salva • Sopore</span>
         </div>
 
-        <!-- Left Readability Vignette -->
-        <div class="absolute inset-y-0 left-0 w-full md:w-[52%] bg-gradient-to-r from-[#030303] via-[#030303]/92 to-transparent pointer-events-none z-10"></div>
-        <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
+        <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+          The Taste <br/>
+          <span class="gold-gradient-text">From Skies</span>
+        </h1>
 
-        <!-- Ambient Embers & Subtle Plate Flames -->
-        <div class="absolute inset-0 pointer-events-none overflow-hidden z-10">
-          <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-60"></canvas>
-          <div id="flame-left" class="hidden md:block absolute bottom-[11%] left-[44%] w-[120px] h-[110px] opacity-75"></div>
-          <div id="flame-right" class="hidden md:block absolute bottom-[11%] right-[4%] w-[120px] h-[110px] opacity-75"></div>
+        <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-md font-light">
+          Experience culinary bliss as we bring you <strong class="text-[#E8CF96] font-medium">The Taste From Skies</strong> — a divine fusion of flavors inspired by an ancient blessing, crafted fresh in Sopore.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/20 hover:brightness-110 transition">
+            Book a Table
+          </button>
+          <a href="#menu" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition backdrop-blur-sm">
+            Explore Menu
+          </a>
         </div>
-
-        <!-- Hero Content Overlay -->
-        <div class="relative max-w-7xl mx-auto px-6 lg:px-10 h-screen flex items-center z-20 pt-16">
-          <div class="w-full md:w-[48%] space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D5B36A]/30 bg-[#D5B36A]/10">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#D5B36A] animate-pulse"></span>
-              <span class="font-serif-luxury text-[11px] tracking-[0.25em] uppercase text-[#E8CF96]">Mann té Salva • Sopore</span>
-            </div>
-
-            <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
-              The Taste <br/>
-              <span class="gold-gradient-text">From Skies</span>
-            </h1>
-
-            <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-md font-light">
-              Experience culinary bliss as we bring you <strong class="text-[#E8CF96] font-medium">The Taste From Skies</strong> — a divine fusion of flavors inspired by an ancient blessing, crafted fresh in Sopore.
-            </p>
-
-            <!-- Live Scroll Assembly Pill -->
-            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-stone-300">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#D5B36A" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
-              <span id="scroll-hint">Scroll down to assemble our Signature Flame Burger</span>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/20 hover:brightness-110 transition">
-                Book a Table
-              </button>
-              <a href="#menu" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition">
-                Explore Menu
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -161,7 +121,6 @@
   <!-- SECTION 2: DISCOVER CULINARY EXCELLENCE & OUR STORY -->
   <section id="about" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto border-t gold-border">
     <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      <!-- Left Column: Headline & Pillars -->
       <div class="lg:col-span-5 space-y-6">
         <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Our Heritage &amp; Story</span>
         <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold leading-snug">
@@ -171,7 +130,6 @@
           <em>"Crafting Culinary Dreams, One Plate at a Time."</em> Indulge in a symphony of flavors and a celebration of artistry that transcends mere dining. We fuse passion with authentic ingredients to pay homage to tradition while embracing innovation.
         </p>
 
-        <!-- 3 Brand Pillars -->
         <div class="space-y-4 pt-4">
           <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
             <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">Savoring Tradition, Embracing Innovation</h3>
@@ -188,7 +146,6 @@
         </div>
       </div>
 
-      <!-- Right Column: The Story of Man o Salwa & Values -->
       <div class="lg:col-span-7 space-y-8 bg-[#0F0D0B] p-8 lg:p-12 rounded-2xl border gold-border relative overflow-hidden">
         <div class="absolute top-0 right-0 w-48 h-48 bg-[#D5B36A]/5 rounded-full blur-3xl pointer-events-none"></div>
         
@@ -208,7 +165,6 @@
           </p>
         </div>
 
-        <!-- Quick Stats / Highlights -->
         <div class="grid grid-cols-3 gap-4 pt-6 border-t gold-border text-center">
           <div>
             <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">100%</div>
@@ -227,7 +183,7 @@
     </div>
   </section>
 
-  <!-- SECTION 3: THE EXPERIENCE (COZY PLACE, GOOD VIBES, RELAX ATMOSPHERE) -->
+  <!-- SECTION 3: THE EXPERIENCE -->
   <section id="ambiance" class="py-20 px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
@@ -275,7 +231,6 @@
         </p>
       </div>
 
-      <!-- Category Filter Tabs -->
       <div class="flex flex-wrap gap-2" id="menu-tabs">
         <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#D5B36A] text-[#070605] font-bold transition">All</button>
         <button onclick="filterMenu('burgers')" data-cat="burgers" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Flame Burgers</button>
@@ -284,16 +239,14 @@
       </div>
     </div>
 
-    <!-- Menu Grid -->
     <div id="menu-grid" class="grid md:grid-cols-2 gap-6">
-      <!-- Burgers -->
       <div data-category="burgers" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
         <div>
           <div class="flex items-center gap-2">
-            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Double Flame Brioche Signature</h3>
+            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Flame-Grilled Brioche Signature</h3>
             <span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] uppercase tracking-wider font-semibold">Chef's Star</span>
           </div>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Double char-grilled beef patties, melted aged cheddar, crispy smoked bacon, jalapeños, vine tomato &amp; glazed sesame brioche.</p>
+          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Char-grilled beef patty, draped melted cheddar, two wavy crispy bacon strips, three red onion rings, vine tomato slices, ruffled lettuce &amp; sesame brioche bun.</p>
         </div>
         <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹349</span>
       </div>
@@ -306,7 +259,6 @@
         <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹269</span>
       </div>
 
-      <!-- Grills & Platters -->
       <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
         <div>
           <div class="flex items-center gap-2">
@@ -334,7 +286,6 @@
         <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹199</span>
       </div>
 
-      <!-- Desserts & Specialties -->
       <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
         <div>
           <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Royal Banana Split Sundae</h3>
@@ -384,7 +335,7 @@
         <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
           <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
           <p class="text-stone-300 text-sm leading-relaxed italic">
-            "The Double Flame Brioche Burger and tandoori starters are unmatched in flavor and presentation. Warm lighting, calm ambiance, and genuinely respectful service."
+            "The Flame-Grilled Brioche Burger and tandoori starters are unmatched in flavor and presentation. Warm lighting, calm ambiance, and genuinely respectful service."
           </p>
           <div class="pt-2 border-t gold-border">
             <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Sana Mir</div>
@@ -409,8 +360,6 @@
   <!-- SECTION 6: LOCATION, HOURS & FOOTER -->
   <footer id="contact" class="pt-20 pb-12 px-6 lg:px-10 max-w-7xl mx-auto">
     <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b gold-border">
-      
-      <!-- Brand Column -->
       <div class="lg:col-span-4 space-y-4">
         <div class="font-wordmark text-2xl font-bold text-[#F5F0E6]">
           mann <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D5B36A] text-[#070605] text-xs font-bold align-middle mx-0.5">té</span> salva
@@ -420,7 +369,6 @@
         </p>
       </div>
 
-      <!-- Our Location -->
       <div class="lg:col-span-3 space-y-4">
         <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Our Location</h4>
         <p class="text-xs text-stone-300 leading-relaxed">
@@ -433,7 +381,6 @@
         </a>
       </div>
 
-      <!-- Quick Links -->
       <div class="lg:col-span-2 space-y-4">
         <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Quick Links</h4>
         <ul class="space-y-2.5 text-xs text-stone-400">
@@ -445,7 +392,6 @@
         </ul>
       </div>
 
-      <!-- Opening Hours -->
       <div class="lg:col-span-3 space-y-4">
         <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Opening Hours</h4>
         <div class="space-y-3 text-xs">
@@ -468,7 +414,6 @@
           Reservation
         </button>
       </div>
-
     </div>
 
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
@@ -522,143 +467,6 @@
   </div>
 
   <script>
-    // 1. REAL BURGER PHOTO SCROLL ASSEMBLY
-    const scrollTrack = document.getElementById('scroll-track');
-    const scrollHint = document.getElementById('scroll-hint');
-    const burgerCanvas = document.getElementById('burger-canvas');
-    const bCtx = burgerCanvas.getContext('2d');
-
-    const burgerImg = new Image();
-    burgerImg.src = './burger.png';
-
-    const SLICES = [
-      { id: 1, yStart: 0.705, yEnd: 0.785, maxLift: 0,    tStart: 0.0, tEnd: 0.0 },
-      { id: 2, yStart: 0.650, yEnd: 0.705, maxLift: 28,   tStart: 0.0, tEnd: 1.0 },
-      { id: 3, yStart: 0.595, yEnd: 0.650, maxLift: 64,   tStart: 0.6, tEnd: 1.7 },
-      { id: 4, yStart: 0.525, yEnd: 0.595, maxLift: 105,  tStart: 1.3, tEnd: 2.5 },
-      { id: 5, yStart: 0.485, yEnd: 0.525, maxLift: 150,  tStart: 2.0, tEnd: 3.2 },
-      { id: 6, yStart: 0.435, yEnd: 0.485, maxLift: 198,  tStart: 2.7, tEnd: 3.9 },
-      { id: 7, yStart: 0.285, yEnd: 0.435, maxLift: 255,  tStart: 3.3, tEnd: 4.5 },
-    ];
-
-    const isolatedBurgerCanvas = document.createElement('canvas');
-    const isoCtx = isolatedBurgerCanvas.getContext('2d');
-    let imgReady = false;
-
-    burgerImg.onload = () => {
-      isolatedBurgerCanvas.width = burgerImg.naturalWidth;
-      isolatedBurgerCanvas.height = burgerImg.naturalHeight;
-      isoCtx.drawImage(burgerImg, 0, 0);
-
-      const w = isolatedBurgerCanvas.width;
-      const h = isolatedBurgerCanvas.height;
-      const imgData = isoCtx.getImageData(0, 0, w, h);
-      const data = imgData.data;
-
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i], g = data[i + 1], b = data[i + 2];
-        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        if (lum < 14) {
-          data[i + 3] = 0;
-        } else if (lum < 28) {
-          data[i + 3] = Math.round(((lum - 14) / 14) * 255);
-        }
-      }
-      isoCtx.putImageData(imgData, 0, 0);
-      imgReady = true;
-      handleScroll();
-    };
-
-    function easeInOutQuad(t) {
-      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    }
-
-    function renderFrame(virtualTime) {
-      const dpr = window.devicePixelRatio || 1;
-      const cw = burgerCanvas.clientWidth * dpr;
-      const ch = burgerCanvas.clientHeight * dpr;
-      if (burgerCanvas.width !== cw || burgerCanvas.height !== ch) {
-        burgerCanvas.width = cw;
-        burgerCanvas.height = ch;
-      }
-
-      bCtx.clearRect(0, 0, cw, ch);
-      if (!imgReady) return;
-
-      const iw = burgerImg.naturalWidth;
-      const ih = burgerImg.naturalHeight;
-      const scale = Math.max(cw / iw, ch / ih);
-      const drawW = iw * scale;
-      const drawH = ih * scale;
-      const offsetX = (cw - drawW) * 0.68;
-      const offsetY = (ch - drawH) * 0.56;
-
-      bCtx.drawImage(burgerImg, 0, 0, iw, ih, offsetX, offsetY, drawW, drawH);
-
-      const explodeAmount = Math.max(0, 1 - virtualTime / 4.5);
-      if (explodeAmount > 0.002) {
-        const maskX = offsetX + iw * 0.43 * scale;
-        const maskW = iw * 0.45 * scale;
-        const maskTop = offsetY + ih * 0.26 * scale;
-        const maskBottom = offsetY + ih * 0.71 * scale;
-
-        const grad = bCtx.createRadialGradient(
-          maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.1,
-          maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.65
-        );
-        grad.addColorStop(0, `rgba(3, 3, 3, ${Math.min(1, explodeAmount * 3.5)})`);
-        grad.addColorStop(0.85, `rgba(3, 3, 3, ${Math.min(1, explodeAmount * 3.5)})`);
-        grad.addColorStop(1, 'rgba(3, 3, 3, 0)');
-        bCtx.fillStyle = grad;
-        bCtx.fillRect(maskX, maskTop, maskW, maskBottom - maskTop);
-
-        const bx = iw * 0.43;
-        const bw = iw * 0.45;
-
-        SLICES.forEach((slice) => {
-          if (slice.id === 1) return;
-          const progress = slice.tEnd > slice.tStart
-            ? Math.max(0, Math.min(1, (virtualTime - slice.tStart) / (slice.tEnd - slice.tStart)))
-            : 1;
-          const liftPx = slice.maxLift * (1 - easeInOutQuad(progress)) * scale;
-
-          const sy = ih * slice.yStart;
-          const sh = ih * (slice.yEnd - slice.yStart);
-          const dx = offsetX + bx * scale;
-          const dy = offsetY + sy * scale - liftPx;
-          const dw = bw * scale;
-          const dh = sh * scale;
-
-          if (liftPx > 1) {
-            bCtx.save();
-            bCtx.shadowColor = 'rgba(0, 0, 0, 0.9)';
-            bCtx.shadowBlur = 18 * dpr;
-            bCtx.shadowOffsetY = 12 * dpr;
-            bCtx.drawImage(isolatedBurgerCanvas, bx, sy, bw, sh, dx, dy, dw, dh);
-            bCtx.restore();
-          } else {
-            bCtx.drawImage(isolatedBurgerCanvas, bx, sy, bw, sh, dx, dy, dw, dh);
-          }
-        });
-      }
-    }
-
-    function handleScroll() {
-      const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
-      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      const virtualTime = progress * 4.8;
-      renderFrame(virtualTime);
-
-      scrollHint.textContent = virtualTime >= 4.5
-        ? "Signature Burger assembled • Continue scrolling to explore menu & story"
-        : "Scroll down to assemble our Signature Flame Burger";
-    }
-
-    window.addEventListener('scroll', () => requestAnimationFrame(handleScroll), { passive: true });
-    window.addEventListener('resize', () => requestAnimationFrame(handleScroll));
-
-    // 2. MENU FILTERING
     function filterMenu(category) {
       document.querySelectorAll('.menu-tab').forEach(btn => {
         const isTarget = btn.dataset.cat === category;
@@ -671,7 +479,6 @@
       });
     }
 
-    // 3. RESERVATION MODAL
     function openReservationModal() {
       const modal = document.getElementById('reservation-modal');
       modal.classList.remove('hidden');
@@ -690,78 +497,6 @@
         closeReservationModal();
       }, 2800);
     }
-
-    // 4. FLAMES & EMBERS
-    function generateFlames(containerId, count) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
-      for (let i = 0; i < count; i++) {
-        const p = document.createElement('div');
-        p.className = 'flame-particle';
-        const size = Math.random() * 18 + 10;
-        p.style.width = `${size}px`;
-        p.style.height = `${size * 1.5}px`;
-        p.style.left = `${Math.random() * 85}%`;
-        p.style.bottom = `${Math.random() * 15}%`;
-        p.style.setProperty('--duration', `${Math.random() * 1.5 + 1.0}s`);
-        p.style.setProperty('--rot', `${Math.random() * 40 - 20}deg`);
-        p.style.setProperty('--opacity', Math.random() * 0.4 + 0.3);
-        p.style.animationDelay = `${Math.random() * 1.5}s`;
-        container.appendChild(p);
-      }
-    }
-
-    const canvas = document.getElementById('embers-canvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    class Ember {
-      constructor() {
-        this.reset();
-        this.y = Math.random() * canvas.height;
-      }
-      reset() {
-        this.x = canvas.width * 0.45 + Math.random() * (canvas.width * 0.5);
-        this.y = canvas.height * 0.92;
-        this.vx = (Math.random() - 0.6) * 0.7;
-        this.vy = -(Math.random() * 1.3 + 0.5);
-        this.size = Math.random() * 1.8 + 0.6;
-        this.alpha = Math.random() * 0.6 + 0.2;
-        this.life = Math.random() * 180 + 100;
-      }
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.life--;
-        this.alpha = Math.max(0, this.life / 180);
-        if (this.life <= 0 || this.y < 0) this.reset();
-      }
-      draw() {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(213, 179, 106, ${this.alpha})`;
-        ctx.fill();
-      }
-    }
-
-    for (let i = 0; i < 45; i++) particles.push(new Ember());
-
-    function animateEmbers() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => { p.update(); p.draw(); });
-      requestAnimationFrame(animateEmbers);
-    }
-
-    generateFlames('flame-left', 12);
-    generateFlames('flame-right', 14);
-    animateEmbers();
   </script>
 </body>
 </html>
