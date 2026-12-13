@@ -1,0 +1,7 @@
+cd ~/mantesalva
+pbpaste > index.html
+git add index.html
+git commit -m "Deploy Mantesalva webpage"
+git remote remove origin 2>/dev/null || true
+gh repo create mantesalva --public --source=. --remote=origin --push
+gh api repos/aafaqsaadat/mantesalva/pages -X POST -f build_type=legacy -f source='{"branch":"main","path":"/"}'
