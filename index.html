@@ -13,44 +13,37 @@
     :root {
       --brand-gold: #D5B36A;
       --brand-gold-light: #E8CF96;
-      --brand-gold-dark: #A68542;
     }
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: #080605;
       overflow-x: hidden;
     }
-    .font-wordmark {
-      font-family: 'El Messiri', sans-serif;
-    }
-    .font-restaurant {
-      font-family: 'Cinzel', serif;
-    }
-    .font-tagline {
-      font-family: 'Montserrat', sans-serif;
-    }
+    .font-wordmark { font-family: 'El Messiri', sans-serif; }
+    .font-restaurant { font-family: 'Cinzel', serif; }
+    .font-tagline { font-family: 'Montserrat', sans-serif; }
     .espresso-bg {
-      background: radial-gradient(circle at 75% 50%, #1a100a 0%, #080605 70%);
+      background: radial-gradient(circle at 72% 48%, #26180d 0%, #110b07 48%, #070504 82%);
     }
     .glow-orange {
-      filter: blur(60px);
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.25) 0%, rgba(213, 179, 106, 0.08) 60%, transparent 100%);
+      filter: blur(75px);
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, rgba(213, 179, 106, 0.1) 55%, transparent 100%);
     }
     .plate-container {
       perspective: 1200px;
     }
     .charcoal-plate {
       transform: rotateX(58deg);
-      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.9), 
-                  inset 0 0 30px rgba(0, 0, 0, 0.8),
-                  0 -5px 25px rgba(213, 179, 106, 0.18);
-      background: radial-gradient(ellipse at center, #242220 0%, #141312 60%, #0d0c0c 100%);
+      box-shadow: 0 45px 80px rgba(0, 0, 0, 0.95), 
+                  inset 0 0 35px rgba(0, 0, 0, 0.85),
+                  0 -4px 28px rgba(213, 179, 106, 0.2);
+      background: radial-gradient(ellipse at center, #262320 0%, #141312 62%, #0b0a09 100%);
     }
     .flame-particle {
       position: absolute;
       bottom: 20%;
       border-radius: 50% 50% 20% 20%;
-      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.7) 40%, rgba(253, 224, 71, 0.9) 100%);
+      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.72) 40%, rgba(253, 224, 71, 0.92) 100%);
       filter: blur(3px);
       mix-blend-mode: screen;
       animation: riseFlame var(--duration) ease-in-out infinite alternate;
@@ -60,33 +53,51 @@
       0% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--opacity); }
       100% { transform: translateY(-70px) scale(0.6) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
     }
+    .realistic-shadow {
+      filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.88));
+    }
   </style>
 </head>
 <body class="espresso-bg text-stone-100 relative">
+
+  <!-- Procedural Photorealistic Texture Filters -->
+  <svg class="hidden" width="0" height="0">
+    <defs>
+      <filter id="flour-crust" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="4" seed="8" result="noise"/>
+        <feColorMatrix type="matrix" values="1 0 0 0 0.85  0 1 0 0 0.78  0 0 1 0 0.68  0 0 0 0.34 0" in="noise" result="coloredNoise"/>
+        <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="maskedNoise"/>
+        <feBlend mode="screen" in="SourceGraphic" in2="maskedNoise"/>
+      </filter>
+      <filter id="char-grill" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="14" result="meatNoise"/>
+        <feColorMatrix type="matrix" values="0.3 0 0 0 0.05  0 0.2 0 0 0.02  0 0 0.1 0 0.01  0 0 0 0.45 0" in="meatNoise" result="darkSpecs"/>
+        <feComposite operator="in" in="darkSpecs" in2="SourceGraphic" result="applied"/>
+        <feBlend mode="multiply" in="SourceGraphic" in2="applied"/>
+      </filter>
+    </defs>
+  </svg>
 
   <div id="scroll-track" class="relative h-[420vh] w-full">
 
     <div class="sticky top-0 h-screen w-full overflow-hidden">
 
       <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute top-1/4 right-[5%] w-[45vw] h-[45vw] glow-orange"></div>
-        <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-70"></canvas>
+        <div class="absolute top-1/4 right-[6%] w-[48vw] h-[48vw] glow-orange"></div>
+        <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-75"></canvas>
       </div>
 
       <main class="relative w-full max-w-[1920px] mx-auto h-screen flex z-10">
 
-        <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity & Blueprint -->
-        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between border-r border-[#D5B36A]/20 bg-gradient-to-r from-black/75 to-transparent backdrop-blur-sm z-20">
+        <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity -->
+        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between border-r border-[#D5B36A]/20 bg-gradient-to-r from-black/80 to-transparent backdrop-blur-sm z-20">
           
-          <!-- Custom SVG Logo Lockup matching Mann té Salva -->
           <div class="space-y-3">
-            <div class="w-full max-w-[340px]">
+            <div class="w-full max-w-[330px]">
               <svg viewBox="0 0 460 280" class="w-full h-auto drop-shadow-[0_6px_24px_rgba(213,179,106,0.18)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Top Crown & Rosette Medallion -->
                 <path d="M214 26C214 22 219 21 221 25C223 28 227 27 230 16C233 27 237 28 239 25C241 21 246 22 246 26C246 29 242 31 239 29M221 29C218 31 214 29 214 26" stroke="#D5B36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="230" cy="74" r="42" stroke="#D5B36A" stroke-width="2.2"/>
                 <circle cx="230" cy="74" r="36" fill="#D5B36A"/>
-                <!-- Geometric Arabesque Star Petals -->
                 <g stroke="#080605" stroke-width="1.8" fill="none">
                   <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66"/>
                   <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66" transform="rotate(45 230 74)"/>
@@ -94,7 +105,6 @@
                   <circle cx="230" cy="74" r="4"/>
                 </g>
 
-                <!-- Left & Right Scroll Flourishes beside Medallion -->
                 <path d="M90 112H184" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M180 112C155 112 142 100 142 84C142 71 152 63 163 65C172 67 176 76 171 83C167 89 159 89 156 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M148 112C132 112 122 105 122 97C122 92 126 89 130 91C133 93 133 97 130 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
@@ -103,29 +113,23 @@
                 <path d="M280 112C305 112 318 100 318 84C318 71 308 63 297 65C288 67 284 76 289 83C293 89 301 89 304 84" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M312 112C328 112 338 105 338 97C338 92 334 89 330 91C327 93 327 97 330 98" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- Wordmark: mann [té] salva -->
                 <text x="196" y="166" text-anchor="end" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">mann</text>
-                <!-- Double dots under n's -->
                 <circle cx="144" cy="176" r="2.6" fill="#F5F0E6"/>
                 <circle cx="153" cy="176" r="2.6" fill="#F5F0E6"/>
                 <circle cx="177" cy="176" r="2.6" fill="#F5F0E6"/>
                 <circle cx="186" cy="176" r="2.6" fill="#F5F0E6"/>
 
-                <!-- Gold Medallion "té" -->
                 <circle cx="223" cy="154" r="19" fill="#D5B36A"/>
                 <text x="223" y="161" text-anchor="middle" fill="#080605" font-family="'El Messiri', sans-serif" font-weight="700" font-size="22">té</text>
 
                 <text x="252" y="166" text-anchor="start" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">salva</text>
-                <!-- Double dots under s -->
                 <circle cx="261" cy="176" r="2.6" fill="#F5F0E6"/>
                 <circle cx="270" cy="176" r="2.6" fill="#F5F0E6"/>
 
-                <!-- Lower Ornamental Divider -->
                 <path d="M95 196H365" stroke="#D5B36A" stroke-width="2.2" stroke-linecap="round"/>
                 <path d="M95 196C95 206 104 212 112 208C117 205 117 199 112 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
                 <path d="M365 196C365 206 356 212 348 208C343 205 343 199 348 198" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
 
-                <!-- RESTAURANT & THE TASTE FROM SKIES -->
                 <text x="230" y="234" text-anchor="middle" fill="#F5F0E6" font-family="'Cinzel', serif" font-weight="700" font-size="23" letter-spacing="7">RESTAURANT</text>
                 <text x="230" y="255" text-anchor="middle" fill="#D5B36A" font-family="'Montserrat', sans-serif" font-weight="500" font-size="11.5" letter-spacing="3.5">THE TASTE FROM SKIES</text>
                 <line x1="205" y1="268" x2="255" y2="268" stroke="#D5B36A" stroke-width="2" stroke-linecap="round"/>
@@ -133,36 +137,33 @@
             </div>
 
             <h1 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6] tracking-wide pt-1">
-              Brioche Flame <span class="text-[#D5B36A]">Signature</span>
+              Artisan Flame <span class="text-[#D5B36A]">Signature</span>
             </h1>
             <p class="font-tagline text-stone-400 text-xs lg:text-sm leading-relaxed max-w-sm">
-              Eight layers of precision-grilled ingredients, hovering in suspended heat above a forged charcoal hearth.
+              Flour-dusted sourdough brioche, farm egg, crispy smoked bacon, fire-seared sausages, crumbled feta &amp; fresh herbs.
             </p>
             <div class="flex items-center gap-2.5 pt-1 text-xs text-[#D5B36A] font-medium tracking-wide">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
-              <span id="scroll-hint">Scroll down to assemble the burger</span>
+              <span id="scroll-hint">Scroll down to close the burger</span>
             </div>
           </div>
 
           <!-- Ingredient Layer Tracker -->
           <div class="space-y-2">
-            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Build Blueprint</span>
+            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Artisan Layers</span>
             <div class="space-y-1.5 text-xs font-tagline">
-              <div id="tracker-8" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Layer 8: Top Brioche Bun</div>
-              <div id="tracker-7" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-green-500"></span> Layer 7: Ruffled Lettuce</div>
-              <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-red-500"></span> Layer 6: Ripe Tomato (2 slices)</div>
-              <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Layer 5: Red Onion Rings (3)</div>
-              <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-700"></span> Layer 4: Smoky Bacon (2 strips)</div>
-              <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Layer 3: Melted Cheese Slice</div>
-              <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-900"></span> Layer 2: Fire-Grilled Beef Patty</div>
-              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Layer 1: Bottom Brioche Bun</div>
+              <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#E8CF96]"></span> Flour-Dusted Artisan Top Bun</div>
+              <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-white"></span> Crumbled Feta &amp; Fresh Parsley</div>
+              <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Sunny-Side-Up Farm Egg</div>
+              <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Crispy Smoked Bacon &amp; Sauce Ribbons</div>
+              <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-800"></span> Fire-Roasted Artisan Sausages</div>
+              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Toasted Brioche Base &amp; Mustard</div>
             </div>
           </div>
 
-          <!-- Primary Call To Action -->
           <div class="space-y-2.5">
             <button class="font-restaurant w-full py-3.5 px-6 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] hover:brightness-110 text-stone-950 font-bold text-xs lg:text-sm uppercase tracking-[0.18em] rounded-xl transition duration-300 transform active:scale-98 shadow-xl shadow-[#D5B36A]/20 flex items-center justify-center gap-2">
-              Order Flame-Grilled Burger
+              Order Artisan Burger
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
             </button>
             <p class="font-tagline text-[10px] tracking-[0.15em] uppercase text-stone-500 text-center">Mann té Salva • The Taste From Skies</p>
@@ -170,158 +171,207 @@
 
         </section>
 
-        <!-- RIGHT 62% COLUMN: Cinematic Burger Stage -->
+        <!-- RIGHT 62% COLUMN: Photorealistic Exploded-to-Closed Burger Stage -->
         <section class="w-[62%] relative flex items-center justify-center h-screen select-none overflow-hidden">
           
-          <div class="relative w-full h-full flex flex-col justify-end items-center pb-[8%]">
+          <div class="relative w-full h-full flex flex-col justify-end items-center pb-[7%]">
 
-            <div class="relative w-[560px] h-[720px] flex flex-col justify-end items-center">
+            <div class="relative w-[580px] h-[740px] flex flex-col justify-end items-center">
 
               <div id="flame-left" class="absolute bottom-[4%] left-[2%] w-[160px] h-[150px] pointer-events-none z-10"></div>
               <div id="flame-right" class="absolute bottom-[4%] right-[2%] w-[160px] h-[150px] pointer-events-none z-10"></div>
 
-              <div id="burger-stack" class="relative w-[380px] h-[660px] mb-[58px] flex flex-col justify-end items-center z-20">
+              <!-- Airborne Flour Dust & Herb Scatter Canvas -->
+              <canvas id="flour-canvas" width="580" height="740" class="absolute inset-0 pointer-events-none z-30"></canvas>
 
-                <!-- LAYER 8: Top Bun -->
-                <div id="layer-8" class="absolute w-[360px] flex justify-center will-change-transform" style="transform: translateY(-510px);">
-                  <svg class="w-full drop-shadow-[0_25px_30px_rgba(0,0,0,0.85)]" viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 95C20 40 90 10 200 10C310 10 380 40 380 95C380 115 350 125 200 125C50 125 20 115 20 95Z" fill="url(#brioche-gradient)" />
-                    <path d="M40 95C40 55 100 25 200 25C300 25 360 55 360 95" fill="none" stroke="#FFD280" stroke-width="2" opacity="0.15" />
-                    <ellipse cx="200" cy="35" rx="3" ry="1.5" fill="#FFEAA7" transform="rotate(-15 200 35)" />
-                    <ellipse cx="140" cy="45" rx="3.5" ry="1.5" fill="#FFF2CC" transform="rotate(10 140 45)" />
-                    <ellipse cx="260" cy="42" rx="3" ry="1.5" fill="#FFF2CC" transform="rotate(-5 260 42)" />
-                    <ellipse cx="90" cy="65" rx="3" ry="1.5" fill="#FFEAA7" transform="rotate(25 90 65)" />
-                    <ellipse cx="310" cy="62" rx="3.5" ry="1.5" fill="#FFF2CC" transform="rotate(-20 310 62)" />
-                    <ellipse cx="170" cy="60" rx="3" ry="1.5" fill="#FFEAA7" />
-                    <ellipse cx="230" cy="65" rx="3.2" ry="1.5" fill="#FFF2CC" />
-                    <ellipse cx="120" cy="78" rx="3" ry="1.5" fill="#FFEAA7" />
-                    <ellipse cx="280" cy="75" rx="3" ry="1.5" fill="#FFF2CC" />
-                    <ellipse cx="195" cy="85" rx="3.5" ry="1.5" fill="#FFEAA7" />
-                    <ellipse cx="215" cy="82" rx="3" ry="1.5" fill="#FFF2CC" />
-                    <path d="M20 95C20 108 50 122 200 122C350 122 380 108 380 95C380 85 350 95 200 95C50 95 20 85 20 95Z" fill="#5C2E0B" opacity="0.3" />
+              <div id="burger-stack" class="relative w-[420px] h-[680px] mb-[54px] flex flex-col justify-end items-center z-20">
+
+                <!-- LAYER 6: Flour-Dusted Artisan Top Bun -->
+                <div id="layer-6" class="absolute w-[390px] flex justify-center will-change-transform realistic-shadow z-40" style="transform: translateY(-470px);">
+                  <svg viewBox="0 0 420 155" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <radialGradient id="brioche-gradient" cx="50%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#EAA850" />
-                        <stop offset="35%" stop-color="#C66A23" />
-                        <stop offset="75%" stop-color="#7B3308" />
-                        <stop offset="100%" stop-color="#4A1800" />
+                      <radialGradient id="artisan-top-bun" cx="42%" cy="32%" r="68%">
+                        <stop offset="0%" stop-color="#F7EAD4"/>
+                        <stop offset="35%" stop-color="#E2BA87"/>
+                        <stop offset="68%" stop-color="#B97338"/>
+                        <stop offset="92%" stop-color="#6E3512"/>
+                        <stop offset="100%" stop-color="#3E1B07"/>
+                      </radialGradient>
+                      <radialGradient id="flour-dust-patch" cx="50%" cy="35%" r="55%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+                        <stop offset="55%" stop-color="#F8F1E5" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                       </radialGradient>
                     </defs>
+                    <!-- Organic domed rustic bun -->
+                    <path d="M24 108C18 65 82 14 210 14C338 14 402 65 396 108C392 132 340 142 210 142C80 142 28 132 24 108Z" fill="url(#artisan-top-bun)" filter="url(#flour-crust)"/>
+                    <!-- Rustic flour dust crown -->
+                    <ellipse cx="195" cy="56" rx="135" ry="38" fill="url(#flour-dust-patch)"/>
+                    <!-- Baked artisan cracks & toasted rim -->
+                    <path d="M98 48C135 42 178 44 214 52M245 45C282 46 315 55 338 68" stroke="#8C4819" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+                    <path d="M26 108C45 128 115 138 210 138C305 138 375 128 394 108" stroke="#2D1204" stroke-width="5" opacity="0.5"/>
                   </svg>
                 </div>
 
-                <!-- LAYER 7: Ruffled Lettuce -->
-                <div id="layer-7" class="absolute w-[370px] flex justify-center will-change-transform" style="transform: translateY(-440px);">
-                  <svg class="w-full drop-shadow-[0_15px_22px_rgba(0,0,0,0.7)]" viewBox="0 0 400 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M15 35C5 25 25 10 50 20C75 10 95 30 115 15C140 5 170 20 195 10C220 5 245 25 270 12C295 8 320 30 345 15C370 10 395 25 385 40C375 55 350 45 330 55C305 65 285 45 260 55C235 60 215 40 190 52C165 45 145 62 120 50C95 55 70 42 50 55C25 50 10 45 15 35Z" fill="url(#lettuce-grad)" />
-                    <path d="M25 25C45 20 60 28 80 18M110 20C130 15 155 25 175 16M215 15C235 22 255 12 280 20M315 22C335 18 355 28 375 22" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                <!-- LAYER 5: Crumbled Feta Cheese & Fresh Chopped Parsley -->
+                <div id="layer-5" class="absolute w-[380px] flex justify-center will-change-transform realistic-shadow z-35" style="transform: translateY(-380px);">
+                  <svg viewBox="0 0 420 85" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- White feta crumbles -->
+                    <g fill="#F9F8F4">
+                      <polygon points="88,36 102,31 107,43 92,47"/>
+                      <polygon points="134,24 152,20 155,34 138,37"/>
+                      <polygon points="182,42 198,38 201,51 185,53"/>
+                      <polygon points="236,22 256,19 258,34 240,36"/>
+                      <polygon points="285,38 302,33 305,47 288,49"/>
+                      <polygon points="325,28 338,25 340,36 327,38"/>
+                      <polygon points="116,52 128,49 130,59 118,61"/>
+                      <polygon points="262,48 276,45 278,56 264,58"/>
+                    </g>
+                    <!-- Feta shadow facets -->
+                    <g fill="#D6D3CD">
+                      <polygon points="92,47 107,43 104,50 90,51"/>
+                      <polygon points="138,37 155,34 152,40 136,41"/>
+                      <polygon points="240,36 258,34 255,40 238,40"/>
+                      <polygon points="288,49 305,47 302,53 286,53"/>
+                    </g>
+                    <!-- Fresh parsley herb leaves -->
+                    <g fill="#2E7D32">
+                      <path d="M72 44C76 37 85 38 83 46C80 51 70 49 72 44Z"/>
+                      <path d="M122 33C128 26 136 29 133 36C129 41 119 38 122 33Z"/>
+                      <path d="M168 30C175 24 183 27 179 34C175 39 165 35 168 30Z"/>
+                      <path d="M214 36C220 29 229 31 225 39C221 44 211 41 214 36Z"/>
+                      <path d="M270 31C277 25 285 28 281 35C277 40 267 36 270 31Z"/>
+                      <path d="M312 45C319 39 327 42 323 49C319 54 309 50 312 45Z"/>
+                      <path d="M346 35C353 29 360 32 356 39C352 44 343 40 346 35Z"/>
+                    </g>
+                    <g fill="#66BB6A">
+                      <circle cx="158" cy="46" r="3.5"/>
+                      <circle cx="205" cy="24" r="3"/>
+                      <circle cx="296" cy="24" r="3.5"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- LAYER 4: Sunny-Side-Up Farm Egg -->
+                <div id="layer-4" class="absolute w-[385px] flex justify-center will-change-transform realistic-shadow z-30" style="transform: translateY(-295px);">
+                  <svg viewBox="0 0 420 95" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <linearGradient id="lettuce-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#4ade80" />
-                        <stop offset="40%" stop-color="#22c55e" />
-                        <stop offset="80%" stop-color="#15803d" />
-                        <stop offset="100%" stop-color="#14532d" />
+                      <radialGradient id="egg-white" cx="50%" cy="45%" r="55%">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="72%" stop-color="#F4EFE6"/>
+                        <stop offset="92%" stop-color="#D6C6B2"/>
+                        <stop offset="100%" stop-color="#8A5A32"/>
+                      </radialGradient>
+                      <radialGradient id="egg-yolk" cx="42%" cy="35%" r="60%">
+                        <stop offset="0%" stop-color="#FFE066"/>
+                        <stop offset="45%" stop-color="#FFA500"/>
+                        <stop offset="85%" stop-color="#E66000"/>
+                        <stop offset="100%" stop-color="#B83D00"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Crispy-edged organic fried egg white -->
+                    <path d="M46 52C38 35 88 20 155 18C225 16 322 18 368 34C392 43 386 64 345 72C290 83 145 84 82 72C52 66 50 60 46 52Z" fill="url(#egg-white)" stroke="#9E6838" stroke-width="2.5"/>
+                    <!-- Golden runny yolk -->
+                    <ellipse cx="212" cy="42" rx="64" ry="24" fill="url(#egg-yolk)"/>
+                    <!-- Glossy specular highlight on yolk -->
+                    <ellipse cx="192" cy="34" rx="22" ry="6" transform="rotate(-8 192 34)" fill="#FFFFFF" opacity="0.65"/>
+                    <!-- Cracked black pepper & herb flecks on egg -->
+                    <g fill="#1F1916" opacity="0.8">
+                      <circle cx="132" cy="48" r="1.8"/><circle cx="148" cy="56" r="1.5"/><circle cx="176" cy="52" r="2"/>
+                      <circle cx="255" cy="46" r="1.8"/><circle cx="278" cy="54" r="1.6"/><circle cx="305" cy="44" r="1.9"/>
+                      <circle cx="225" cy="36" r="1.5"/><circle cx="198" cy="48" r="1.6"/>
+                    </g>
+                    <g fill="#2E7D32">
+                      <path d="M114 42C119 37 125 39 122 45Z"/>
+                      <path d="M292 38C297 33 303 35 300 41Z"/>
+                      <path d="M164 60C169 55 175 57 172 63Z"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- LAYER 3: Crispy Smoked Bacon & Dynamic Mustard/Ketchup Sauce Ribbons -->
+                <div id="layer-3" class="absolute w-[405px] flex justify-center will-change-transform realistic-shadow z-25" style="transform: translateY(-210px);">
+                  <svg viewBox="0 0 430 110" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="bacon-meat" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#7A2021"/>
+                        <stop offset="25%" stop-color="#C84B4E"/>
+                        <stop offset="50%" stop-color="#8C2628"/>
+                        <stop offset="78%" stop-color="#D45D5F"/>
+                        <stop offset="100%" stop-color="#5C1617"/>
                       </linearGradient>
                     </defs>
+                    <!-- Ketchup crimson ribbon splash -->
+                    <path d="M145 78C195 62 275 34 358 18C374 15 384 22 375 30C365 38 352 28 362 22" stroke="#D91E18" stroke-width="7.5" stroke-linecap="round"/>
+                    <path d="M150 76C205 58 278 32 355 17" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+                    <!-- Crispy wavy smoked bacon strip -->
+                    <path d="M48 44C82 32 118 52 158 46C198 40 242 58 286 52C326 46 355 58 378 52L372 74C345 80 318 68 280 74C236 80 194 64 154 70C114 76 78 58 44 68Z" fill="url(#bacon-meat)" filter="url(#char-grill)"/>
+                    <!-- Bacon marbled fat streaks -->
+                    <path d="M52 53C86 43 120 61 158 55C198 49 240 67 284 61C322 56 350 66 374 61" stroke="#F7D6D0" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+                    <path d="M50 61C84 51 118 68 156 62C196 56 238 73 282 67" stroke="#F5B7B1" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+
+                    <!-- Golden mustard ribbon splash -->
+                    <path d="M75 94C135 66 218 36 318 16" stroke="#F4B400" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M80 92C140 64 220 35 314 16" stroke="#FFE57F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    <circle cx="332" cy="13" r="4.5" fill="#F4B400"/>
+                    <circle cx="348" cy="18" r="2.8" fill="#F4B400"/>
                   </svg>
                 </div>
 
-                <!-- LAYER 6: Tomato (Two Slices) -->
-                <div id="layer-6" class="absolute w-[360px] flex justify-center gap-4 will-change-transform" style="transform: translateY(-370px);">
-                  <svg class="w-full drop-shadow-[0_15px_20px_rgba(0,0,0,0.7)]" viewBox="0 0 400 65" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="125" cy="32" rx="85" ry="24" fill="#880D0D" stroke="#E11D48" stroke-width="4" />
-                    <ellipse cx="125" cy="32" rx="72" ry="16" fill="#DC2626" />
-                    <path d="M85 30C90 24 110 24 115 30C110 34 90 34 85 30ZM135 30C140 24 160 24 165 30C160 34 140 34 135 30Z" fill="#F43F5E" />
-                    <circle cx="100" cy="29" r="2" fill="#FCD34D" />
-                    <circle cx="150" cy="29" r="2" fill="#FCD34D" />
-                    <ellipse cx="275" cy="32" rx="85" ry="24" fill="#880D0D" stroke="#E11D48" stroke-width="4" />
-                    <ellipse cx="275" cy="32" rx="72" ry="16" fill="#DC2626" />
-                    <path d="M235 30C240 24 260 24 265 30C260 34 240 34 235 30ZM285 30C290 24 310 24 315 30C310 34 290 34 285 30Z" fill="#F43F5E" />
-                    <circle cx="250" cy="29" r="2" fill="#FCD34D" />
-                    <circle cx="300" cy="29" r="2" fill="#FCD34D" />
-                  </svg>
-                </div>
-
-                <!-- LAYER 5: Red Onion Rings (Three Rings) -->
-                <div id="layer-5" class="absolute w-[350px] flex justify-center will-change-transform" style="transform: translateY(-300px);">
-                  <svg class="w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]" viewBox="0 0 400 55" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="100" cy="28" rx="55" ry="18" fill="none" stroke="#701A75" stroke-width="8" />
-                    <ellipse cx="100" cy="28" rx="55" ry="18" fill="none" stroke="#D946EF" stroke-width="2" />
-                    <ellipse cx="205" cy="25" rx="60" ry="20" fill="none" stroke="#701A75" stroke-width="9" />
-                    <ellipse cx="205" cy="25" rx="60" ry="20" fill="none" stroke="#E879F9" stroke-width="2.5" />
-                    <ellipse cx="300" cy="28" rx="50" ry="17" fill="none" stroke="#701A75" stroke-width="8" />
-                    <ellipse cx="300" cy="28" rx="50" ry="17" fill="none" stroke="#D946EF" stroke-width="2" />
-                  </svg>
-                </div>
-
-                <!-- LAYER 4: Bacon (Two Wavy Strips) -->
-                <div id="layer-4" class="absolute w-[360px] flex justify-center will-change-transform" style="transform: translateY(-235px);">
-                  <svg class="w-full drop-shadow-[0_15px_22px_rgba(0,0,0,0.7)]" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M30 35 Q60 10 90 30 T150 25 T210 32 T260 20" fill="none" stroke="#451A03" stroke-width="16" stroke-linecap="round" />
-                    <path d="M30 35 Q60 10 90 30 T150 25 T210 32 T260 20" fill="none" stroke="#991B1B" stroke-width="12" stroke-linecap="round" />
-                    <path d="M35 34 Q60 13 90 31 T150 26 T210 32 T255 21" fill="none" stroke="#F87171" stroke-width="3" stroke-linecap="round" />
-                    <path d="M140 40 Q190 15 230 35 T290 28 T345 32 T380 15" fill="none" stroke="#3B1200" stroke-width="17" stroke-linecap="round" />
-                    <path d="M140 40 Q190 15 230 35 T290 28 T345 32 T380 15" fill="none" stroke="#881337" stroke-width="13" stroke-linecap="round" />
-                    <path d="M145 39 Q190 18 230 36 T290 29 T345 32 T375 17" fill="none" stroke="#FCA5A5" stroke-width="3.5" stroke-linecap="round" />
-                  </svg>
-                </div>
-
-                <!-- LAYER 3: Melted Cheese Slice -->
-                <div id="layer-3" class="absolute w-[365px] flex justify-center will-change-transform" style="transform: translateY(-165px);">
-                  <svg class="w-full drop-shadow-[0_15px_20px_rgba(0,0,0,0.7)]" viewBox="0 0 400 55" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M30 20C40 10 360 10 370 20C380 30 375 42 360 48C345 53 330 45 315 52C295 62 270 48 245 50C220 52 205 45 190 53C170 60 155 45 130 48C100 52 85 45 70 54C55 60 40 45 30 35C22 27 20 25 30 20Z" fill="url(#cheese-grad)" />
-                    <path d="M45 22C100 12 300 12 355 22" stroke="#FFF" stroke-width="2" opacity="0.3" stroke-linecap="round" />
+                <!-- LAYER 2: Fire-Roasted Artisan Sausages -->
+                <div id="layer-2" class="absolute w-[365px] flex justify-center will-change-transform realistic-shadow z-20" style="transform: translateY(-130px);">
+                  <svg viewBox="0 0 400 95" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                      <linearGradient id="cheese-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#FBBF24" />
-                        <stop offset="40%" stop-color="#F59E0B" />
-                        <stop offset="100%" stop-color="#D97706" />
+                      <radialGradient id="sausage-grad" cx="40%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#C86D44"/>
+                        <stop offset="45%" stop-color="#8E3B1E"/>
+                        <stop offset="85%" stop-color="#4E1C0B"/>
+                        <stop offset="100%" stop-color="#290D04"/>
+                      </radialGradient>
+                    </defs>
+                    <!-- Rear roasted sausage -->
+                    <rect x="65" y="18" width="235" height="44" rx="22" transform="rotate(-12 180 40)" fill="url(#sausage-grad)" filter="url(#char-grill)"/>
+                    <path d="M95 34C145 24 205 16 262 12" stroke="#F5B08E" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+                    <!-- Front roasted sausage -->
+                    <rect x="92" y="34" width="245" height="48" rx="24" transform="rotate(-14 210 58)" fill="url(#sausage-grad)" filter="url(#char-grill)"/>
+                    <!-- Glossy sear & char marks -->
+                    <path d="M122 54C175 42 232 32 292 26" stroke="#FFD1B8" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M168 42L178 68M212 34L222 60M256 26L266 52" stroke="#240B03" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                  </svg>
+                </div>
+
+                <!-- LAYER 1: Toasted Artisan Bottom Bun with Mustard/Ketchup Pool (Fixed on Plate) -->
+                <div id="layer-1" class="absolute w-[385px] flex justify-center realistic-shadow z-10" style="transform: translateY(-4px);">
+                  <svg viewBox="0 0 420 110" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="bun-crumb" cx="50%" cy="35%" r="60%">
+                        <stop offset="0%" stop-color="#FCE8B2"/>
+                        <stop offset="65%" stop-color="#E5B96B"/>
+                        <stop offset="100%" stop-color="#B57A2E"/>
+                      </radialGradient>
+                      <linearGradient id="bun-crust-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#A85A24"/>
+                        <stop offset="60%" stop-color="#6B310E"/>
+                        <stop offset="100%" stop-color="#361504"/>
                       </linearGradient>
                     </defs>
-                  </svg>
-                </div>
-
-                <!-- LAYER 2: Beef Patty -->
-                <div id="layer-2" class="absolute w-[370px] flex justify-center will-change-transform" style="transform: translateY(-135px);">
-                  <svg class="w-full drop-shadow-[0_20px_25px_rgba(0,0,0,0.8)]" viewBox="0 0 400 75" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 35C22 15 90 5 200 5C310 5 378 15 378 35C378 55 330 70 200 70C70 70 22 55 22 35Z" fill="url(#patty-grad)" />
-                    <ellipse cx="200" cy="38" rx="165" ry="24" fill="#361B0D" opacity="0.6" />
-                    <line x1="85" y1="25" x2="115" y2="45" stroke="#1A0D06" stroke-width="5" stroke-linecap="round" />
-                    <line x1="135" y1="22" x2="165" y2="46" stroke="#1A0D06" stroke-width="5.5" stroke-linecap="round" />
-                    <line x1="185" y1="20" x2="215" y2="47" stroke="#1A0D06" stroke-width="5.5" stroke-linecap="round" />
-                    <line x1="235" y1="22" x2="265" y2="46" stroke="#1A0D06" stroke-width="5.5" stroke-linecap="round" />
-                    <line x1="285" y1="25" x2="315" y2="45" stroke="#1A0D06" stroke-width="5" stroke-linecap="round" />
-                    <ellipse cx="200" cy="20" rx="130" ry="10" fill="#F59E0B" opacity="0.12" />
-                    <defs>
-                      <radialGradient id="patty-grad" cx="50%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#542912" />
-                        <stop offset="60%" stop-color="#301507" />
-                        <stop offset="100%" stop-color="#190B04" />
-                      </radialGradient>
-                    </defs>
-                  </svg>
-                </div>
-
-                <!-- LAYER 1: Bottom Bun -->
-                <div id="layer-1" class="absolute w-[360px] flex justify-center" style="transform: translateY(-5px);">
-                  <svg class="w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M25 35C25 15 90 5 200 5C310 5 375 15 375 35C375 55 330 75 200 75C70 75 25 55 25 35Z" fill="url(#bottom-bun-grad)" />
-                    <ellipse cx="200" cy="25" rx="155" ry="15" fill="#D97706" opacity="0.3" />
-                    <defs>
-                      <radialGradient id="bottom-bun-grad" cx="50%" cy="20%" r="70%">
-                        <stop offset="0%" stop-color="#C66A23" />
-                        <stop offset="45%" stop-color="#8C3F0D" />
-                        <stop offset="100%" stop-color="#3D1400" />
-                      </radialGradient>
-                    </defs>
+                    <!-- Baked lower crust -->
+                    <path d="M26 46C26 78 92 102 210 102C328 102 394 78 394 46Z" fill="url(#bun-crust-bottom)" filter="url(#flour-crust)"/>
+                    <!-- Golden toasted open crumb top surface -->
+                    <ellipse cx="210" cy="44" rx="184" ry="30" fill="url(#bun-crumb)" stroke="#8A481B" stroke-width="3"/>
+                    <!-- Melted mustard & ketchup pool on front lip -->
+                    <path d="M98 48C125 42 162 46 178 58C188 66 172 78 145 78C118 78 88 68 98 48Z" fill="#F4B400"/>
+                    <path d="M126 50C148 48 175 54 184 64C170 70 144 68 126 50Z" fill="#D91E18" opacity="0.88"/>
+                    <path d="M106 58C115 68 128 74 142 74" stroke="#FFF3CD" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
                   </svg>
                 </div>
 
               </div>
 
               <!-- FIXED CHARCOAL PLATE CENTERED DIRECTLY UNDER BURGER -->
-              <div class="plate-container absolute bottom-0 left-1/2 -translate-x-1/2 w-[540px] h-[180px] flex items-center justify-center pointer-events-none z-0">
-                <div class="charcoal-plate w-full h-full rounded-[50%] border-t border-[#D5B36A]/30"></div>
+              <div class="plate-container absolute bottom-0 left-1/2 -translate-x-1/2 w-[550px] h-[185px] flex items-center justify-center pointer-events-none z-0">
+                <div class="charcoal-plate w-full h-full rounded-[50%] border-t border-[#D5B36A]/35"></div>
               </div>
 
             </div>
@@ -338,17 +388,14 @@
 
   <script>
     const timeline = {
-      pattyCheese: { start: 0.0, end: 1.1, startY: -135, endY: -35 },
-      bacon:       { start: 1.1, end: 1.8, startY: -235, endY: -60 },
-      onion:       { start: 1.8, end: 2.5, startY: -300, endY: -75 },
-      tomato:      { start: 2.5, end: 3.2, startY: -370, endY: -92 },
-      lettuce:     { start: 3.2, end: 3.8, startY: -440, endY: -115 },
-      topBun:      { start: 3.8, end: 4.5, startY: -510, endY: -138 }
+      sausages: { start: 0.0, end: 1.0, startY: -130, endY: -36 },
+      bacon:    { start: 0.9, end: 2.0, startY: -210, endY: -58 },
+      egg:      { start: 1.8, end: 3.0, startY: -295, endY: -78 },
+      feta:     { start: 2.6, end: 3.7, startY: -380, endY: -92 },
+      topBun:   { start: 3.3, end: 4.5, startY: -470, endY: -112 }
     };
 
     const layers = {
-      8: document.getElementById('layer-8'),
-      7: document.getElementById('layer-7'),
       6: document.getElementById('layer-6'),
       5: document.getElementById('layer-5'),
       4: document.getElementById('layer-4'),
@@ -358,8 +405,6 @@
     };
 
     const trackers = {
-      8: document.getElementById('tracker-8'),
-      7: document.getElementById('tracker-7'),
       6: document.getElementById('tracker-6'),
       5: document.getElementById('tracker-5'),
       4: document.getElementById('tracker-4'),
@@ -370,6 +415,7 @@
 
     const scrollTrack = document.getElementById('scroll-track');
     const scrollHint = document.getElementById('scroll-hint');
+    let scrollProgress = 0;
 
     function lerp(start, end, t) {
       return start + (end - start) * t;
@@ -380,65 +426,48 @@
     }
 
     function updateScene(t) {
-      let tPatty = Math.max(0, Math.min(1, (t - timeline.pattyCheese.start) / (timeline.pattyCheese.end - timeline.pattyCheese.start)));
-      let yPatty = lerp(timeline.pattyCheese.startY, timeline.pattyCheese.endY, easeInOutQuad(tPatty));
-      layers[2].style.transform = `translateY(${yPatty}px)`;
-      layers[3].style.transform = `translateY(${yPatty - 30}px)`;
-
-      let tBacon = Math.max(0, Math.min(1, (t - timeline.bacon.start) / (timeline.bacon.end - timeline.bacon.start)));
-      let yBacon = lerp(timeline.bacon.startY, timeline.bacon.endY, easeInOutQuad(tBacon));
-      layers[4].style.transform = `translateY(${yBacon}px)`;
-
-      let tOnion = Math.max(0, Math.min(1, (t - timeline.onion.start) / (timeline.onion.end - timeline.onion.start)));
-      let yOnion = lerp(timeline.onion.startY, timeline.onion.endY, easeInOutQuad(tOnion));
-      layers[5].style.transform = `translateY(${yOnion}px)`;
-
-      let tTomato = Math.max(0, Math.min(1, (t - timeline.tomato.start) / (timeline.tomato.end - timeline.tomato.start)));
-      let yTomato = lerp(timeline.tomato.startY, timeline.tomato.endY, easeInOutQuad(tTomato));
-      layers[6].style.transform = `translateY(${yTomato}px)`;
-
-      let tLettuce = Math.max(0, Math.min(1, (t - timeline.lettuce.start) / (timeline.lettuce.end - timeline.lettuce.start)));
-      let yLettuce = lerp(timeline.lettuce.startY, timeline.lettuce.endY, easeInOutQuad(tLettuce));
-      layers[7].style.transform = `translateY(${yLettuce}px)`;
-
-      let tTopBun = Math.max(0, Math.min(1, (t - timeline.topBun.start) / (timeline.topBun.end - timeline.topBun.start)));
-      let yTopBun = lerp(timeline.topBun.startY, timeline.topBun.endY, easeInOutQuad(tTopBun));
-      layers[8].style.transform = `translateY(${yTopBun}px)`;
-
-      if (t >= 4.5) {
-        scrollHint.textContent = "Burger assembled • Scroll up to explode layers";
-      } else {
-        scrollHint.textContent = "Scroll down to assemble the burger";
-      }
-
-      updateTrackers(t);
-    }
-
-    function updateTrackers(t) {
-      const checkActive = (minTime) => {
-        return t >= minTime ? 'text-[#D5B36A] font-semibold' : 'text-stone-400 font-normal';
+      const calcY = (cfg) => {
+        const p = Math.max(0, Math.min(1, (t - cfg.start) / (cfg.end - cfg.start)));
+        return lerp(cfg.startY, cfg.endY, easeInOutQuad(p));
       };
-      trackers[2].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.1)}`;
-      trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.1)}`;
-      trackers[4].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.8)}`;
-      trackers[5].className = `flex items-center gap-2.5 transition-colors ${checkActive(2.5)}`;
-      trackers[6].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.2)}`;
-      trackers[7].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.8)}`;
-      trackers[8].className = `flex items-center gap-2.5 transition-colors ${checkActive(4.5)}`;
+
+      layers[2].style.transform = `translateY(${calcY(timeline.sausages)}px)`;
+      layers[3].style.transform = `translateY(${calcY(timeline.bacon)}px)`;
+      layers[4].style.transform = `translateY(${calcY(timeline.egg)}px)`;
+      layers[5].style.transform = `translateY(${calcY(timeline.feta)}px)`;
+      layers[6].style.transform = `translateY(${calcY(timeline.topBun)}px)`;
+
+      // Slightly tuck sauce & feta inward when fully closed so the closed burger looks clean and tight
+      const closeRatio = Math.max(0, Math.min(1, (t - 3.5) / 1.0));
+      layers[3].style.scale = `${1 - closeRatio * 0.08}`;
+      layers[5].style.scale = `${1 - closeRatio * 0.12}`;
+
+      scrollHint.textContent = t >= 4.45
+        ? "Burger closed • Scroll up to explode layers"
+        : "Scroll down to close the burger";
+
+      const checkActive = (minTime) =>
+        t >= minTime ? 'text-[#D5B36A] font-semibold' : 'text-stone-400 font-normal';
+
+      trackers[2].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.0)}`;
+      trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(2.0)}`;
+      trackers[4].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.0)}`;
+      trackers[5].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.7)}`;
+      trackers[6].className = `flex items-center gap-2.5 transition-colors ${checkActive(4.45)}`;
     }
 
     function handleScroll() {
       const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
       if (maxScroll <= 0) return;
-      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      const virtualTime = progress * 5.2;
-      updateScene(virtualTime);
+      scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      updateScene(scrollProgress * 4.8);
     }
 
     window.addEventListener('scroll', () => {
       requestAnimationFrame(handleScroll);
     }, { passive: true });
 
+    // Low Amber Flames around plate
     function generateFlames(containerId, count) {
       const container = document.getElementById(containerId);
       for (let i = 0; i < count; i++) {
@@ -458,11 +487,46 @@
         p.style.setProperty('--rot', `${rot}deg`);
         p.style.setProperty('--opacity', opacity);
         p.style.animationDelay = `${Math.random() * 1.5}s`;
-
         container.appendChild(p);
       }
     }
 
+    // Flour Dust & Herb Flecks Particle System (fades inward as burger closes)
+    const flourCanvas = document.getElementById('flour-canvas');
+    const fCtx = flourCanvas.getContext('2d');
+    const flourSpecs = Array.from({ length: 130 }, () => ({
+      x: 110 + Math.random() * 360,
+      y: 80 + Math.random() * 520,
+      r: Math.random() * 2.4 + 0.6,
+      isHerb: Math.random() < 0.16,
+      driftX: (Math.random() - 0.5) * 0.35,
+      driftY: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.75 + 0.2
+    }));
+
+    function animateFlour() {
+      fCtx.clearRect(0, 0, flourCanvas.width, flourCanvas.height);
+      const scatterFactor = Math.max(0.08, 1 - scrollProgress * 1.15);
+      flourSpecs.forEach(s => {
+        s.x += s.driftX;
+        s.y += s.driftY;
+        if (s.x < 90 || s.x > 490) s.driftX *= -1;
+        if (s.y < 70 || s.y > 610) s.driftY *= -1;
+
+        fCtx.beginPath();
+        if (s.isHerb) {
+          fCtx.ellipse(s.x, s.y, s.r * 2.1, s.r * 1.1, s.x * 0.05, 0, Math.PI * 2);
+          fCtx.fillStyle = `rgba(67, 160, 71, ${s.alpha * scatterFactor})`;
+        } else {
+          fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          fCtx.fillStyle = `rgba(255, 250, 240, ${s.alpha * scatterFactor})`;
+        }
+        fCtx.fill();
+      });
+      requestAnimationFrame(animateFlour);
+    }
+
+    // Golden Embers Background Canvas
     const canvas = document.getElementById('embers-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -505,23 +569,19 @@
       }
     }
 
-    for (let i = 0; i < 65; i++) {
-      particles.push(new Ember());
-    }
+    for (let i = 0; i < 65; i++) particles.push(new Ember());
 
     function animateEmbers() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.shadowBlur = 0;
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
+      particles.forEach(p => { p.update(); p.draw(); });
       requestAnimationFrame(animateEmbers);
     }
 
     generateFlames('flame-left', 18);
     generateFlames('flame-right', 22);
     handleScroll();
+    animateFlour();
     animateEmbers();
   </script>
 </body>
