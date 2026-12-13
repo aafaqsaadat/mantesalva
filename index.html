@@ -16,92 +16,67 @@
     }
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: #080605;
+      background-color: #030303;
       overflow-x: hidden;
     }
     .font-wordmark { font-family: 'El Messiri', sans-serif; }
     .font-restaurant { font-family: 'Cinzel', serif; }
     .font-tagline { font-family: 'Montserrat', sans-serif; }
-    .espresso-bg {
-      background: radial-gradient(circle at 72% 48%, #26180d 0%, #110b07 48%, #070504 82%);
-    }
-    .glow-orange {
-      filter: blur(75px);
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.24) 0%, rgba(213, 179, 106, 0.1) 55%, transparent 100%);
-    }
-    .plate-container {
-      perspective: 1200px;
-    }
-    .charcoal-plate {
-      transform: rotateX(58deg);
-      box-shadow: 0 45px 80px rgba(0, 0, 0, 0.95), 
-                  inset 0 0 35px rgba(0, 0, 0, 0.85),
-                  0 -4px 28px rgba(213, 179, 106, 0.2);
-      background: radial-gradient(ellipse at center, #262320 0%, #141312 62%, #0b0a09 100%);
-    }
+
     .flame-particle {
       position: absolute;
-      bottom: 20%;
+      bottom: 12%;
       border-radius: 50% 50% 20% 20%;
-      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.72) 40%, rgba(253, 224, 71, 0.92) 100%);
-      filter: blur(3px);
+      background: linear-gradient(0deg, rgba(239, 68, 68, 0) 0%, rgba(249, 115, 22, 0.55) 40%, rgba(253, 224, 71, 0.75) 100%);
+      filter: blur(4px);
       mix-blend-mode: screen;
       animation: riseFlame var(--duration) ease-in-out infinite alternate;
       opacity: var(--opacity);
     }
     @keyframes riseFlame {
       0% { transform: translateY(0) scale(1) rotate(var(--rot)); opacity: var(--opacity); }
-      100% { transform: translateY(-70px) scale(0.6) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
-    }
-    .realistic-shadow {
-      filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.88));
+      100% { transform: translateY(-65px) scale(0.55) rotate(calc(var(--rot) * 1.5)); opacity: 0; }
     }
   </style>
 </head>
-<body class="espresso-bg text-stone-100 relative">
-
-  <!-- Procedural Photorealistic Texture Filters -->
-  <svg class="hidden" width="0" height="0">
-    <defs>
-      <filter id="flour-crust" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="4" seed="8" result="noise"/>
-        <feColorMatrix type="matrix" values="1 0 0 0 0.85  0 1 0 0 0.78  0 0 1 0 0.68  0 0 0 0.34 0" in="noise" result="coloredNoise"/>
-        <feComposite operator="in" in="coloredNoise" in2="SourceGraphic" result="maskedNoise"/>
-        <feBlend mode="screen" in="SourceGraphic" in2="maskedNoise"/>
-      </filter>
-      <filter id="char-grill" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="14" result="meatNoise"/>
-        <feColorMatrix type="matrix" values="0.3 0 0 0 0.05  0 0.2 0 0 0.02  0 0 0.1 0 0.01  0 0 0 0.45 0" in="meatNoise" result="darkSpecs"/>
-        <feComposite operator="in" in="darkSpecs" in2="SourceGraphic" result="applied"/>
-        <feBlend mode="multiply" in="SourceGraphic" in2="applied"/>
-      </filter>
-    </defs>
-  </svg>
+<body class="bg-[#030303] text-stone-100 relative">
 
   <div id="scroll-track" class="relative h-[420vh] w-full">
 
-    <div class="sticky top-0 h-screen w-full overflow-hidden">
+    <div class="sticky top-0 h-screen w-full overflow-hidden bg-[#030303]">
 
-      <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute top-1/4 right-[6%] w-[48vw] h-[48vw] glow-orange"></div>
-        <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-75"></canvas>
+      <!-- FULL-BLEED REAL PHOTOGRAPH STAGE (Right-Aligned Composition) -->
+      <div class="absolute inset-0 flex items-center justify-end pointer-events-none z-0">
+        <div class="relative w-full h-full flex items-center justify-center">
+          <canvas id="burger-canvas" class="w-full h-full object-cover"></canvas>
+        </div>
       </div>
 
-      <main class="relative w-full max-w-[1920px] mx-auto h-screen flex z-10">
+      <!-- Subtle Dark Gradient Vignette on Left 40% for Crisp Logo & Text Legibility -->
+      <div class="absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#030303] via-[#030303]/92 to-transparent pointer-events-none z-10"></div>
 
-        <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity -->
-        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between border-r border-[#D5B36A]/20 bg-gradient-to-r from-black/80 to-transparent backdrop-blur-sm z-20">
+      <!-- Ambient Embers & Subtle Plate Rim Flames -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden z-10">
+        <canvas id="embers-canvas" class="absolute inset-0 w-full h-full mix-blend-screen opacity-65"></canvas>
+        <div id="flame-left" class="absolute bottom-[11%] left-[44%] w-[130px] h-[120px] opacity-80"></div>
+        <div id="flame-right" class="absolute bottom-[11%] right-[4%] w-[130px] h-[120px] opacity-80"></div>
+      </div>
+
+      <!-- LEFT 38% COLUMN: Mann té Salva Brand Identity & Scroll Guide -->
+      <main class="relative w-full max-w-[1920px] mx-auto h-screen flex z-20">
+
+        <section class="w-[38%] min-w-[360px] p-8 lg:p-12 flex flex-col justify-between">
           
           <div class="space-y-3">
-            <div class="w-full max-w-[330px]">
+            <div class="w-full max-w-[320px]">
               <svg viewBox="0 0 460 280" class="w-full h-auto drop-shadow-[0_6px_24px_rgba(213,179,106,0.18)]" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M214 26C214 22 219 21 221 25C223 28 227 27 230 16C233 27 237 28 239 25C241 21 246 22 246 26C246 29 242 31 239 29M221 29C218 31 214 29 214 26" stroke="#D5B36A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="230" cy="74" r="42" stroke="#D5B36A" stroke-width="2.2"/>
                 <circle cx="230" cy="74" r="36" fill="#D5B36A"/>
-                <g stroke="#080605" stroke-width="1.8" fill="none">
+                <g stroke="#030303" stroke-width="1.8" fill="none">
                   <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66"/>
                   <polygon points="230,44 238,66 260,74 238,82 230,104 222,82 200,74 222,66" transform="rotate(45 230 74)"/>
-                  <circle cx="230" cy="74" r="11" fill="#D5B36A" stroke="#080605" stroke-width="1.8"/>
+                  <circle cx="230" cy="74" r="11" fill="#D5B36A" stroke="#030303" stroke-width="1.8"/>
                   <circle cx="230" cy="74" r="4"/>
                 </g>
 
@@ -120,7 +95,7 @@
                 <circle cx="186" cy="176" r="2.6" fill="#F5F0E6"/>
 
                 <circle cx="223" cy="154" r="19" fill="#D5B36A"/>
-                <text x="223" y="161" text-anchor="middle" fill="#080605" font-family="'El Messiri', sans-serif" font-weight="700" font-size="22">té</text>
+                <text x="223" y="161" text-anchor="middle" fill="#030303" font-family="'El Messiri', sans-serif" font-weight="700" font-size="22">té</text>
 
                 <text x="252" y="166" text-anchor="start" fill="#F5F0E6" font-family="'El Messiri', sans-serif" font-weight="700" font-size="48" letter-spacing="1">salva</text>
                 <circle cx="261" cy="176" r="2.6" fill="#F5F0E6"/>
@@ -137,245 +112,37 @@
             </div>
 
             <h1 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6] tracking-wide pt-1">
-              Artisan Flame <span class="text-[#D5B36A]">Signature</span>
+              Double Flame <span class="text-[#D5B36A]">Signature</span>
             </h1>
             <p class="font-tagline text-stone-400 text-xs lg:text-sm leading-relaxed max-w-sm">
-              Flour-dusted sourdough brioche, farm egg, crispy smoked bacon, fire-seared sausages, crumbled feta &amp; fresh herbs.
+              Glazed sesame brioche, double flame-seared beef patties, aged cheddar melt, crispy smoked bacon, jalapeños &amp; garden-crisp greens.
             </p>
             <div class="flex items-center gap-2.5 pt-1 text-xs text-[#D5B36A] font-medium tracking-wide">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 animate-bounce"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" /></svg>
-              <span id="scroll-hint">Scroll down to close the burger</span>
+              <span id="scroll-hint">Scroll down to assemble the burger</span>
             </div>
           </div>
 
           <!-- Ingredient Layer Tracker -->
           <div class="space-y-2">
-            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Artisan Layers</span>
+            <span class="font-restaurant text-[11px] uppercase tracking-[0.2em] text-[#D5B36A] font-bold block">Build Blueprint</span>
             <div class="space-y-1.5 text-xs font-tagline">
-              <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#E8CF96]"></span> Flour-Dusted Artisan Top Bun</div>
-              <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-white"></span> Crumbled Feta &amp; Fresh Parsley</div>
-              <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Sunny-Side-Up Farm Egg</div>
-              <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Crispy Smoked Bacon &amp; Sauce Ribbons</div>
-              <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-800"></span> Fire-Roasted Artisan Sausages</div>
-              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Toasted Brioche Base &amp; Mustard</div>
+              <div id="tracker-7" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-[#E8CF96]"></span> Glazed Sesame Brioche Crown</div>
+              <div id="tracker-6" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-green-500"></span> Jalapeños &amp; Crisp Leaf Lettuce</div>
+              <div id="tracker-5" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-red-500"></span> Vine-Ripened Tomato &amp; Cheddar</div>
+              <div id="tracker-4" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-amber-900"></span> Upper Char-Grilled Beef Patty</div>
+              <div id="tracker-3" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Second Lettuce, Tomato &amp; Cheddar</div>
+              <div id="tracker-2" class="flex items-center gap-2.5 text-stone-400 transition-colors"><span class="w-2 h-2 rounded-full bg-rose-600"></span> Lower Beef Patty &amp; Crispy Bacon</div>
+              <div id="tracker-1" class="flex items-center gap-2.5 text-[#F5F0E6] font-semibold"><span class="w-2 h-2 rounded-full bg-[#D5B36A]"></span> Toasted Brioche Heel on Slate Plate</div>
             </div>
           </div>
 
           <div class="space-y-2.5">
             <button class="font-restaurant w-full py-3.5 px-6 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] hover:brightness-110 text-stone-950 font-bold text-xs lg:text-sm uppercase tracking-[0.18em] rounded-xl transition duration-300 transform active:scale-98 shadow-xl shadow-[#D5B36A]/20 flex items-center justify-center gap-2">
-              Order Artisan Burger
+              Order Double Flame Burger
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
             </button>
             <p class="font-tagline text-[10px] tracking-[0.15em] uppercase text-stone-500 text-center">Mann té Salva • The Taste From Skies</p>
-          </div>
-
-        </section>
-
-        <!-- RIGHT 62% COLUMN: Photorealistic Exploded-to-Closed Burger Stage -->
-        <section class="w-[62%] relative flex items-center justify-center h-screen select-none overflow-hidden">
-          
-          <div class="relative w-full h-full flex flex-col justify-end items-center pb-[7%]">
-
-            <div class="relative w-[580px] h-[740px] flex flex-col justify-end items-center">
-
-              <div id="flame-left" class="absolute bottom-[4%] left-[2%] w-[160px] h-[150px] pointer-events-none z-10"></div>
-              <div id="flame-right" class="absolute bottom-[4%] right-[2%] w-[160px] h-[150px] pointer-events-none z-10"></div>
-
-              <!-- Airborne Flour Dust & Herb Scatter Canvas -->
-              <canvas id="flour-canvas" width="580" height="740" class="absolute inset-0 pointer-events-none z-30"></canvas>
-
-              <div id="burger-stack" class="relative w-[420px] h-[680px] mb-[54px] flex flex-col justify-end items-center z-20">
-
-                <!-- LAYER 6: Flour-Dusted Artisan Top Bun -->
-                <div id="layer-6" class="absolute w-[390px] flex justify-center will-change-transform realistic-shadow z-40" style="transform: translateY(-470px);">
-                  <svg viewBox="0 0 420 155" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <radialGradient id="artisan-top-bun" cx="42%" cy="32%" r="68%">
-                        <stop offset="0%" stop-color="#F7EAD4"/>
-                        <stop offset="35%" stop-color="#E2BA87"/>
-                        <stop offset="68%" stop-color="#B97338"/>
-                        <stop offset="92%" stop-color="#6E3512"/>
-                        <stop offset="100%" stop-color="#3E1B07"/>
-                      </radialGradient>
-                      <radialGradient id="flour-dust-patch" cx="50%" cy="35%" r="55%">
-                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
-                        <stop offset="55%" stop-color="#F8F1E5" stop-opacity="0.32"/>
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                      </radialGradient>
-                    </defs>
-                    <!-- Organic domed rustic bun -->
-                    <path d="M24 108C18 65 82 14 210 14C338 14 402 65 396 108C392 132 340 142 210 142C80 142 28 132 24 108Z" fill="url(#artisan-top-bun)" filter="url(#flour-crust)"/>
-                    <!-- Rustic flour dust crown -->
-                    <ellipse cx="195" cy="56" rx="135" ry="38" fill="url(#flour-dust-patch)"/>
-                    <!-- Baked artisan cracks & toasted rim -->
-                    <path d="M98 48C135 42 178 44 214 52M245 45C282 46 315 55 338 68" stroke="#8C4819" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                    <path d="M26 108C45 128 115 138 210 138C305 138 375 128 394 108" stroke="#2D1204" stroke-width="5" opacity="0.5"/>
-                  </svg>
-                </div>
-
-                <!-- LAYER 5: Crumbled Feta Cheese & Fresh Chopped Parsley -->
-                <div id="layer-5" class="absolute w-[380px] flex justify-center will-change-transform realistic-shadow z-35" style="transform: translateY(-380px);">
-                  <svg viewBox="0 0 420 85" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- White feta crumbles -->
-                    <g fill="#F9F8F4">
-                      <polygon points="88,36 102,31 107,43 92,47"/>
-                      <polygon points="134,24 152,20 155,34 138,37"/>
-                      <polygon points="182,42 198,38 201,51 185,53"/>
-                      <polygon points="236,22 256,19 258,34 240,36"/>
-                      <polygon points="285,38 302,33 305,47 288,49"/>
-                      <polygon points="325,28 338,25 340,36 327,38"/>
-                      <polygon points="116,52 128,49 130,59 118,61"/>
-                      <polygon points="262,48 276,45 278,56 264,58"/>
-                    </g>
-                    <!-- Feta shadow facets -->
-                    <g fill="#D6D3CD">
-                      <polygon points="92,47 107,43 104,50 90,51"/>
-                      <polygon points="138,37 155,34 152,40 136,41"/>
-                      <polygon points="240,36 258,34 255,40 238,40"/>
-                      <polygon points="288,49 305,47 302,53 286,53"/>
-                    </g>
-                    <!-- Fresh parsley herb leaves -->
-                    <g fill="#2E7D32">
-                      <path d="M72 44C76 37 85 38 83 46C80 51 70 49 72 44Z"/>
-                      <path d="M122 33C128 26 136 29 133 36C129 41 119 38 122 33Z"/>
-                      <path d="M168 30C175 24 183 27 179 34C175 39 165 35 168 30Z"/>
-                      <path d="M214 36C220 29 229 31 225 39C221 44 211 41 214 36Z"/>
-                      <path d="M270 31C277 25 285 28 281 35C277 40 267 36 270 31Z"/>
-                      <path d="M312 45C319 39 327 42 323 49C319 54 309 50 312 45Z"/>
-                      <path d="M346 35C353 29 360 32 356 39C352 44 343 40 346 35Z"/>
-                    </g>
-                    <g fill="#66BB6A">
-                      <circle cx="158" cy="46" r="3.5"/>
-                      <circle cx="205" cy="24" r="3"/>
-                      <circle cx="296" cy="24" r="3.5"/>
-                    </g>
-                  </svg>
-                </div>
-
-                <!-- LAYER 4: Sunny-Side-Up Farm Egg -->
-                <div id="layer-4" class="absolute w-[385px] flex justify-center will-change-transform realistic-shadow z-30" style="transform: translateY(-295px);">
-                  <svg viewBox="0 0 420 95" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <radialGradient id="egg-white" cx="50%" cy="45%" r="55%">
-                        <stop offset="0%" stop-color="#FFFFFF"/>
-                        <stop offset="72%" stop-color="#F4EFE6"/>
-                        <stop offset="92%" stop-color="#D6C6B2"/>
-                        <stop offset="100%" stop-color="#8A5A32"/>
-                      </radialGradient>
-                      <radialGradient id="egg-yolk" cx="42%" cy="35%" r="60%">
-                        <stop offset="0%" stop-color="#FFE066"/>
-                        <stop offset="45%" stop-color="#FFA500"/>
-                        <stop offset="85%" stop-color="#E66000"/>
-                        <stop offset="100%" stop-color="#B83D00"/>
-                      </radialGradient>
-                    </defs>
-                    <!-- Crispy-edged organic fried egg white -->
-                    <path d="M46 52C38 35 88 20 155 18C225 16 322 18 368 34C392 43 386 64 345 72C290 83 145 84 82 72C52 66 50 60 46 52Z" fill="url(#egg-white)" stroke="#9E6838" stroke-width="2.5"/>
-                    <!-- Golden runny yolk -->
-                    <ellipse cx="212" cy="42" rx="64" ry="24" fill="url(#egg-yolk)"/>
-                    <!-- Glossy specular highlight on yolk -->
-                    <ellipse cx="192" cy="34" rx="22" ry="6" transform="rotate(-8 192 34)" fill="#FFFFFF" opacity="0.65"/>
-                    <!-- Cracked black pepper & herb flecks on egg -->
-                    <g fill="#1F1916" opacity="0.8">
-                      <circle cx="132" cy="48" r="1.8"/><circle cx="148" cy="56" r="1.5"/><circle cx="176" cy="52" r="2"/>
-                      <circle cx="255" cy="46" r="1.8"/><circle cx="278" cy="54" r="1.6"/><circle cx="305" cy="44" r="1.9"/>
-                      <circle cx="225" cy="36" r="1.5"/><circle cx="198" cy="48" r="1.6"/>
-                    </g>
-                    <g fill="#2E7D32">
-                      <path d="M114 42C119 37 125 39 122 45Z"/>
-                      <path d="M292 38C297 33 303 35 300 41Z"/>
-                      <path d="M164 60C169 55 175 57 172 63Z"/>
-                    </g>
-                  </svg>
-                </div>
-
-                <!-- LAYER 3: Crispy Smoked Bacon & Dynamic Mustard/Ketchup Sauce Ribbons -->
-                <div id="layer-3" class="absolute w-[405px] flex justify-center will-change-transform realistic-shadow z-25" style="transform: translateY(-210px);">
-                  <svg viewBox="0 0 430 110" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="bacon-meat" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#7A2021"/>
-                        <stop offset="25%" stop-color="#C84B4E"/>
-                        <stop offset="50%" stop-color="#8C2628"/>
-                        <stop offset="78%" stop-color="#D45D5F"/>
-                        <stop offset="100%" stop-color="#5C1617"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Ketchup crimson ribbon splash -->
-                    <path d="M145 78C195 62 275 34 358 18C374 15 384 22 375 30C365 38 352 28 362 22" stroke="#D91E18" stroke-width="7.5" stroke-linecap="round"/>
-                    <path d="M150 76C205 58 278 32 355 17" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-
-                    <!-- Crispy wavy smoked bacon strip -->
-                    <path d="M48 44C82 32 118 52 158 46C198 40 242 58 286 52C326 46 355 58 378 52L372 74C345 80 318 68 280 74C236 80 194 64 154 70C114 76 78 58 44 68Z" fill="url(#bacon-meat)" filter="url(#char-grill)"/>
-                    <!-- Bacon marbled fat streaks -->
-                    <path d="M52 53C86 43 120 61 158 55C198 49 240 67 284 61C322 56 350 66 374 61" stroke="#F7D6D0" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
-                    <path d="M50 61C84 51 118 68 156 62C196 56 238 73 282 67" stroke="#F5B7B1" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
-
-                    <!-- Golden mustard ribbon splash -->
-                    <path d="M75 94C135 66 218 36 318 16" stroke="#F4B400" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M80 92C140 64 220 35 314 16" stroke="#FFE57F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-                    <circle cx="332" cy="13" r="4.5" fill="#F4B400"/>
-                    <circle cx="348" cy="18" r="2.8" fill="#F4B400"/>
-                  </svg>
-                </div>
-
-                <!-- LAYER 2: Fire-Roasted Artisan Sausages -->
-                <div id="layer-2" class="absolute w-[365px] flex justify-center will-change-transform realistic-shadow z-20" style="transform: translateY(-130px);">
-                  <svg viewBox="0 0 400 95" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <radialGradient id="sausage-grad" cx="40%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#C86D44"/>
-                        <stop offset="45%" stop-color="#8E3B1E"/>
-                        <stop offset="85%" stop-color="#4E1C0B"/>
-                        <stop offset="100%" stop-color="#290D04"/>
-                      </radialGradient>
-                    </defs>
-                    <!-- Rear roasted sausage -->
-                    <rect x="65" y="18" width="235" height="44" rx="22" transform="rotate(-12 180 40)" fill="url(#sausage-grad)" filter="url(#char-grill)"/>
-                    <path d="M95 34C145 24 205 16 262 12" stroke="#F5B08E" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
-                    <!-- Front roasted sausage -->
-                    <rect x="92" y="34" width="245" height="48" rx="24" transform="rotate(-14 210 58)" fill="url(#sausage-grad)" filter="url(#char-grill)"/>
-                    <!-- Glossy sear & char marks -->
-                    <path d="M122 54C175 42 232 32 292 26" stroke="#FFD1B8" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
-                    <path d="M168 42L178 68M212 34L222 60M256 26L266 52" stroke="#240B03" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
-                  </svg>
-                </div>
-
-                <!-- LAYER 1: Toasted Artisan Bottom Bun with Mustard/Ketchup Pool (Fixed on Plate) -->
-                <div id="layer-1" class="absolute w-[385px] flex justify-center realistic-shadow z-10" style="transform: translateY(-4px);">
-                  <svg viewBox="0 0 420 110" class="w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <radialGradient id="bun-crumb" cx="50%" cy="35%" r="60%">
-                        <stop offset="0%" stop-color="#FCE8B2"/>
-                        <stop offset="65%" stop-color="#E5B96B"/>
-                        <stop offset="100%" stop-color="#B57A2E"/>
-                      </radialGradient>
-                      <linearGradient id="bun-crust-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#A85A24"/>
-                        <stop offset="60%" stop-color="#6B310E"/>
-                        <stop offset="100%" stop-color="#361504"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Baked lower crust -->
-                    <path d="M26 46C26 78 92 102 210 102C328 102 394 78 394 46Z" fill="url(#bun-crust-bottom)" filter="url(#flour-crust)"/>
-                    <!-- Golden toasted open crumb top surface -->
-                    <ellipse cx="210" cy="44" rx="184" ry="30" fill="url(#bun-crumb)" stroke="#8A481B" stroke-width="3"/>
-                    <!-- Melted mustard & ketchup pool on front lip -->
-                    <path d="M98 48C125 42 162 46 178 58C188 66 172 78 145 78C118 78 88 68 98 48Z" fill="#F4B400"/>
-                    <path d="M126 50C148 48 175 54 184 64C170 70 144 68 126 50Z" fill="#D91E18" opacity="0.88"/>
-                    <path d="M106 58C115 68 128 74 142 74" stroke="#FFF3CD" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-                  </svg>
-                </div>
-
-              </div>
-
-              <!-- FIXED CHARCOAL PLATE CENTERED DIRECTLY UNDER BURGER -->
-              <div class="plate-container absolute bottom-0 left-1/2 -translate-x-1/2 w-[550px] h-[185px] flex items-center justify-center pointer-events-none z-0">
-                <div class="charcoal-plate w-full h-full rounded-[50%] border-t border-[#D5B36A]/35"></div>
-              </div>
-
-            </div>
-
           </div>
 
         </section>
@@ -387,24 +154,13 @@
   </div>
 
   <script>
-    const timeline = {
-      sausages: { start: 0.0, end: 1.0, startY: -130, endY: -36 },
-      bacon:    { start: 0.9, end: 2.0, startY: -210, endY: -58 },
-      egg:      { start: 1.8, end: 3.0, startY: -295, endY: -78 },
-      feta:     { start: 2.6, end: 3.7, startY: -380, endY: -92 },
-      topBun:   { start: 3.3, end: 4.5, startY: -470, endY: -112 }
-    };
-
-    const layers = {
-      6: document.getElementById('layer-6'),
-      5: document.getElementById('layer-5'),
-      4: document.getElementById('layer-4'),
-      3: document.getElementById('layer-3'),
-      2: document.getElementById('layer-2'),
-      1: document.getElementById('layer-1'),
-    };
+    const scrollTrack = document.getElementById('scroll-track');
+    const scrollHint = document.getElementById('scroll-hint');
+    const burgerCanvas = document.getElementById('burger-canvas');
+    const bCtx = burgerCanvas.getContext('2d');
 
     const trackers = {
+      7: document.getElementById('tracker-7'),
       6: document.getElementById('tracker-6'),
       5: document.getElementById('tracker-5'),
       4: document.getElementById('tracker-4'),
@@ -413,74 +169,177 @@
       1: document.getElementById('tracker-1'),
     };
 
-    const scrollTrack = document.getElementById('scroll-track');
-    const scrollHint = document.getElementById('scroll-hint');
-    let scrollProgress = 0;
+    // Real photograph image loader
+    const burgerImg = new Image();
+    burgerImg.src = './burger.png';
 
-    function lerp(start, end, t) {
-      return start + (end - start) * t;
-    }
+    // Exact normalized vertical boundaries (0.0 to 1.0 of image height) matched to burger.png:
+    // Top of crown ~0.31, bottom of heel ~0.77, horizontal burger box x: 0.45..0.85
+    const SLICES = [
+      // Bottom-to-top assembly order:
+      { id: 1, yStart: 0.705, yEnd: 0.785, maxLift: 0,    tStart: 0.0, tEnd: 0.0 }, // Bottom bun (fixed on plate)
+      { id: 2, yStart: 0.650, yEnd: 0.705, maxLift: 28,   tStart: 0.0, tEnd: 1.0 }, // Lower patty & bacon
+      { id: 3, yStart: 0.595, yEnd: 0.650, maxLift: 64,   tStart: 0.6, tEnd: 1.7 }, // Lower lettuce, tomato & cheddar
+      { id: 4, yStart: 0.525, yEnd: 0.595, maxLift: 105,  tStart: 1.3, tEnd: 2.5 }, // Upper char-grilled beef patty
+      { id: 5, yStart: 0.485, yEnd: 0.525, maxLift: 150,  tStart: 2.0, tEnd: 3.2 }, // Upper tomato & melted cheddar
+      { id: 6, yStart: 0.435, yEnd: 0.485, maxLift: 198,  tStart: 2.7, tEnd: 3.9 }, // Jalapenos & upper ruffled lettuce
+      { id: 7, yStart: 0.285, yEnd: 0.435, maxLift: 255,  tStart: 3.3, tEnd: 4.5 }, // Sesame brioche top bun
+    ];
+
+    // Offscreen canvas holding the isolated burger pixels (with pure black studio background keyed out for floating layers)
+    const isolatedBurgerCanvas = document.createElement('canvas');
+    const isoCtx = isolatedBurgerCanvas.getContext('2d');
+    let imgReady = false;
+
+    burgerImg.onload = () => {
+      isolatedBurgerCanvas.width = burgerImg.naturalWidth;
+      isolatedBurgerCanvas.height = burgerImg.naturalHeight;
+      isoCtx.drawImage(burgerImg, 0, 0);
+
+      // Softly key out near-black background pixels inside the burger bounding box so lifted slices float cleanly without black boxes
+      const w = isolatedBurgerCanvas.width;
+      const h = isolatedBurgerCanvas.height;
+      const imgData = isoCtx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        if (lum < 14) {
+          data[i + 3] = 0;
+        } else if (lum < 28) {
+          data[i + 3] = Math.round(((lum - 14) / 14) * 255);
+        }
+      }
+      isoCtx.putImageData(imgData, 0, 0);
+      imgReady = true;
+      handleScroll();
+    };
 
     function easeInOutQuad(t) {
       return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     }
 
-    function updateScene(t) {
-      const calcY = (cfg) => {
-        const p = Math.max(0, Math.min(1, (t - cfg.start) / (cfg.end - cfg.start)));
-        return lerp(cfg.startY, cfg.endY, easeInOutQuad(p));
-      };
+    function renderFrame(virtualTime) {
+      const dpr = window.devicePixelRatio || 1;
+      const cw = burgerCanvas.clientWidth * dpr;
+      const ch = burgerCanvas.clientHeight * dpr;
+      if (burgerCanvas.width !== cw || burgerCanvas.height !== ch) {
+        burgerCanvas.width = cw;
+        burgerCanvas.height = ch;
+      }
 
-      layers[2].style.transform = `translateY(${calcY(timeline.sausages)}px)`;
-      layers[3].style.transform = `translateY(${calcY(timeline.bacon)}px)`;
-      layers[4].style.transform = `translateY(${calcY(timeline.egg)}px)`;
-      layers[5].style.transform = `translateY(${calcY(timeline.feta)}px)`;
-      layers[6].style.transform = `translateY(${calcY(timeline.topBun)}px)`;
+      bCtx.clearRect(0, 0, cw, ch);
+      if (!imgReady) return;
 
-      // Slightly tuck sauce & feta inward when fully closed so the closed burger looks clean and tight
-      const closeRatio = Math.max(0, Math.min(1, (t - 3.5) / 1.0));
-      layers[3].style.scale = `${1 - closeRatio * 0.08}`;
-      layers[5].style.scale = `${1 - closeRatio * 0.12}`;
+      const iw = burgerImg.naturalWidth;
+      const ih = burgerImg.naturalHeight;
 
-      scrollHint.textContent = t >= 4.45
-        ? "Burger closed • Scroll up to explode layers"
-        : "Scroll down to close the burger";
+      // Cover-fit scaling preserving aspect ratio & right-heavy framing
+      const scale = Math.max(cw / iw, ch / ih);
+      const drawW = iw * scale;
+      const drawH = ih * scale;
+      const offsetX = (cw - drawW) * 0.65; // Keep right-aligned composition
+      const offsetY = (ch - drawH) * 0.55;
 
+      // 1. Draw the untouched base photograph (plate, table surface, and everything below the burger stack)
+      bCtx.drawImage(burgerImg, 0, 0, iw, ih, offsetX, offsetY, drawW, drawH);
+
+      // 2. When exploded (virtualTime < 4.5), mask out the static burger body above the bottom bun on the base layer
+      //    and draw each real photographic slice lifted smoothly upward
+      const explodeAmount = Math.max(0, 1 - virtualTime / 4.5);
+      if (explodeAmount > 0.002) {
+        const maskX = offsetX + iw * 0.43 * scale;
+        const maskW = iw * 0.45 * scale;
+        const maskTop = offsetY + ih * 0.26 * scale;
+        const maskBottom = offsetY + ih * 0.71 * scale;
+
+        // Clear the static upper burger region on the base plate so lifted layers reveal pure dark studio backdrop behind them
+        const grad = bCtx.createRadialGradient(
+          maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.1,
+          maskX + maskW * 0.5, (maskTop + maskBottom) * 0.5, maskW * 0.65
+        );
+        grad.addColorStop(0, `rgba(3, 3, 3, ${Math.min(1, explodeAmount * 3.5)})`);
+        grad.addColorStop(0.85, `rgba(3, 3, 3, ${Math.min(1, explodeAmount * 3.5)})`);
+        grad.addColorStop(1, 'rgba(3, 3, 3, 0)');
+        bCtx.fillStyle = grad;
+        bCtx.fillRect(maskX, maskTop, maskW, maskBottom - maskTop);
+
+        // Draw each real photographic slice from bottom to top
+        const bx = iw * 0.43;
+        const bw = iw * 0.45;
+
+        SLICES.forEach((slice) => {
+          if (slice.id === 1) return; // Bottom bun remains seated on the plate
+          const progress = slice.tEnd > slice.tStart
+            ? Math.max(0, Math.min(1, (virtualTime - slice.tStart) / (slice.tEnd - slice.tStart)))
+            : 1;
+          const liftPx = slice.maxLift * (1 - easeInOutQuad(progress)) * scale;
+
+          const sy = ih * slice.yStart;
+          const sh = ih * (slice.yEnd - slice.yStart);
+          const dx = offsetX + bx * scale;
+          const dy = offsetY + sy * scale - liftPx;
+          const dw = bw * scale;
+          const dh = sh * scale;
+
+          // Realistic soft contact shadow beneath each floating slice
+          if (liftPx > 1) {
+            bCtx.save();
+            bCtx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+            bCtx.shadowBlur = 18 * dpr;
+            bCtx.shadowOffsetY = 12 * dpr;
+            bCtx.drawImage(isolatedBurgerCanvas, bx, sy, bw, sh, dx, dy, dw, dh);
+            bCtx.restore();
+          } else {
+            bCtx.drawImage(isolatedBurgerCanvas, bx, sy, bw, sh, dx, dy, dw, dh);
+          }
+        });
+      }
+    }
+
+    function updateTrackers(t) {
       const checkActive = (minTime) =>
         t >= minTime ? 'text-[#D5B36A] font-semibold' : 'text-stone-400 font-normal';
 
       trackers[2].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.0)}`;
-      trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(2.0)}`;
-      trackers[4].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.0)}`;
-      trackers[5].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.7)}`;
-      trackers[6].className = `flex items-center gap-2.5 transition-colors ${checkActive(4.45)}`;
+      trackers[3].className = `flex items-center gap-2.5 transition-colors ${checkActive(1.7)}`;
+      trackers[4].className = `flex items-center gap-2.5 transition-colors ${checkActive(2.5)}`;
+      trackers[5].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.2)}`;
+      trackers[6].className = `flex items-center gap-2.5 transition-colors ${checkActive(3.9)}`;
+      trackers[7].className = `flex items-center gap-2.5 transition-colors ${checkActive(4.5)}`;
+
+      scrollHint.textContent = t >= 4.5
+        ? "Burger assembled • Scroll up to inspect every layer"
+        : "Scroll down to assemble the burger";
     }
 
     function handleScroll() {
       const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
       if (maxScroll <= 0) return;
-      scrollProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      updateScene(scrollProgress * 4.8);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      const virtualTime = progress * 4.8;
+      renderFrame(virtualTime);
+      updateTrackers(virtualTime);
     }
 
-    window.addEventListener('scroll', () => {
-      requestAnimationFrame(handleScroll);
-    }, { passive: true });
+    window.addEventListener('scroll', () => requestAnimationFrame(handleScroll), { passive: true });
+    window.addEventListener('resize', () => requestAnimationFrame(handleScroll));
 
-    // Low Amber Flames around plate
+    // Subtle warm flames beside the plate
     function generateFlames(containerId, count) {
       const container = document.getElementById(containerId);
       for (let i = 0; i < count; i++) {
         const p = document.createElement('div');
         p.className = 'flame-particle';
-        const size = Math.random() * 24 + 14;
+        const size = Math.random() * 20 + 12;
         const left = Math.random() * 85;
         const duration = Math.random() * 1.5 + 1.0;
         const rot = Math.random() * 40 - 20;
-        const opacity = Math.random() * 0.5 + 0.5;
+        const opacity = Math.random() * 0.45 + 0.35;
 
         p.style.width = `${size}px`;
-        p.style.height = `${size * 1.6}px`;
+        p.style.height = `${size * 1.5}px`;
         p.style.left = `${left}%`;
         p.style.bottom = `${Math.random() * 15}%`;
         p.style.setProperty('--duration', `${duration}s`);
@@ -491,42 +350,7 @@
       }
     }
 
-    // Flour Dust & Herb Flecks Particle System (fades inward as burger closes)
-    const flourCanvas = document.getElementById('flour-canvas');
-    const fCtx = flourCanvas.getContext('2d');
-    const flourSpecs = Array.from({ length: 130 }, () => ({
-      x: 110 + Math.random() * 360,
-      y: 80 + Math.random() * 520,
-      r: Math.random() * 2.4 + 0.6,
-      isHerb: Math.random() < 0.16,
-      driftX: (Math.random() - 0.5) * 0.35,
-      driftY: (Math.random() - 0.5) * 0.35,
-      alpha: Math.random() * 0.75 + 0.2
-    }));
-
-    function animateFlour() {
-      fCtx.clearRect(0, 0, flourCanvas.width, flourCanvas.height);
-      const scatterFactor = Math.max(0.08, 1 - scrollProgress * 1.15);
-      flourSpecs.forEach(s => {
-        s.x += s.driftX;
-        s.y += s.driftY;
-        if (s.x < 90 || s.x > 490) s.driftX *= -1;
-        if (s.y < 70 || s.y > 610) s.driftY *= -1;
-
-        fCtx.beginPath();
-        if (s.isHerb) {
-          fCtx.ellipse(s.x, s.y, s.r * 2.1, s.r * 1.1, s.x * 0.05, 0, Math.PI * 2);
-          fCtx.fillStyle = `rgba(67, 160, 71, ${s.alpha * scatterFactor})`;
-        } else {
-          fCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          fCtx.fillStyle = `rgba(255, 250, 240, ${s.alpha * scatterFactor})`;
-        }
-        fCtx.fill();
-      });
-      requestAnimationFrame(animateFlour);
-    }
-
-    // Golden Embers Background Canvas
+    // Golden Embers Particle Canvas
     const canvas = document.getElementById('embers-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -544,12 +368,12 @@
         this.y = Math.random() * canvas.height;
       }
       reset() {
-        this.x = canvas.width * 0.5 + Math.random() * (canvas.width * 0.45);
-        this.y = canvas.height * 0.95;
-        this.vx = (Math.random() - 0.6) * 0.8;
-        this.vy = -(Math.random() * 1.6 + 0.6);
-        this.size = Math.random() * 2.2 + 0.8;
-        this.alpha = Math.random() * 0.7 + 0.3;
+        this.x = canvas.width * 0.45 + Math.random() * (canvas.width * 0.5);
+        this.y = canvas.height * 0.92;
+        this.vx = (Math.random() - 0.6) * 0.7;
+        this.vy = -(Math.random() * 1.4 + 0.5);
+        this.size = Math.random() * 2.0 + 0.7;
+        this.alpha = Math.random() * 0.65 + 0.25;
         this.life = Math.random() * 180 + 100;
       }
       update() {
@@ -563,13 +387,13 @@
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(213, 179, 106, ${this.alpha})`;
-        ctx.shadowBlur = 6;
+        ctx.shadowBlur = 5;
         ctx.shadowColor = '#D5B36A';
         ctx.fill();
       }
     }
 
-    for (let i = 0; i < 65; i++) particles.push(new Ember());
+    for (let i = 0; i < 55; i++) particles.push(new Ember());
 
     function animateEmbers() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -578,10 +402,8 @@
       requestAnimationFrame(animateEmbers);
     }
 
-    generateFlames('flame-left', 18);
-    generateFlames('flame-right', 22);
-    handleScroll();
-    animateFlour();
+    generateFlames('flame-left', 14);
+    generateFlames('flame-right', 16);
     animateEmbers();
   </script>
 </body>
