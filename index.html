@@ -42,11 +42,11 @@
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
 
-  <!-- STICKY TOP NAVIGATION -->
+  <!-- STICKY TOP NAVIGATION (MOBILE-FIRST COMPACT) -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-3 group shrink-0">
-        <svg viewBox="0 0 100 100" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <a href="#home" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+        <svg viewBox="0 0 100 100" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="44" stroke="#D5B36A" stroke-width="2.5"/>
           <circle cx="50" cy="50" r="37" fill="#D5B36A"/>
           <g stroke="#070605" stroke-width="2" fill="none">
@@ -55,11 +55,11 @@
             <circle cx="50" cy="50" r="11" fill="#D5B36A" stroke="#070605" stroke-width="2"/>
           </g>
         </svg>
-        <div class="leading-none">
-          <div class="font-wordmark text-lg sm:text-2xl font-bold tracking-wide text-[#F5F0E6]">
-            mann <span class="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#D5B36A] text-[#070605] text-[10px] sm:text-xs font-bold align-middle mx-0.5">té</span> salva
+        <div class="leading-none truncate">
+          <div class="font-wordmark text-base sm:text-2xl font-bold tracking-wide text-[#F5F0E6] truncate">
+            mann <span class="inline-flex items-center justify-center w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-[#D5B36A] text-[#070605] text-[9px] sm:text-xs font-bold align-middle mx-0.5">té</span> salva
           </div>
-          <span class="font-serif-luxury text-[8px] sm:text-[9px] tracking-[0.32em] text-[#D5B36A] uppercase block mt-1">Restaurant</span>
+          <span class="font-serif-luxury text-[7px] sm:text-[9px] tracking-[0.26em] sm:tracking-[0.32em] text-[#D5B36A] uppercase block mt-0.5 sm:mt-1">Restaurant</span>
         </div>
       </a>
 
@@ -71,57 +71,66 @@
         <a href="#contact" class="hover:text-[#D5B36A] transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#16120E] border border-[#D5B36A]/40 text-[#E8CF96] hover:border-[#D5B36A] text-xs font-semibold transition">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <button onclick="openCartDrawer()" aria-label="View Cart" class="relative flex items-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[#16120E] border border-[#D5B36A]/40 text-[#E8CF96] hover:border-[#D5B36A] text-xs font-semibold transition">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#D5B36A" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" /></svg>
           <span class="hidden sm:inline">Cart</span>
           <span id="nav-cart-count" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#D5B36A] text-[#070605]">0</span>
         </button>
 
-        <button onclick="openReservationModal()" class="font-serif-luxury px-3.5 sm:px-5 py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] rounded-lg transition">
-          Book Table
+        <button onclick="openReservationModal()" class="font-serif-luxury px-2.5 sm:px-5 py-2 sm:py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] rounded-lg whitespace-nowrap transition">
+          Book
         </button>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 1: HERO -->
-  <section id="home" class="relative min-h-[88vh] w-full overflow-hidden bg-[#070504] flex items-center pt-20">
-    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="absolute inset-0 w-full h-full object-cover object-[70%_center] select-none pointer-events-none z-0" />
-    <div class="absolute inset-y-0 left-0 w-full md:w-[58%] bg-gradient-to-r from-[#070504] via-[#070504]/90 to-transparent pointer-events-none z-10"></div>
-    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
+  <!-- SECTION 1: HERO (MOBILE-RESPONSIVE) -->
+  <section id="home" class="relative md:min-h-[88vh] w-full overflow-hidden bg-[#070504] flex flex-col md:flex-row md:items-center pt-16 sm:pt-20">
+    <!-- Desktop Background Image -->
+    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="hidden md:block absolute inset-0 w-full h-full object-cover object-[70%_center] select-none pointer-events-none z-0" />
+    <div class="hidden md:block absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-[#070504] via-[#070504]/90 to-transparent pointer-events-none z-10"></div>
+    <div class="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full py-16 z-20">
-      <div class="w-full md:w-[50%] space-y-5">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D5B36A]/35 bg-[#D5B36A]/10 backdrop-blur-sm">
+    <!-- Hero Copy -->
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full pt-8 pb-4 md:py-16 z-20">
+      <div class="w-full md:w-[50%] space-y-4 sm:space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D5B36A]/35 bg-[#D5B36A]/10 backdrop-blur-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="font-serif-luxury text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#E8CF96]">Online Delivery &amp; Dine-In • Sopore</span>
+          <span class="font-serif-luxury text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#E8CF96]">Online Delivery &amp; Dine-In • Sopore</span>
         </div>
 
-        <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
-          The Taste <br/>
+        <h1 class="font-serif-luxury text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
+          The Taste <br class="hidden sm:inline"/>
           <span class="gold-gradient-text">From Skies</span>
         </h1>
 
-        <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-lg font-light">
+        <p class="text-stone-300 text-xs sm:text-base leading-relaxed max-w-lg font-light">
           Authentic <strong class="text-[#E8CF96] font-medium">Kashmiri Wazwan</strong>, wood-fired Pizzeria, Tandoor Grills, Shanghai Express &amp; Biryanis — freshly prepared at Bypass, Mominabad, Sopore.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 text-xs text-stone-300">
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ Cash on Delivery (C.O.D)</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ UPI &amp; Cards Accepted</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ All Prices Incl. GST</span>
+        <div class="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-stone-300">
+          <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">✓ C.O.D</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">✓ UPI &amp; Cards</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10">✓ GST Incl.</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#order-menu" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/25 hover:brightness-110 transition">
-            Order Food Online
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 pt-1">
+          <a href="#order-menu" class="text-center font-serif-luxury px-4 sm:px-7 py-3 sm:py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/25 hover:brightness-110 transition">
+            Order Online
           </a>
-          <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition backdrop-blur-sm">
-            Reserve a Table
+          <button onclick="openReservationModal()" class="text-center font-serif-luxury px-4 sm:px-7 py-3 sm:py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] rounded-lg transition backdrop-blur-sm">
+            Book Table
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- Mobile Framed Hero Visual (Zero Cropping on 360px-430px Phones) -->
+    <div class="md:hidden relative w-full h-56 sm:h-72 overflow-hidden mt-1">
+      <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#070504] to-transparent z-10"></div>
+      <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="w-full h-full object-cover object-[66%_center]" />
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#070605] to-transparent z-10"></div>
     </div>
   </section>
 
@@ -155,7 +164,7 @@
     </div>
 
     <!-- Sticky Category Pill Bar -->
-    <div class="sticky top-20 z-30 bg-[#070605]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-y gold-border mb-8">
+    <div class="sticky top-16 sm:top-20 z-30 bg-[#070605]/95 backdrop-blur-md py-2.5 sm:py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-y gold-border mb-6 sm:mb-8">
       <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
     </div>
 
@@ -440,7 +449,7 @@
     const MENU_CATEGORIES = [
       {
         id: 'wazwan',
-        title: 'Kashmiri Main Course (Wazwan)',
+        shortTitle: 'Wazwan', title: 'Kashmiri Main Course (Wazwan)',
         subtitle: 'Authentic royal Kashmiri Wazwan tramis, thalis & traditional delicacies',
         items: [
           { id: 'wz-trami', name: 'MTS Signature Wazwan Trami', veg: false, tag: 'Royal Feast', desc: 'Rice, Kebab, Tabakmaaz, Chicken, Rista, Roganjosh, Gushtaba & Methimaaz.', variants: [{ label: 'Full Trami', price: 3699 }] },
@@ -466,7 +475,7 @@
       },
       {
         id: 'pizzeria',
-        title: 'Pizzeria',
+        shortTitle: 'Pizzeria', title: 'Pizzeria',
         subtitle: 'Hand-stretched crusts baked fresh with rich mozzarella & signature toppings',
         items: [
           { id: 'pz-sig', name: 'MTS Signature Chicken Pizza', veg: false, tag: 'Chef Special', desc: 'Loaded house-marinated chicken, peppers, olives & triple cheese.', variants: [{ label: 'Small', price: 280 }, { label: 'Medium', price: 400 }, { label: 'Large', price: 600 }] },
@@ -486,7 +495,7 @@
       },
       {
         id: 'starters',
-        title: 'Quick Bites, Rolls, Momos & Soups',
+        shortTitle: 'Momos & Bites', title: 'Quick Bites, Rolls, Momos & Soups',
         subtitle: 'Crispy starters, Shawarma rolls, Chicken/Mutton momos & hot soups',
         items: [
           { id: 'qb-fries', name: 'French Fries', veg: true, desc: 'Golden crispy salted potato fries.', variants: [{ label: 'Regular', price: 100 }] },
@@ -509,7 +518,7 @@
       },
       {
         id: 'tandoor',
-        title: 'Tandoor / Grill & Shanghai Express',
+        shortTitle: 'Tandoor & Chinese', title: 'Tandoor / Grill & Shanghai Express',
         subtitle: 'Charcoal clay-oven kebabs & sizzling Indo-Chinese wok favorites',
         items: [
           { id: 'td-platter', name: 'MTS Tandoori Platter', veg: false, tag: 'Must Try', desc: 'Assorted charcoal-grilled chicken tikkas, kebabs & tandoori specialties.', variants: [{ label: 'Full Platter', price: 950 }] },
@@ -534,7 +543,7 @@
       },
       {
         id: 'indian',
-        title: 'Indian Main Course & Bread Basket',
+        shortTitle: 'Indian & Breads', title: 'Indian Main Course & Bread Basket',
         subtitle: 'Rich North Indian curries, Kantis & fresh tandoor-baked rotis and naans',
         items: [
           { id: 'in-sig-butter', name: 'MTS Signature Butter Chicken', veg: false, tag: 'Signature', desc: 'House-special smoky tandoori chicken in velvety tomato-butter makhani.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 900 }] },
@@ -562,7 +571,7 @@
       },
       {
         id: 'biryani',
-        title: 'Biryani, Rice & Garden Greens',
+        shortTitle: 'Biryani & Rice', title: 'Biryani, Rice & Garden Greens',
         subtitle: 'Fragrant dum biryanis, Kashmiri pulao, salads & raita',
         items: [
           { id: 'by-wazwan-prem', name: 'MTS Wazwan Biryani (Premium)', veg: false, tag: 'Royal Dish', desc: 'Signature dum biryani layered with Wazwan delicacies, saffron & dry fruits.', variants: [{ label: 'Full', price: 950 }] },
@@ -583,7 +592,7 @@
       },
       {
         id: 'beverages',
-        title: 'Milkshakes, Coffee, Mocktails & Desserts',
+        shortTitle: 'Drinks & Sweets', title: 'Milkshakes, Coffee, Mocktails & Desserts',
         subtitle: 'Thick shakes, artisanal teas & coffees, refreshing mojitos & traditional sweets',
         items: [
           { id: 'bv-shakes-prem', name: 'Thick Milkshakes (Oreo / KitKat / Chocolate)', veg: true, desc: 'Creamy blended ice-cream shakes topped with chocolate drizzle.', variants: [{ label: 'Oreo', price: 170 }, { label: 'KitKat', price: 170 }, { label: 'Chocolate', price: 170 }] },
@@ -616,13 +625,20 @@
     let cart = {}; // key: "itemId__variantIdx" -> { id, name, variantLabel, price, qty }
     let orderType = 'Home Delivery';
 
-    // RENDER CATEGORY PILLS
+    let expandedCategories = {};
+    function toggleExpandCategory(catId) {
+      expandedCategories[catId] = !expandedCategories[catId];
+      renderMenu();
+    }
+
+    // RENDER CATEGORY PILLS (COMPACT LABELS ON MOBILE)
     function renderCategoryPills() {
       const container = document.getElementById('category-pills');
-      const allBtn = `<button onclick="setCategory('all')" class="px-4 py-2 rounded-full text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === 'all' ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">All Categories</button>`;
+      const allBtn = `<button onclick="setCategory('all')" class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === 'all' ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">All</button>`;
       const catBtns = MENU_CATEGORIES.map(c => `
-        <button onclick="setCategory('${c.id}')" class="px-4 py-2 rounded-full text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === c.id ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">
-          ${c.title}
+        <button onclick="setCategory('${c.id}')" class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === c.id ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">
+          <span class="sm:hidden">${c.shortTitle || c.title}</span>
+          <span class="hidden sm:inline">${c.title}</span>
         </button>
       `).join('');
       container.innerHTML = allBtn + catBtns;
@@ -675,18 +691,22 @@
         return;
       }
 
-      container.innerHTML = filteredCats.map(cat => `
-        <div class="space-y-5">
-          <div class="border-b gold-border pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+      const isMobile = window.innerWidth < 640;
+      container.innerHTML = filteredCats.map(cat => {
+        const shouldLimit = isMobile && activeCategory === 'all' && !query && !expandedCategories[cat.id] && cat.items.length > 4;
+        const visibleItems = shouldLimit ? cat.items.slice(0, 4) : cat.items;
+        return `
+        <div class="space-y-3.5 sm:space-y-5">
+          <div class="border-b gold-border pb-2.5 sm:pb-3 flex items-end justify-between gap-2">
             <div>
-              <h3 class="font-serif-luxury text-2xl font-bold text-[#F5F0E6]">${cat.title}</h3>
-              <p class="text-xs text-stone-400 mt-0.5">${cat.subtitle}</p>
+              <h3 class="font-serif-luxury text-lg sm:text-2xl font-bold text-[#F5F0E6]">${cat.title}</h3>
+              <p class="text-[11px] sm:text-xs text-stone-400 mt-0.5 line-clamp-1 sm:line-clamp-none">${cat.subtitle}</p>
             </div>
-            <span class="text-[11px] text-[#D5B36A] font-medium">${cat.items.length} items</span>
+            <span class="text-[11px] text-[#D5B36A] font-medium shrink-0">${cat.items.length} items</span>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-4">
-            ${cat.items.map(item => {
+          <div class="grid md:grid-cols-2 gap-3 sm:gap-4">
+            ${visibleItems.map(item => {
               const vIdx = selectedVariantIdx[item.id] || 0;
               const activeVar = item.variants[vIdx];
               const cartKey = `${item.id}__${vIdx}`;
@@ -717,26 +737,32 @@
                   </div>`;
 
               return `
-                <div class="p-5 rounded-2xl bg-[#0F0D0B] border gold-border hover:border-[#D5B36A]/45 transition flex justify-between items-start gap-4">
-                  <div class="space-y-1.5">
-                    <div class="flex items-center gap-2 flex-wrap">
+                <div class="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[#0F0D0B] border gold-border hover:border-[#D5B36A]/45 transition flex justify-between items-start gap-3">
+                  <div class="space-y-1 sm:space-y-1.5 min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                       ${vegBadge}
-                      <h4 class="font-serif-luxury text-sm sm:text-base font-bold text-[#F5F0E6]">${item.name}</h4>
-                      ${item.tag ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] font-semibold uppercase tracking-wider">${item.tag}</span>` : ''}
+                      <h4 class="font-serif-luxury text-[13px] sm:text-base font-bold text-[#F5F0E6] leading-snug">${item.name}</h4>
+                      ${item.tag ? `<span class="text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] font-semibold uppercase tracking-wider">${item.tag}</span>` : ''}
                     </div>
-                    <div class="font-serif-luxury text-sm font-bold text-[#D5B36A]">₹${activeVar.price} <span class="text-[10px] font-sans font-normal text-stone-500">(${activeVar.label})</span></div>
-                    <p class="text-xs text-stone-400 leading-relaxed">${item.desc}</p>
+                    <div class="font-serif-luxury text-xs sm:text-sm font-bold text-[#D5B36A]">₹${activeVar.price} <span class="text-[10px] font-sans font-normal text-stone-500">(${activeVar.label})</span></div>
+                    <p class="text-[11px] sm:text-xs text-stone-400 leading-relaxed">${item.desc}</p>
                     ${variantPills}
                   </div>
-                  <div class="shrink-0 pt-1">
+                  <div class="shrink-0 pt-0.5">
                     ${actionControl}
                   </div>
                 </div>
               `;
             }).join('')}
           </div>
+          ${shouldLimit ? `
+            <button onclick="toggleExpandCategory('${cat.id}')" class="w-full py-2.5 rounded-xl bg-[#0F0D0B] border border-[#D5B36A]/35 text-[#E8CF96] font-serif-luxury text-[11px] font-bold uppercase tracking-wider hover:bg-[#D5B36A]/10 transition">
+              Show All ${cat.items.length} ${cat.shortTitle || cat.title} Items ↓
+            </button>
+          ` : ''}
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // RENDER SPECIALS & DONATE CARDS
