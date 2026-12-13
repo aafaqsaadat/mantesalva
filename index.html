@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mann té Salva Restaurant | The Taste From Skies — Sopore</title>
+  <title>Mann té Salva Restaurant | Order Online & Dine-In — Sopore</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,7 @@
       --brand-gold: #D5B36A;
       --brand-gold-light: #E8CF96;
       --brand-dark: #070605;
+      --brand-surface: #0F0D0B;
     }
     body {
       font-family: 'Montserrat', sans-serif;
@@ -23,30 +24,29 @@
     }
     .font-wordmark { font-family: 'El Messiri', sans-serif; }
     .font-serif-luxury { font-family: 'Cinzel', serif; }
-    .font-sans-clean { font-family: 'Montserrat', sans-serif; }
 
     .gold-gradient-text {
       background: linear-gradient(135deg, #F3DFA8 0%, #D5B36A 50%, #A9823A 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .gold-border {
-      border-color: rgba(213, 179, 106, 0.22);
-    }
+    .gold-border { border-color: rgba(213, 179, 106, 0.22); }
     .glass-nav {
-      background: rgba(7, 6, 5, 0.84);
+      background: rgba(7, 6, 5, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(213, 179, 106, 0.16);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black">
+<body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
 
   <!-- STICKY TOP NAVIGATION -->
-  <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-      <a href="#home" class="flex items-center gap-3 group">
-        <svg viewBox="0 0 100 100" class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 group shrink-0">
+        <svg viewBox="0 0 100 100" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="50" cy="50" r="44" stroke="#D5B36A" stroke-width="2.5"/>
           <circle cx="50" cy="50" r="37" fill="#D5B36A"/>
           <g stroke="#070605" stroke-width="2" fill="none">
@@ -56,438 +56,853 @@
           </g>
         </svg>
         <div class="leading-none">
-          <div class="font-wordmark text-xl lg:text-2xl font-bold tracking-wide text-[#F5F0E6]">
-            mann <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D5B36A] text-[#070605] text-xs font-bold align-middle mx-0.5">té</span> salva
+          <div class="font-wordmark text-lg sm:text-2xl font-bold tracking-wide text-[#F5F0E6]">
+            mann <span class="inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#D5B36A] text-[#070605] text-[10px] sm:text-xs font-bold align-middle mx-0.5">té</span> salva
           </div>
-          <span class="font-serif-luxury text-[9px] tracking-[0.32em] text-[#D5B36A] uppercase block mt-1">Restaurant</span>
+          <span class="font-serif-luxury text-[8px] sm:text-[9px] tracking-[0.32em] text-[#D5B36A] uppercase block mt-1">Restaurant</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.18em] text-stone-300">
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium uppercase tracking-[0.18em] text-stone-300">
         <a href="#home" class="hover:text-[#D5B36A] transition-colors">Home</a>
-        <a href="#about" class="hover:text-[#D5B36A] transition-colors">About Us</a>
-        <a href="#menu" class="hover:text-[#D5B36A] transition-colors">Menu</a>
-        <a href="#ambiance" class="hover:text-[#D5B36A] transition-colors">Experience</a>
-        <a href="#testimonials" class="hover:text-[#D5B36A] transition-colors">Testimonials</a>
+        <a href="#order-menu" class="hover:text-[#D5B36A] transition-colors">Order Menu</a>
+        <a href="#specials" class="hover:text-[#D5B36A] transition-colors">Pre-Order Specials</a>
+        <a href="#about" class="hover:text-[#D5B36A] transition-colors">Our Story</a>
         <a href="#contact" class="hover:text-[#D5B36A] transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button onclick="openReservationModal()" class="font-serif-luxury px-5 py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold uppercase tracking-[0.2em] rounded transition-all duration-300">
-          Reservation
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-lg bg-[#16120E] border border-[#D5B36A]/40 text-[#E8CF96] hover:border-[#D5B36A] text-xs font-semibold transition">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#D5B36A" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" /></svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span id="nav-cart-count" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#D5B36A] text-[#070605]">0</span>
+        </button>
+
+        <button onclick="openReservationModal()" class="font-serif-luxury px-3.5 sm:px-5 py-2.5 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] rounded-lg transition">
+          Book Table
         </button>
       </div>
     </div>
   </header>
 
-  <!-- SECTION 1: CLEAN FULL-BLEED FLAME BURGER HERO (NO SCROLLING EFFECT) -->
-  <section id="home" class="relative min-h-screen w-full overflow-hidden bg-[#070504] flex items-center">
-    <!-- Full-bleed watermark-free burger photograph -->
-    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature Burger" class="absolute inset-0 w-full h-full object-cover object-[68%_center] select-none pointer-events-none z-0" />
+  <!-- SECTION 1: HERO -->
+  <section id="home" class="relative min-h-[88vh] w-full overflow-hidden bg-[#070504] flex items-center pt-20">
+    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="absolute inset-0 w-full h-full object-cover object-[70%_center] select-none pointer-events-none z-0" />
+    <div class="absolute inset-y-0 left-0 w-full md:w-[58%] bg-gradient-to-r from-[#070504] via-[#070504]/90 to-transparent pointer-events-none z-10"></div>
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
 
-    <!-- Left-side gradient for crisp text contrast -->
-    <div class="absolute inset-y-0 left-0 w-full md:w-[54%] bg-gradient-to-r from-[#070504] via-[#070504]/85 to-transparent pointer-events-none z-10"></div>
-    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
-
-    <!-- Hero Copy -->
-    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 w-full py-28 z-20">
-      <div class="w-full md:w-[46%] space-y-6">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full py-16 z-20">
+      <div class="w-full md:w-[50%] space-y-5">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#D5B36A]/35 bg-[#D5B36A]/10 backdrop-blur-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D5B36A]"></span>
-          <span class="font-serif-luxury text-[11px] tracking-[0.25em] uppercase text-[#E8CF96]">Mann té Salva • Sopore</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-serif-luxury text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#E8CF96]">Online Delivery &amp; Dine-In • Sopore</span>
         </div>
 
-        <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+        <h1 class="font-serif-luxury text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
           The Taste <br/>
           <span class="gold-gradient-text">From Skies</span>
         </h1>
 
-        <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-md font-light">
-          Experience culinary bliss as we bring you <strong class="text-[#E8CF96] font-medium">The Taste From Skies</strong> — a divine fusion of flavors inspired by an ancient blessing, crafted fresh in Sopore.
+        <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-lg font-light">
+          Authentic <strong class="text-[#E8CF96] font-medium">Kashmiri Wazwan</strong>, wood-fired Pizzeria, Tandoor Grills, Shanghai Express &amp; Biryanis — freshly prepared at Bypass, Mominabad, Sopore.
         </p>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-stone-300">
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ Cash on Delivery (C.O.D)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ UPI &amp; Cards Accepted</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">✓ All Prices Incl. GST</span>
+        </div>
 
         <div class="flex flex-wrap items-center gap-4 pt-2">
-          <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/20 hover:brightness-110 transition">
-            Book a Table
-          </button>
-          <a href="#menu" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition backdrop-blur-sm">
-            Explore Menu
+          <a href="#order-menu" class="font-serif-luxury px-7 py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold text-xs uppercase tracking-[0.2em] rounded-lg shadow-lg shadow-[#D5B36A]/25 hover:brightness-110 transition">
+            Order Food Online
           </a>
+          <button onclick="openReservationModal()" class="font-serif-luxury px-7 py-3.5 border border-stone-700 hover:border-[#D5B36A] text-stone-200 hover:text-[#D5B36A] text-xs font-semibold uppercase tracking-[0.2em] rounded-lg transition backdrop-blur-sm">
+            Reserve a Table
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 2: DISCOVER CULINARY EXCELLENCE & OUR STORY -->
-  <section id="about" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto border-t gold-border">
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      <div class="lg:col-span-5 space-y-6">
-        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Our Heritage &amp; Story</span>
+  <!-- SECTION 2: ZOMATO-STYLE ONLINE ORDERING MENU -->
+  <section id="order-menu" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+    <!-- Header & Search / Dietary Filters -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="space-y-2">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">2026 Full Menu • Inclusive of GST</span>
+        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Order Online From Mann té Salva</h2>
+        <p class="text-stone-400 text-xs sm:text-sm">Select size or portion, tap <strong class="text-[#E8CF96]">+ ADD</strong>, and checkout with C.O.D or UPI in seconds.</p>
+      </div>
+
+      <!-- Search + Dietary Filter -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+        <div class="relative flex-1 sm:w-72">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="#D5B36A" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>
+          <input id="menu-search" type="text" oninput="renderMenu()" placeholder="Search Wazwan, Pizza, Momos, Biryani..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0F0D0B] border gold-border focus:border-[#D5B36A] focus:outline-none text-xs text-stone-100 placeholder-stone-500">
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-[#0F0D0B] p-1 rounded-xl border gold-border shrink-0">
+          <button onclick="setDietFilter('all')" id="diet-all" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#D5B36A] text-[#070605] transition">All</button>
+          <button onclick="setDietFilter('veg')" id="diet-veg" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300 hover:text-emerald-400 flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 border border-emerald-500 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span></span> Veg
+          </button>
+          <button onclick="setDietFilter('nonveg')" id="diet-nonveg" class="diet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300 hover:text-rose-400 flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 border border-rose-500 flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span></span> Non-Veg
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Category Pill Bar -->
+    <div class="sticky top-20 z-30 bg-[#070605]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:mx-0 sm:px-0 border-y gold-border mb-8">
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+
+    <!-- Menu Sections Container -->
+    <div id="menu-sections" class="space-y-12"></div>
+  </section>
+
+  <!-- SECTION 3: MTS SPECIALS (24-HOUR PRE-ORDER) & COMMUNITY GIVING -->
+  <section id="specials" class="py-16 px-4 sm:px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 24-Hour Pre-Order Royal Feasts -->
+      <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-[#070605] border gold-border space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="font-serif-luxury text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">24 Hours Advance Pre-Order</span>
+            <h3 class="font-serif-luxury text-2xl font-bold mt-1">MTS Royal Pre-Order Specials</h3>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-[#D5B36A]/15 text-[#E8CF96] border border-[#D5B36A]/30">Freshly Prepared to Order</span>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4" id="preorder-cards"></div>
+      </div>
+
+      <!-- Donate to Needy Card -->
+      <div class="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-[#14100C] to-[#070605] border border-[#D5B36A]/40 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="font-serif-luxury text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">Share the Blessing</span>
+          <h3 class="font-serif-luxury text-2xl font-bold">Donate to the Needy</h3>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Inspired by the spirit of <em>Man-o-Salwa</em>, add a warm cup of tea or a wholesome meal to your order and our team will serve it directly to someone in need.
+          </p>
+        </div>
+
+        <div class="space-y-3" id="donate-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: OUR STORY (FROM THE MENU BOOKLET) -->
+  <section id="about" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">The Meaning Behind Our Name</span>
         <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold leading-snug">
-          Discover Culinary Excellence at <span class="gold-gradient-text">Mann té Salva</span>
+          The Blessing of <span class="gold-gradient-text">Mann-O-Salva</span>
         </h2>
-        <p class="text-stone-400 text-sm leading-relaxed">
-          <em>"Crafting Culinary Dreams, One Plate at a Time."</em> Indulge in a symphony of flavors and a celebration of artistry that transcends mere dining. We fuse passion with authentic ingredients to pay homage to tradition while embracing innovation.
+        <p class="text-stone-300 text-sm leading-relaxed">
+          Mann-O-Salva is a heavenly meal gifted to Bani Israel during the time of Prophet Musa (A.S) when they requested Allah SWT for a special meal to fulfill their hunger.
         </p>
-
-        <div class="space-y-4 pt-4">
-          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
-            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">Savoring Tradition, Embracing Innovation</h3>
-            <p class="text-xs text-stone-400 mt-1 leading-relaxed">A harmonious blend of timeless Kashmiri &amp; Mughlai flavors with modern culinary artistry.</p>
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-[#0F0D0B] border gold-border text-center">
+            <div class="font-serif-luxury text-lg font-bold text-[#D5B36A]">C.O.D</div>
+            <div class="text-[10px] uppercase tracking-wider text-stone-400 mt-1">Eligible Orders</div>
           </div>
-          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
-            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">From Our Kitchen to Your Heart</h3>
-            <p class="text-xs text-stone-400 mt-1 leading-relaxed">Every dish is a crafted expression of passion, precision, and pure delight.</p>
+          <div class="p-3.5 rounded-xl bg-[#0F0D0B] border gold-border text-center">
+            <div class="font-serif-luxury text-lg font-bold text-[#D5B36A]">GST Incl.</div>
+            <div class="text-[10px] uppercase tracking-wider text-stone-400 mt-1">Transparent Pricing</div>
           </div>
-          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border">
-            <h3 class="font-serif-luxury text-sm font-bold text-[#E8CF96]">Epicurean Symphony</h3>
-            <p class="text-xs text-stone-400 mt-1 leading-relaxed">An orchestration of exquisite tastes where every bite tells a tale of culinary brilliance.</p>
+          <div class="p-3.5 rounded-xl bg-[#0F0D0B] border gold-border text-center">
+            <div class="font-serif-luxury text-lg font-bold text-[#D5B36A]">Sopore</div>
+            <div class="text-[10px] uppercase tracking-wider text-stone-400 mt-1">Bypass, Mominabad</div>
           </div>
         </div>
       </div>
 
-      <div class="lg:col-span-7 space-y-8 bg-[#0F0D0B] p-8 lg:p-12 rounded-2xl border gold-border relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-48 h-48 bg-[#D5B36A]/5 rounded-full blur-3xl pointer-events-none"></div>
-        
-        <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="h-px w-10 bg-[#D5B36A]"></span>
-            <span class="font-serif-luxury text-xs uppercase tracking-[0.25em] text-[#D5B36A]">The Meaning Behind Our Name</span>
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl bg-[#0F0D0B] border gold-border space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-luxury text-xl font-bold text-[#E8CF96]">Mann</h3>
+            <span class="font-wordmark text-xl text-[#D5B36A]">الْمَنّ</span>
           </div>
-          <h3 class="font-wordmark text-2xl lg:text-3xl font-bold text-[#F5F0E6]">
-            The Blessing of <span class="text-[#D5B36A]">Man-o-Salwa</span>
-          </h3>
-          <p class="text-stone-300 text-sm leading-relaxed">
-            <strong>Man-o-Salwa</strong> was a heavenly meal gifted to Bani Israel during the time of Prophet Musa (AS) when they requested sustenance to fulfill their hunger. <em>Al-Mann</em> — a sweet, honey-like drizzle descending from the skies onto trees and rocks — and <em>Al-Salwa</em> — tender roasted quail — stood as a timeless symbol of divine nourishment and gratitude.
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Mann was a natural, sweet provision that appeared without cultivation — given as a mercy and sustenance to the people of Bani Israel.
           </p>
-          <p class="text-stone-400 text-sm leading-relaxed">
-            At <strong class="text-[#F5F0E6]">Mann té Salva</strong>, hospitality is an <em>amanah</em> (sacred trust). Our team is guided by honesty, discipline, and excellence — striving to serve every guest with dignity, sincerity, and care so that every meal carries warmth and <em>barakah</em>.
+          <p class="text-xs text-stone-400 leading-relaxed">
+            A divine sweetness sent by Allah: pure, effortless nourishment gifted as mercy, reminding us of His endless care.
           </p>
         </div>
 
-        <div class="grid grid-cols-3 gap-4 pt-6 border-t gold-border text-center">
-          <div>
-            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">100%</div>
-            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Freshly Prepared</div>
+        <div class="p-7 rounded-2xl bg-[#0F0D0B] border gold-border space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif-luxury text-xl font-bold text-[#E8CF96]">Salva</h3>
+            <span class="font-wordmark text-xl text-[#D5B36A]">السَّلْوَى</span>
           </div>
-          <div>
-            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">Sopore</div>
-            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Bypass, Mominabad</div>
-          </div>
-          <div>
-            <div class="font-serif-luxury text-xl lg:text-2xl font-bold text-[#D5B36A]">7 Days</div>
-            <div class="text-[11px] uppercase tracking-wider text-stone-400 mt-1">Family Fine Dining</div>
-          </div>
+          <p class="text-xs text-stone-300 leading-relaxed">
+            Salva was a wholesome bird (Quail) sent from the heavens as tender, fulfilling roasted sustenance for Bani Israel.
+          </p>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            A sign of comfort, abundance, and ease provided in times of need — inspiring every dish served at our table.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: THE EXPERIENCE -->
-  <section id="ambiance" class="py-20 px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
-        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Dine In Comfort</span>
-        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">More Than Just a Meal</h2>
-        <p class="text-stone-400 text-sm">At Mann té Salva, we don't just serve food — we create memories that leave an indelible mark on your palate and heart.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
-          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" /></svg>
-          </div>
-          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Cozy Place</h3>
-          <p class="text-sm text-stone-400 leading-relaxed">Where Every Meal Embraces You in Warmth — thoughtfully designed seating for families, friends, and intimate dinners.</p>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
-          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" /></svg>
-          </div>
-          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Good Vibes</h3>
-          <p class="text-sm text-stone-400 leading-relaxed">Where Great Food and Positive Energy Converge — attentive hospitality and sizzling platters straight from the flame.</p>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border hover:border-[#D5B36A]/60 transition group">
-          <div class="w-12 h-12 rounded-xl bg-[#D5B36A]/10 border border-[#D5B36A]/30 flex items-center justify-center text-[#D5B36A] mb-6 group-hover:scale-105 transition">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
-          </div>
-          <h3 class="font-serif-luxury text-xl font-bold text-[#F5F0E6] mb-2">Relax Atmosphere</h3>
-          <p class="text-sm text-stone-400 leading-relaxed">Unwind and Dine in Tranquil Surroundings — step away from the rush of the bypass into calm, curated comfort.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: CURATED MENU & SPECIALTIES -->
-  <section id="menu" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-      <div class="space-y-3">
-        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Curated Selection</span>
-        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Our Signature Menu</h2>
-        <p class="text-stone-400 text-sm max-w-xl">
-          A curated selection exemplifying the pinnacle of flavor, creativity, and tradition — from flame-grilled burgers and sizzling tikkas to artisanal desserts.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-2" id="menu-tabs">
-        <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#D5B36A] text-[#070605] font-bold transition">All</button>
-        <button onclick="filterMenu('burgers')" data-cat="burgers" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Flame Burgers</button>
-        <button onclick="filterMenu('grill')" data-cat="grill" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Grills &amp; Platters</button>
-        <button onclick="filterMenu('desserts')" data-cat="desserts" class="menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition">Desserts &amp; Drinks</button>
-      </div>
-    </div>
-
-    <div id="menu-grid" class="grid md:grid-cols-2 gap-6">
-      <div data-category="burgers" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Flame-Grilled Brioche Signature</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] uppercase tracking-wider font-semibold">Chef's Star</span>
-          </div>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Char-grilled beef patty, draped melted cheddar, two wavy crispy bacon strips, three red onion rings, vine tomato slices, ruffled lettuce &amp; sesame brioche bun.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹349</span>
-      </div>
-
-      <div data-category="burgers" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Mann té Salva Royal Zinger</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Golden spiced crispy chicken fillet, smoky chipotle aioli, crisp iceberg lettuce, pickles &amp; toasted brioche bun.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹269</span>
-      </div>
-
-      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Sizzling Tandoori Murgh Tikka Platter</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] uppercase tracking-wider font-semibold">Signature</span>
-          </div>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Charcoal-roasted boneless chicken marinated in Kashmiri spices, served sizzling with mint chutney &amp; pickled onions.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹429</span>
-      </div>
-
-      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Braised Lamb Shank &amp; Saffron Jus</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Slow-cooked tender lamb shanks glazed with aromatic spices, fresh coriander, and rich slow-simmered reduction.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹599</span>
-      </div>
-
-      <div data-category="grill" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Garden Mezze &amp; Herb Dip Platter</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Crisp julienned farm cucumbers, sweet carrots, lime wedges &amp; velvety green herb yogurt dip.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹199</span>
-      </div>
-
-      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Royal Banana Split Sundae</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Tri-scoop artisan vanilla, Belgian chocolate &amp; strawberry gelato over caramelized banana with hot fudge &amp; cherries.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹249</span>
-      </div>
-
-      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Toasted Brioche with Whipped Cream &amp; Berries</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Golden caramelized brioche topped with vanilla bean cream, fresh orchard berries &amp; honey drizzle.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹229</span>
-      </div>
-
-      <div data-category="desserts" class="menu-item p-6 rounded-2xl bg-[#0F0D0B] border gold-border flex justify-between items-start gap-4 hover:border-[#D5B36A]/50 transition">
-        <div>
-          <h3 class="font-serif-luxury text-base font-bold text-[#F5F0E6]">Cheesy Berry Waffle Cake</h3>
-          <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Crisp golden waffle layered with mascarpone cream cheese, sliced strawberries &amp; warm maple glaze.</p>
-        </div>
-        <span class="font-serif-luxury text-base font-bold text-[#D5B36A] shrink-0">₹259</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: TESTIMONIALS -->
-  <section id="testimonials" class="py-20 px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto space-y-3 mb-14">
-        <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">Guest Impressions</span>
-        <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Words From Our Guests</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
-          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
-          <p class="text-stone-300 text-sm leading-relaxed italic">
-            "Hands down the finest dining spot on Sopore Bypass. The sizzling platters arrive steaming hot, and the hospitality from the entire Mann té Salva staff makes family dinners feel truly special."
-          </p>
-          <div class="pt-2 border-t gold-border">
-            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Tariq Ahmad</div>
-            <div class="text-[11px] text-stone-500">Sopore, J&amp;K</div>
-          </div>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
-          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
-          <p class="text-stone-300 text-sm leading-relaxed italic">
-            "The Flame-Grilled Brioche Burger and tandoori starters are unmatched in flavor and presentation. Warm lighting, calm ambiance, and genuinely respectful service."
-          </p>
-          <div class="pt-2 border-t gold-border">
-            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Sana Mir</div>
-            <div class="text-[11px] text-stone-500">Baramulla, J&amp;K</div>
-          </div>
-        </div>
-
-        <div class="p-8 rounded-2xl bg-[#070605] border gold-border space-y-4">
-          <div class="text-[#D5B36A] text-sm tracking-widest">★★★★★</div>
-          <p class="text-stone-300 text-sm leading-relaxed italic">
-            "Every dish feels crafted with care — from the fresh starters to their signature desserts. Easily our go-to place in Mominabad for celebrations and weekend dinners."
-          </p>
-          <div class="pt-2 border-t gold-border">
-            <div class="font-serif-luxury text-xs font-bold text-[#F5F0E6]">Zubair Lone</div>
-            <div class="text-[11px] text-stone-500">Srinagar, J&amp;K</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: LOCATION, HOURS & FOOTER -->
-  <footer id="contact" class="pt-20 pb-12 px-6 lg:px-10 max-w-7xl mx-auto">
-    <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b gold-border">
-      <div class="lg:col-span-4 space-y-4">
+  <!-- SECTION 5: LOCATION, HOURS & FOOTER -->
+  <footer id="contact" class="pt-16 pb-12 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto border-t gold-border">
+    <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b gold-border">
+      <div class="lg:col-span-4 space-y-3">
         <div class="font-wordmark text-2xl font-bold text-[#F5F0E6]">
           mann <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D5B36A] text-[#070605] text-xs font-bold align-middle mx-0.5">té</span> salva
         </div>
         <p class="text-xs text-stone-400 leading-relaxed">
-          At Mann té Salva, we don't just serve food — we create memories. With every plate, we aim to surpass your expectations, leaving an indelible mark on your palate and heart. Welcome to Mann té Salva, where every taste is a masterpiece.
+          The Taste From Skies — Dine-In, Takeaway &amp; Home Delivery in Sopore. All prices mentioned on our menu are inclusive of GST.
         </p>
       </div>
 
-      <div class="lg:col-span-3 space-y-4">
-        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Our Location</h4>
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="font-serif-luxury text-xs font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Our Location</h4>
         <p class="text-xs text-stone-300 leading-relaxed">
           Bypass, Mominabad, Sopore,<br/>
           Jammu and Kashmir 193201
         </p>
-        <a href="https://maps.google.com/?q=Mann+te+Salva+Bypass+Mominabad+Sopore+Jammu+and+Kashmir+193201" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-[#D5B36A] hover:underline font-medium">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
-          Get Directions
+        <a href="https://maps.google.com/?q=Mann+te+Salva+Bypass+Mominabad+Sopore+Jammu+and+Kashmir+193201" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs text-[#D5B36A] hover:underline">
+          Get Directions →
         </a>
       </div>
 
-      <div class="lg:col-span-2 space-y-4">
-        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Quick Links</h4>
-        <ul class="space-y-2.5 text-xs text-stone-400">
-          <li><a href="#home" class="hover:text-[#D5B36A] transition">Home</a></li>
-          <li><a href="#about" class="hover:text-[#D5B36A] transition">About Us</a></li>
-          <li><a href="#menu" class="hover:text-[#D5B36A] transition">Menu</a></li>
-          <li><a href="#testimonials" class="hover:text-[#D5B36A] transition">Testimonials</a></li>
-          <li><a href="#contact" class="hover:text-[#D5B36A] transition">Contact Us</a></li>
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="font-serif-luxury text-xs font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Quick Links</h4>
+        <ul class="space-y-2 text-xs text-stone-400">
+          <li><a href="#home" class="hover:text-[#D5B36A]">Home</a></li>
+          <li><a href="#order-menu" class="hover:text-[#D5B36A]">Order Online</a></li>
+          <li><a href="#specials" class="hover:text-[#D5B36A]">24h Pre-Order</a></li>
+          <li><a href="#about" class="hover:text-[#D5B36A]">Our Story</a></li>
         </ul>
       </div>
 
-      <div class="lg:col-span-3 space-y-4">
-        <h4 class="font-serif-luxury text-sm font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Opening Hours</h4>
-        <div class="space-y-3 text-xs">
-          <div class="flex items-start gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-[#D5B36A] mt-1 shrink-0"></span>
-            <div>
-              <div class="text-stone-200 font-medium">All Weekdays Except Friday</div>
-              <div class="text-stone-400 mt-0.5">11:30 am to 08:30 pm</div>
-            </div>
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="font-serif-luxury text-xs font-bold uppercase tracking-[0.2em] text-[#D5B36A]">Opening Hours</h4>
+        <div class="space-y-2 text-xs">
+          <div>
+            <span class="text-stone-200 font-medium block">All Weekdays Except Friday</span>
+            <span class="text-stone-400">11:30 am to 08:30 pm</span>
           </div>
-          <div class="flex items-start gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-[#D5B36A] mt-1 shrink-0"></span>
-            <div>
-              <div class="text-stone-200 font-medium">Friday</div>
-              <div class="text-stone-400 mt-0.5">02:00 pm to 08:30 pm</div>
-            </div>
+          <div>
+            <span class="text-stone-200 font-medium block">Friday</span>
+            <span class="text-stone-400">02:00 pm to 08:30 pm</span>
           </div>
         </div>
-        <button onclick="openReservationModal()" class="font-serif-luxury mt-2 w-full py-2.5 px-4 border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold uppercase tracking-[0.2em] rounded transition">
-          Reservation
-        </button>
       </div>
     </div>
 
-    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-500">
-      <p>© 2026 Mann té Salva Restaurant. All Rights Reserved.</p>
-      <p class="font-serif-luxury tracking-[0.2em] uppercase text-[#D5B36A]/80">The Taste From Skies • Sopore</p>
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-stone-500">
+      <p>© 2026 Mann té Salva Restaurant (manntesalva.com). All Rights Reserved.</p>
+      <p class="font-serif-luxury tracking-[0.2em] uppercase text-[#D5B36A]/80">C.O.D &amp; All Payment Modes Accepted</p>
     </div>
   </footer>
 
-  <!-- TABLE RESERVATION MODAL -->
-  <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-[#0F0D0B] border border-[#D5B36A]/40 rounded-2xl max-w-md w-full p-8 relative space-y-6 shadow-2xl">
-      <button onclick="closeReservationModal()" class="absolute top-5 right-5 text-stone-400 hover:text-white text-xl leading-none">&times;</button>
-      <div class="space-y-1">
-        <span class="font-serif-luxury text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Sopore</span>
-        <h3 class="font-serif-luxury text-2xl font-bold text-[#F5F0E6]">Reserve a Table</h3>
-        <p class="text-xs text-stone-400">Bypass, Mominabad, Sopore • Open 11:30 am – 08:30 pm (Fri from 02:00 pm)</p>
+  <!-- ZOMATO-STYLE FLOATING BOTTOM CART BAR -->
+  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-8 sm:w-[400px] z-40 hidden">
+    <button onclick="openCartDrawer()" class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] shadow-2xl shadow-black/80 hover:brightness-105 transition">
+      <div class="text-left">
+        <div id="bar-item-count" class="text-[11px] font-bold uppercase tracking-wider">1 ITEM ADDED</div>
+        <div id="bar-total-price" class="font-serif-luxury text-base font-extrabold">₹250 <span class="text-[10px] font-sans font-normal">(incl. GST)</span></div>
+      </div>
+      <div class="flex items-center gap-1.5 font-serif-luxury text-xs font-extrabold uppercase tracking-wider">
+        View Cart &amp; Order
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- SLIDE-OVER ONLINE ORDER CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0D0B09] border-l gold-border flex flex-col justify-between shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b gold-border flex items-center justify-between">
+        <div>
+          <span class="font-serif-luxury text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Sopore</span>
+          <h3 class="font-serif-luxury text-xl font-bold">Your Food Order</h3>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-stone-300 text-lg">&times;</button>
       </div>
 
-      <form onsubmit="submitReservation(event)" class="space-y-4 text-xs">
+      <!-- Cart Items & Checkout Form -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Bill Summary -->
+        <div id="cart-bill-box" class="hidden p-4 rounded-xl bg-[#14110E] border gold-border space-y-2 text-xs">
+          <div class="flex justify-between text-stone-400">
+            <span>Item Total (GST Inclusive)</span>
+            <span id="bill-subtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-stone-400">
+            <span>Packaging &amp; Handling</span>
+            <span class="text-emerald-400">FREE</span>
+          </div>
+          <div class="flex justify-between font-bold text-sm text-[#E8CF96] pt-2 border-t gold-border">
+            <span>Grand Total</span>
+            <span id="bill-grand-total">₹0</span>
+          </div>
+        </div>
+
+        <!-- Delivery / Payment Details -->
+        <form id="checkout-form" onsubmit="placeOnlineOrder(event)" class="hidden space-y-3.5 text-xs">
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#14110E] border gold-border">
+            <button type="button" onclick="setOrderType('Home Delivery')" id="type-delivery" class="py-2 rounded-lg bg-[#D5B36A] text-[#070605] font-bold transition">Home Delivery</button>
+            <button type="button" onclick="setOrderType('Store Pickup')" id="type-pickup" class="py-2 rounded-lg text-stone-300 font-medium transition">Store Pickup</button>
+          </div>
+
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Your Name *</label>
+            <input id="cust-name" type="text" required placeholder="Enter full name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Mobile Number *</label>
+            <input id="cust-phone" type="tel" required placeholder="+91 9XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+          </div>
+          <div id="address-field">
+            <label class="block text-stone-300 mb-1 font-medium">Delivery Address in Sopore *</label>
+            <input id="cust-address" type="text" required placeholder="House/Landmark, Locality, Sopore" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+          </div>
+          <div>
+            <label class="block text-stone-300 mb-1 font-medium">Payment Mode</label>
+            <select id="cust-payment" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
+              <option value="Cash on Delivery (C.O.D)">Cash on Delivery (C.O.D)</option>
+              <option value="UPI / QR on Delivery">UPI / QR Code on Delivery</option>
+              <option value="Card on Delivery / Counter">Card on Delivery / Counter</option>
+            </select>
+          </div>
+          <button type="submit" class="font-serif-luxury w-full py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold uppercase tracking-[0.18em] rounded-xl hover:brightness-110 transition">
+            Place Order Now
+          </button>
+        </form>
+
+        <div id="order-success-box" class="hidden p-5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 text-xs space-y-2">
+          <div class="font-serif-luxury text-base font-bold text-emerald-300">✓ Order Confirmed!</div>
+          <p id="order-success-msg" class="text-stone-200 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE RESERVATION MODAL -->
+  <div id="reservation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0F0D0B] border border-[#D5B36A]/40 rounded-2xl max-w-md w-full p-7 relative space-y-5 shadow-2xl">
+      <button onclick="closeReservationModal()" class="absolute top-4 right-4 text-stone-400 hover:text-white text-xl leading-none">&times;</button>
+      <div>
+        <span class="font-serif-luxury text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Sopore</span>
+        <h3 class="font-serif-luxury text-2xl font-bold text-[#F5F0E6]">Reserve a Table</h3>
+        <p class="text-xs text-stone-400 mt-0.5">Bypass, Mominabad, Sopore • Open 11:30 am – 08:30 pm</p>
+      </div>
+      <form onsubmit="submitReservation(event)" class="space-y-3.5 text-xs">
         <div>
-          <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Guest Name</label>
+          <label class="block text-stone-300 mb-1 font-medium">Guest Name</label>
           <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Guests</label>
+            <label class="block text-stone-300 mb-1 font-medium">Guests</label>
             <select class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
               <option>2 Guests</option>
               <option>4 Guests</option>
               <option>6 Guests</option>
-              <option>Family Table (8+)</option>
+              <option>Wazwan Trami Group (8+)</option>
             </select>
           </div>
           <div>
-            <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Time</label>
+            <label class="block text-stone-300 mb-1 font-medium">Time</label>
             <input type="time" value="19:30" required class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
           </div>
         </div>
         <div>
-          <label class="block text-stone-300 mb-1.5 uppercase tracking-wider font-medium">Phone Number</label>
+          <label class="block text-stone-300 mb-1 font-medium">Phone Number</label>
           <input type="tel" required placeholder="+91 9XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg bg-[#070605] border border-stone-800 focus:border-[#D5B36A] focus:outline-none text-stone-100">
         </div>
         <button type="submit" class="font-serif-luxury w-full py-3.5 bg-gradient-to-r from-[#D5B36A] via-[#E8CF96] to-[#C29B4E] text-[#070605] font-bold uppercase tracking-[0.2em] rounded-lg hover:brightness-110 transition">
           Confirm Reservation
         </button>
       </form>
-      <div id="reservation-confirm" class="hidden p-4 rounded-xl bg-[#D5B36A]/15 border border-[#D5B36A]/40 text-xs text-[#E8CF96] text-center">
-        Thank you! Your table request at Mann té Salva (Sopore) has been noted. We look forward to welcoming you.
+      <div id="reservation-confirm" class="hidden p-3.5 rounded-xl bg-[#D5B36A]/15 border border-[#D5B36A]/40 text-xs text-[#E8CF96] text-center">
+        Table reservation request received! We look forward to hosting you at Mann té Salva.
       </div>
     </div>
   </div>
 
   <script>
-    function filterMenu(category) {
-      document.querySelectorAll('.menu-tab').forEach(btn => {
-        const isTarget = btn.dataset.cat === category;
-        btn.className = isTarget
-          ? 'menu-tab active px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#D5B36A] text-[#070605] font-bold transition'
-          : 'menu-tab px-4 py-2 rounded-lg text-xs font-serif-luxury uppercase tracking-wider bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A] transition';
+    // COMPLETE 2026 MTS MENU DATA (INCLUSIVE OF GST)
+    const MENU_CATEGORIES = [
+      {
+        id: 'wazwan',
+        title: 'Kashmiri Main Course (Wazwan)',
+        subtitle: 'Authentic royal Kashmiri Wazwan tramis, thalis & traditional delicacies',
+        items: [
+          { id: 'wz-trami', name: 'MTS Signature Wazwan Trami', veg: false, tag: 'Royal Feast', desc: 'Rice, Kebab, Tabakmaaz, Chicken, Rista, Roganjosh, Gushtaba & Methimaaz.', variants: [{ label: 'Full Trami', price: 3699 }] },
+          { id: 'wz-combo', name: 'MTS Combo Wazwan Thali', veg: false, tag: 'Bestseller', desc: 'Rice, Kebab 1/3, Tabakmaaz 1/3, Chicken 1/8, Rista, Roganjosh, Gushtaba & Methi.', variants: [{ label: 'Full Thali', price: 850 }] },
+          { id: 'wz-jumbo', name: 'MTS Jumbo Wazwan Thali', veg: false, desc: 'Rice, Kebab 1/3, Chicken 1/8, Roganjosh, Gushtaba & Methimaaz.', variants: [{ label: 'Full Thali', price: 600 }] },
+          { id: 'wz-rogan', name: 'Rogan Josh', veg: false, desc: 'Classic aromatic Kashmiri lamb curry slow-cooked with saffron and spices.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 660 }] },
+          { id: 'wz-rista', name: 'Rista', veg: false, desc: 'Hand-pounded tender lamb meatballs simmered in fiery red Kashmiri gravy.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 660 }] },
+          { id: 'wz-mirchi', name: 'Mirchi Korma', veg: false, desc: 'Rich, spicy Kashmiri chili-infused lamb korma.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 660 }] },
+          { id: 'wz-dhaniya', name: 'Dhaniya Korma', veg: false, desc: 'Fragrant fresh coriander-infused lamb delicacy.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 660 }] },
+          { id: 'wz-yakhni', name: 'Yakhni', veg: false, desc: 'Delicate yogurt and mint-infused traditional Kashmiri mutton curry.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 660 }] },
+          { id: 'wz-goshtaba', name: 'Gushtaba', veg: false, desc: 'Velvety minced lamb meatballs cooked in creamy spiced yogurt sauce.', variants: [{ label: 'Small', price: 170 }, { label: 'Large', price: 320 }] },
+          { id: 'wz-tabakh', name: 'Tabakhmaaz', veg: false, desc: 'Crisp pan-seared lamb ribs simmered in milk and aromatic spices.', variants: [{ label: 'Per Piece', price: 260 }] },
+          { id: 'wz-kebab-f', name: 'Lamb Kebab Fry', veg: false, desc: 'Char-grilled spiced minced lamb seekh kebabs.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 640 }] },
+          { id: 'wz-kebab-k', name: 'Lamb Kebab Kanti', veg: false, desc: 'Tossed lamb kebab chunks sautéed with onions, tomatoes & Kashmiri spices.', variants: [{ label: 'Half', price: 320 }, { label: 'Full', price: 600 }] },
+          { id: 'wz-aabgosh', name: 'Aabgosh (Pre-Order)', veg: false, desc: 'Tender lamb cooked in milk, fennel & cardamom broth.', variants: [{ label: 'Per Piece', price: 160 }] },
+          { id: 'wz-dayyin', name: 'Dayyin (Pre-Order)', veg: false, desc: 'Traditional slow-braised ceremonial lamb cut.', variants: [{ label: 'Per Piece', price: 400 }] },
+          { id: 'wz-lahabi', name: 'Lahabi Kebab', veg: false, desc: 'Flat, tender minced lamb kebabs simmered in rich gravy.', variants: [{ label: 'Per Piece', price: 200 }] },
+          { id: 'wz-shaami', name: 'Shaami Kebab (Pre-Order)', veg: false, desc: 'Golden pan-seared spiced minced lamb & lentil patties.', variants: [{ label: 'Pair', price: 340 }] },
+          { id: 'wz-wazamurg', name: 'Waza Murg', veg: false, desc: 'Traditional Kashmiri Wazwan-style spiced chicken.', variants: [{ label: 'Half', price: 300 }, { label: 'Full', price: 600 }] },
+          { id: 'wz-wazapaneer', name: 'Waza Paneer (Pre-Order)', veg: true, desc: 'Cottage cheese cubes cooked in rich crimson Kashmiri gravy.', variants: [{ label: 'Half', price: 140 }, { label: 'Full', price: 260 }] },
+          { id: 'wz-methimaaz', name: 'Methi Maaz', veg: false, desc: 'Traditional fenugreek-flavored Kashmiri delicacy.', variants: [{ label: 'Half', price: 150 }, { label: 'Full', price: 300 }] }
+        ]
+      },
+      {
+        id: 'pizzeria',
+        title: 'Pizzeria',
+        subtitle: 'Hand-stretched crusts baked fresh with rich mozzarella & signature toppings',
+        items: [
+          { id: 'pz-sig', name: 'MTS Signature Chicken Pizza', veg: false, tag: 'Chef Special', desc: 'Loaded house-marinated chicken, peppers, olives & triple cheese.', variants: [{ label: 'Small', price: 280 }, { label: 'Medium', price: 400 }, { label: 'Large', price: 600 }] },
+          { id: 'pz-kashmiri', name: 'Kashmiri Fusion Pizza', veg: false, tag: 'Local Favorite', desc: 'Smoky Kashmiri spiced toppings with caramelized onions & mozzarella.', variants: [{ label: 'Small', price: 280 }, { label: 'Medium', price: 400 }, { label: 'Large', price: 600 }] },
+          { id: 'pz-keema', name: 'Keema Delight Pizza', veg: false, desc: 'Spiced minced lamb keema, jalapeños, onions & melted cheese.', variants: [{ label: 'Small', price: 280 }, { label: 'Medium', price: 400 }, { label: 'Large', price: 600 }] },
+          { id: 'pz-butter', name: 'Butter Chicken Pizza', veg: false, desc: 'Velvety makhani sauce base, tandoori chicken chunks & mozzarella.', variants: [{ label: 'Small', price: 280 }, { label: 'Medium', price: 390 }, { label: 'Large', price: 590 }] },
+          { id: 'pz-grill', name: 'Grill Chicken Pizza', veg: false, desc: 'Herb-grilled chicken breast, sweet corn & melted mozzarella.', variants: [{ label: 'Small', price: 260 }, { label: 'Medium', price: 360 }, { label: 'Large', price: 580 }] },
+          { id: 'pz-spicy', name: 'Spicy Chicken Pizza', veg: false, desc: 'Fiery peri-peri chicken, red paprika & jalapeño peppers.', variants: [{ label: 'Small', price: 260 }, { label: 'Medium', price: 360 }, { label: 'Large', price: 580 }] },
+          { id: 'pz-blast', name: 'Chicken Blast Pizza', veg: false, desc: 'Double chicken overload with smoky barbecue drizzle.', variants: [{ label: 'Small', price: 250 }, { label: 'Medium', price: 350 }, { label: 'Large', price: 550 }] },
+          { id: 'pz-paneer', name: 'Paneer Delight Pizza', veg: true, desc: 'Marinated cottage cheese cubes, capsicum, onions & mozzarella.', variants: [{ label: 'Small', price: 240 }, { label: 'Medium', price: 340 }, { label: 'Large', price: 540 }] },
+          { id: 'pz-mushroom', name: 'Mushroom Delight Pizza', veg: true, desc: 'Sautéed button mushrooms, herbs & extra stringy cheese.', variants: [{ label: 'Small', price: 250 }, { label: 'Medium', price: 340 }, { label: 'Large', price: 550 }] },
+          { id: 'pz-cheese', name: 'Plain Cheese Pizza', veg: true, desc: 'Classic golden baked mozzarella cheese overload.', variants: [{ label: 'Small', price: 250 }, { label: 'Medium', price: 350 }, { label: 'Large', price: 550 }] },
+          { id: 'pz-veg', name: 'Vegetable Fusion Pizza', veg: true, desc: 'Crisp bell peppers, sweet corn, onions, tomatoes & olives.', variants: [{ label: 'Small', price: 230 }, { label: 'Medium', price: 300 }, { label: 'Large', price: 500 }] },
+          { id: 'pz-margh', name: 'Margherita Pizza', veg: true, desc: 'Signature marinara sauce, fresh basil & 100% mozzarella.', variants: [{ label: 'Small', price: 230 }, { label: 'Medium', price: 300 }, { label: 'Large', price: 500 }] },
+          { id: 'pz-xcheese', name: 'Add Extra Cheese Topping', veg: true, desc: 'Extra layer of molten mozzarella cheese for any pizza.', variants: [{ label: 'Small', price: 40 }, { label: 'Medium', price: 50 }, { label: 'Large', price: 60 }] }
+        ]
+      },
+      {
+        id: 'starters',
+        title: 'Quick Bites, Rolls, Momos & Soups',
+        subtitle: 'Crispy starters, Shawarma rolls, Chicken/Mutton momos & hot soups',
+        items: [
+          { id: 'qb-fries', name: 'French Fries', veg: true, desc: 'Golden crispy salted potato fries.', variants: [{ label: 'Regular', price: 100 }] },
+          { id: 'qb-fingers', name: 'Crispy Chicken Fingers', veg: false, desc: 'Crunchy golden-fried tender chicken strips with dip.', variants: [{ label: 'Regular', price: 250 }] },
+          { id: 'qb-nuggets', name: 'Crispy Chicken Nuggets', veg: false, desc: 'Bite-sized crispy chicken nuggets served hot.', variants: [{ label: 'Regular', price: 250 }] },
+          { id: 'qb-crispy', name: 'Crispy Chicken (Full)', veg: false, tag: 'Sharing', desc: 'Crunchy spiced fried chicken platter.', variants: [{ label: 'Full', price: 500 }] },
+          { id: 'qb-cutlets', name: 'Chicken Cutlets', veg: false, desc: 'Pan-seared spiced minced chicken cutlets.', variants: [{ label: 'Regular', price: 250 }] },
+          { id: 'qb-hummus', name: 'Hummus with Pita Bread', veg: true, desc: 'Creamy chickpea tahini dip drizzled with olive oil & warm pita.', variants: [{ label: 'Regular', price: 250 }] },
+          { id: 'rm-shawarma', name: 'Shawarma Roll', veg: false, tag: 'Popular', desc: 'Juicy spit-roasted chicken wrapped in warm flatbread with garlic toum.', variants: [{ label: 'Chicken', price: 190 }] },
+          { id: 'rm-tandoori', name: 'Tandoori Momos', veg: false, desc: 'Char-grilled dumplings marinated in smoky tandoori spices.', variants: [{ label: 'Chicken', price: 250 }, { label: 'Mutton', price: 200 }] },
+          { id: 'rm-schezwan', name: 'Schezwan Momos', veg: false, desc: 'Tossed in fiery Schezwan chili-garlic sauce.', variants: [{ label: 'Chicken', price: 250 }, { label: 'Mutton', price: 200 }] },
+          { id: 'rm-afghani', name: 'Afghani Momos', veg: false, desc: 'Rich creamy cashew-malai coated char-grilled momos.', variants: [{ label: 'Chicken', price: 260 }, { label: 'Mutton', price: 230 }] },
+          { id: 'rm-fried', name: 'Fried Momos', veg: false, desc: 'Crisp golden-fried juicy dumplings served with spicy chutney.', variants: [{ label: 'Chicken', price: 200 }, { label: 'Mutton', price: 160 }] },
+          { id: 'rm-steamed', name: 'Steamed Momos', veg: false, desc: 'Soft steamed dumplings served with red chili & herb dips.', variants: [{ label: 'Chicken', price: 200 }, { label: 'Mutton', price: 160 }] },
+          { id: 'sp-lemon', name: 'Lemon Coriander Soup', veg: true, desc: 'Refreshing clear broth infused with fresh lemon & coriander.', variants: [{ label: 'Bowl', price: 100 }] },
+          { id: 'sp-hotnsour', name: 'Hot n Sour Soup', veg: false, desc: 'Classic tangy & peppery Indo-Chinese broth.', variants: [{ label: 'Veg', price: 100 }, { label: 'Non-Veg', price: 130 }] },
+          { id: 'sp-corn', name: 'Sweet Corn Soup', veg: false, desc: 'Comforting velvety sweet corn soup.', variants: [{ label: 'Veg', price: 100 }, { label: 'Non-Veg', price: 130 }] },
+          { id: 'sp-tomato', name: 'Cream of Tomato Soup', veg: true, desc: 'Rich roasted tomato soup finished with fresh cream & croutons.', variants: [{ label: 'Bowl', price: 120 }] }
+        ]
+      },
+      {
+        id: 'tandoor',
+        title: 'Tandoor / Grill & Shanghai Express',
+        subtitle: 'Charcoal clay-oven kebabs & sizzling Indo-Chinese wok favorites',
+        items: [
+          { id: 'td-platter', name: 'MTS Tandoori Platter', veg: false, tag: 'Must Try', desc: 'Assorted charcoal-grilled chicken tikkas, kebabs & tandoori specialties.', variants: [{ label: 'Full Platter', price: 950 }] },
+          { id: 'td-lamb', name: 'Roasted Lamb Kebab', veg: false, desc: 'Succulent spiced lamb kebabs roasted over live charcoal.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 650 }] },
+          { id: 'td-tandoori', name: 'Murg Tandoori', veg: false, desc: 'Classic yogurt & Kashmiri chili marinated whole/half roasted chicken.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 650 }] },
+          { id: 'td-tikka', name: 'Murg Tikka', veg: false, desc: 'Boneless chicken chunks char-grilled in the tandoor.', variants: [{ label: 'Half', price: 330 }, { label: 'Full', price: 650 }] },
+          { id: 'td-malai-d', name: 'Murg Malai Tikka (Dry)', veg: false, desc: 'Creamy, mildly spiced melt-in-mouth chicken tikka.', variants: [{ label: 'Half', price: 360 }, { label: 'Full', price: 700 }] },
+          { id: 'td-malai-g', name: 'Murg Malai Tikka (Gravy)', veg: false, desc: 'Char-grilled malai tikka simmered in rich white cashew gravy.', variants: [{ label: 'Half', price: 400 }, { label: 'Full', price: 780 }] },
+          { id: 'td-afghani-d', name: 'Murg Afghani (Dry)', veg: false, desc: 'Rich cream, cashew & black pepper marinated tandoori chicken.', variants: [{ label: 'Half', price: 380 }, { label: 'Full', price: 740 }] },
+          { id: 'td-afghani-g', name: 'Murg Afghani (Gravy)', veg: false, desc: 'Tandoori Afghani chicken finished in velvety spiced cream gravy.', variants: [{ label: 'Half', price: 400 }, { label: 'Full', price: 780 }] },
+          { id: 'td-paneer', name: 'Paneer Tikka', veg: true, desc: 'Char-grilled cottage cheese cubes, bell peppers & onions.', variants: [{ label: 'Full', price: 280 }] },
+          { id: 'sh-combo', name: 'Chinese Combo Platter', veg: false, desc: 'Complete Shanghai Express meal platter with rice, noodles & starter.', variants: [{ label: 'Full', price: 450 }] },
+          { id: 'sh-mutton-r', name: 'Mutton Fried Rice', veg: false, desc: 'Wok-tossed basmati rice with tender spiced mutton pieces.', variants: [{ label: 'Full', price: 450 }] },
+          { id: 'sh-garlic-r', name: 'Garlic Chicken Fried Rice', veg: false, desc: 'Burnt garlic infused wok-fried rice with juicy chicken.', variants: [{ label: 'Full', price: 350 }] },
+          { id: 'sh-chk-r', name: 'Chicken Fried Rice', veg: false, desc: 'Classic Indo-Chinese chicken & egg wok-fried rice.', variants: [{ label: 'Half', price: 180 }, { label: 'Full', price: 320 }] },
+          { id: 'sh-pan-r', name: 'Paneer Fried Rice', veg: true, desc: 'Wok-tossed rice with golden paneer cubes & spring onions.', variants: [{ label: 'Half', price: 170 }, { label: 'Full', price: 300 }] },
+          { id: 'sh-egg-r', name: 'Egg Fried Rice', veg: false, desc: 'Fluffy wok-tossed rice with scrambled egg & soy aromatics.', variants: [{ label: 'Half', price: 150 }, { label: 'Full', price: 280 }] },
+          { id: 'sh-veg-r', name: 'Vegetable Fried Rice', veg: true, desc: 'Crisp garden vegetables tossed with aromatic basmati rice.', variants: [{ label: 'Half', price: 140 }, { label: 'Full', price: 270 }] },
+          { id: 'sh-chilli', name: 'Chilli Chicken (Dry / Gravy)', veg: false, desc: 'Crispy chicken tossed with bell peppers, green chilies & soy-garlic glaze.', variants: [{ label: 'Half', price: 380 }, { label: 'Full', price: 700 }] },
+          { id: 'sh-lemon', name: 'Lemon Chicken (Dry / Gravy)', veg: false, desc: 'Zesty citrus-glazed crispy chicken with fresh herbs.', variants: [{ label: 'Half', price: 380 }, { label: 'Full', price: 700 }] }
+        ]
+      },
+      {
+        id: 'indian',
+        title: 'Indian Main Course & Bread Basket',
+        subtitle: 'Rich North Indian curries, Kantis & fresh tandoor-baked rotis and naans',
+        items: [
+          { id: 'in-sig-butter', name: 'MTS Signature Butter Chicken', veg: false, tag: 'Signature', desc: 'House-special smoky tandoori chicken in velvety tomato-butter makhani.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 900 }] },
+          { id: 'in-butter', name: 'Butter Chicken (With Bone / Boneless)', veg: false, desc: 'Classic creamy tomato & fenugreek butter chicken.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 800 }] },
+          { id: 'in-lamb-kanti', name: 'Lamb Kanti', veg: false, desc: 'Kashmiri street-style pan-seared boneless lamb with onions & chilies.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 850 }] },
+          { id: 'in-chk-kanti-wb', name: 'Chicken Kanti (With Bone)', veg: false, desc: 'Spicy pan-tossed chicken with bone, onions & tomatoes.', variants: [{ label: 'Half', price: 350 }, { label: 'Full', price: 680 }] },
+          { id: 'in-chk-kanti-bl', name: 'Chicken Kanti (Boneless)', veg: false, desc: 'Tender boneless chicken chunks tossed in fiery Kanti masala.', variants: [{ label: 'Half', price: 300 }, { label: 'Full', price: 600 }] },
+          { id: 'in-murg-kadhai', name: 'Murg Kadhai', veg: false, desc: 'Chicken cooked in iron wok with crushed coriander & capsicum.', variants: [{ label: 'Half', price: 380 }, { label: 'Full', price: 720 }] },
+          { id: 'in-murg-masala', name: 'Murg Masala', veg: false, desc: 'Rich spiced onion-tomato chicken masala gravy.', variants: [{ label: 'Half', price: 380 }, { label: 'Full', price: 720 }] },
+          { id: 'in-chk-curry', name: 'Chicken Curry', veg: false, desc: 'Homestyle aromatic chicken curry.', variants: [{ label: 'Half', price: 350 }, { label: 'Full', price: 650 }] },
+          { id: 'in-fried-chk', name: 'Fried Chicken', veg: false, desc: 'Spiced crispy pan-fried chicken.', variants: [{ label: 'Half', price: 350 }, { label: 'Full', price: 650 }] },
+          { id: 'in-pudina-chk', name: 'Pudina Chicken', veg: false, desc: 'Fresh garden mint & coriander infused chicken curry.', variants: [{ label: 'Half', price: 350 }, { label: 'Full', price: 680 }] },
+          { id: 'in-mut-kadhai', name: 'Mutton Kadhai', veg: false, desc: 'Tender mutton pieces cooked with bell peppers & whole spices.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 850 }] },
+          { id: 'in-mut-masala', name: 'Mutton Masala', veg: false, desc: 'Slow-simmered mutton in thick roasted spice gravy.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 850 }] },
+          { id: 'in-mut-dopyaza', name: 'Mutton Do Pyaza', veg: false, desc: 'Succulent mutton cooked with double caramelized onions.', variants: [{ label: 'Half', price: 450 }, { label: 'Full', price: 850 }] },
+          { id: 'in-lamb-keema', name: 'Lamb Keema', veg: false, desc: 'Spiced minced lamb slow-cooked with green peas & aromatics.', variants: [{ label: 'Full', price: 500 }] },
+          { id: 'in-paneer-bm', name: 'Paneer Butter Masala', veg: true, desc: 'Soft paneer cubes in rich creamy tomato-cashew gravy.', variants: [{ label: 'Full', price: 360 }] },
+          { id: 'in-mattar-pan', name: 'Mattar Paneer', veg: true, desc: 'Cottage cheese & sweet green peas in spiced gravy.', variants: [{ label: 'Full', price: 330 }] },
+          { id: 'in-mattar-mush', name: 'Mattar Mushroom', veg: true, desc: 'Button mushrooms & green peas simmered in masala gravy.', variants: [{ label: 'Full', price: 280 }] },
+          { id: 'br-roti-p', name: 'Tandoori Roti (Plain / Butter)', veg: true, desc: 'Whole wheat flatbread baked fresh in the clay tandoor.', variants: [{ label: 'Plain', price: 30 }, { label: 'Butter', price: 40 }] },
+          { id: 'br-naan-p', name: 'Tandoori Naan (Plain / Butter)', veg: true, desc: 'Soft leavened tandoori flatbread.', variants: [{ label: 'Plain', price: 50 }, { label: 'Butter', price: 70 }] },
+          { id: 'br-garlic-n', name: 'Garlic Naan (Plain / Butter)', veg: true, desc: 'Topped with roasted minced garlic & fresh coriander.', variants: [{ label: 'Plain', price: 80 }, { label: 'Butter', price: 100 }] },
+          { id: 'br-stuffed-n', name: 'Stuffed Naan', veg: true, desc: 'Tandoori naan stuffed with spiced paneer & herbs.', variants: [{ label: '1 Pc', price: 120 }] }
+        ]
+      },
+      {
+        id: 'biryani',
+        title: 'Biryani, Rice & Garden Greens',
+        subtitle: 'Fragrant dum biryanis, Kashmiri pulao, salads & raita',
+        items: [
+          { id: 'by-wazwan-prem', name: 'MTS Wazwan Biryani (Premium)', veg: false, tag: 'Royal Dish', desc: 'Signature dum biryani layered with Wazwan delicacies, saffron & dry fruits.', variants: [{ label: 'Full', price: 950 }] },
+          { id: 'by-wazwan-reg', name: 'MTS Wazwan Biryani (Regular)', veg: false, desc: 'Aromatic long-grain basmati layered with Wazwan meats & spices.', variants: [{ label: 'Full', price: 650 }] },
+          { id: 'by-sig', name: 'MTS Signature Biryani', veg: false, desc: 'House-special dum biryani served with raita.', variants: [{ label: 'Full', price: 450 }] },
+          { id: 'by-butter-combo', name: 'Butter Chicken Combo Platter', veg: false, desc: 'Creamy butter chicken served with fragrant rice & accompaniments.', variants: [{ label: 'Full', price: 450 }] },
+          { id: 'by-gosht', name: 'Gosht Biryani', veg: false, desc: 'Tender spiced mutton dum-cooked with aged basmati rice.', variants: [{ label: 'Full', price: 500 }] },
+          { id: 'by-murg-wb', name: 'Murg Biryani (With Bone)', veg: false, desc: 'Fragrant chicken dum biryani with bone.', variants: [{ label: 'Half', price: 150 }, { label: 'Full', price: 270 }] },
+          { id: 'by-murg-bl', name: 'Murg Biryani (Boneless)', veg: false, desc: 'Fragrant boneless chicken tikka dum biryani.', variants: [{ label: 'Half', price: 170 }, { label: 'Full', price: 300 }] },
+          { id: 'by-pulao', name: 'Kashmiri Pulao (Serves 2–3)', veg: true, desc: 'Sweet & aromatic saffron rice loaded with nuts, raisins & fruits.', variants: [{ label: 'Full (2-3 Pax)', price: 750 }] },
+          { id: 'by-zeera', name: 'Zeera Rice', veg: true, desc: 'Steamed basmati rice tempered with roasted cumin seeds.', variants: [{ label: 'Full', price: 120 }] },
+          { id: 'by-plain', name: 'Steamed Rice (Plain)', veg: true, desc: 'Fluffy long-grain steamed basmati rice.', variants: [{ label: 'Full', price: 100 }] },
+          { id: 'gr-kachumber', name: 'Katchumbar Salad', veg: true, desc: 'Diced cucumber, tomato, onion & lemon herb dressing.', variants: [{ label: 'Plate', price: 90 }] },
+          { id: 'gr-green', name: 'Green Salad', veg: true, desc: 'Fresh sliced garden cucumbers, tomatoes, carrots & lemon.', variants: [{ label: 'Plate', price: 70 }] },
+          { id: 'gr-raita', name: 'Raita', veg: true, desc: 'Chilled whipped yogurt with roasted cumin & herbs.', variants: [{ label: 'Bowl', price: 60 }] },
+          { id: 'gr-curd', name: 'Plain Curd', veg: true, desc: 'Fresh thick set yogurt.', variants: [{ label: 'Bowl', price: 50 }] }
+        ]
+      },
+      {
+        id: 'beverages',
+        title: 'Milkshakes, Coffee, Mocktails & Desserts',
+        subtitle: 'Thick shakes, artisanal teas & coffees, refreshing mojitos & traditional sweets',
+        items: [
+          { id: 'bv-shakes-prem', name: 'Thick Milkshakes (Oreo / KitKat / Chocolate)', veg: true, desc: 'Creamy blended ice-cream shakes topped with chocolate drizzle.', variants: [{ label: 'Oreo', price: 170 }, { label: 'KitKat', price: 170 }, { label: 'Chocolate', price: 170 }] },
+          { id: 'bv-shakes-fruit', name: 'Fruit & Classic Shakes', veg: true, desc: 'Chilled thick milkshakes in 5 classic flavors.', variants: [{ label: 'Mango', price: 160 }, { label: 'Strawberry', price: 160 }, { label: 'Banana', price: 160 }, { label: 'Black Currant', price: 160 }, { label: 'Butterscotch', price: 160 }] },
+          { id: 'bv-coffee', name: 'Hot Coffee & Hot Chocolate', veg: true, desc: 'Freshly brewed MTS Special Coffee, Classic, Black or Hot Chocolate.', variants: [{ label: 'MTS Special', price: 110 }, { label: 'Hot Chocolate', price: 110 }, { label: 'Classic', price: 90 }, { label: 'Black', price: 80 }] },
+          { id: 'bv-coldcoffee', name: 'Cold Coffee', veg: true, desc: 'Chilled blended frothy coffee, optional vanilla ice-cream scoop.', variants: [{ label: 'Regular', price: 110 }, { label: 'With Ice Cream', price: 150 }] },
+          { id: 'bv-tea', name: 'Artisanal Teas & Ice Teas', veg: true, desc: 'From traditional milk tea to ginger-honey-lemon & chilled peach ice tea.', variants: [{ label: 'Tea with Milk', price: 30 }, { label: 'Green / Lemon Tea', price: 60 }, { label: 'Ginger Honey Lemon', price: 100 }, { label: 'Lemon Ice Tea', price: 90 }, { label: 'Peach Ice Tea', price: 100 }] },
+          { id: 'mk-mojito', name: 'Signature Mojitos & Mocktails', veg: true, desc: 'Chilled sparkling mint, virgin, green apple, strawberry, blue lagoon or watermelon.', variants: [{ label: 'Mint Mojito', price: 130 }, { label: 'Green Apple', price: 130 }, { label: 'Strawberry', price: 130 }, { label: 'Watermelon', price: 130 }, { label: 'Virgin Mojito', price: 140 }, { label: 'Blue Lagoon', price: 140 }] },
+          { id: 'mk-soda', name: 'Fresh Lime & Masala Soda', veg: true, desc: 'Zesty chilled sparkling soda.', variants: [{ label: 'Fresh Lime (Sweet/Salt)', price: 70 }, { label: 'Masala Soda', price: 80 }] },
+          { id: 'ds-sweets', name: 'Traditional Desserts & Ice-Cream', veg: true, desc: 'Warm Gulab Jamun, Rasgulla, Shahi Firni or Choice of Ice-Cream.', variants: [{ label: 'Shahi Firni', price: 50 }, { label: 'Gulab Jamun (Pair)', price: 70 }, { label: 'Rasgulla (Pair)', price: 70 }, { label: 'Ice-Cream', price: 100 }] }
+        ]
+      }
+    ];
+
+    const PREORDER_SPECIALS = [
+      { id: 'sp-harissa', name: 'Lamb Harissa (Seasonal)', unit: 'Per Kg • 24h Pre-Order', price: 1300, desc: 'Slow-cooked overnight Kashmiri winter delicacy served with traditional accompaniments.' },
+      { id: 'sp-mandi', name: 'Arabian Chicken Mandi', unit: 'Full Platter • 24h Pre-Order', price: 1500, desc: 'Fragrant spiced Mandi rice topped with tender smoked Arabian chicken & chutney.' },
+      { id: 'sp-raan', name: 'Lamb Raan Roast (with Lamb Kebabs)', unit: 'Royal Feast • 24h Pre-Order', price: 3500, desc: 'Whole marinated roasted leg of lamb served with juicy lamb seekh kebabs.' }
+    ];
+
+    const DONATE_ITEMS = [
+      { id: 'dn-tea', name: 'Donate Tea to Needy', price: 10, desc: 'Sponsor a warm cup of tea for someone in need.' },
+      { id: 'dn-meal', name: 'Donate Meal to Needy', price: 50, desc: 'Sponsor a wholesome meal served with dignity.' }
+    ];
+
+    // STATE
+    let activeCategory = 'all';
+    let dietFilter = 'all';
+    let selectedVariantIdx = {}; // itemId -> variant index
+    let cart = {}; // key: "itemId__variantIdx" -> { id, name, variantLabel, price, qty }
+    let orderType = 'Home Delivery';
+
+    // RENDER CATEGORY PILLS
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      const allBtn = `<button onclick="setCategory('all')" class="px-4 py-2 rounded-full text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === 'all' ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">All Categories</button>`;
+      const catBtns = MENU_CATEGORIES.map(c => `
+        <button onclick="setCategory('${c.id}')" class="px-4 py-2 rounded-full text-xs font-serif-luxury uppercase tracking-wider shrink-0 transition ${activeCategory === c.id ? 'bg-[#D5B36A] text-[#070605] font-bold' : 'bg-[#0F0D0B] border gold-border text-stone-300 hover:text-[#D5B36A]'}">
+          ${c.title}
+        </button>
+      `).join('');
+      container.innerHTML = allBtn + catBtns;
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function setDietFilter(mode) {
+      dietFilter = mode;
+      ['all', 'veg', 'nonveg'].forEach(k => {
+        const el = document.getElementById(`diet-${k}`);
+        if (k === mode) {
+          el.className = 'diet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#D5B36A] text-[#070605] flex items-center gap-1.5 transition';
+        } else {
+          el.className = 'diet-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-300 hover:text-[#D5B36A] flex items-center gap-1.5 transition';
+        }
       });
-      document.querySelectorAll('.menu-item').forEach(item => {
-        item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
-      });
+      renderMenu();
+    }
+
+    function selectVariant(itemId, vIdx) {
+      selectedVariantIdx[itemId] = vIdx;
+      renderMenu();
+    }
+
+    // RENDER MENU SECTIONS
+    function renderMenu() {
+      const query = document.getElementById('menu-search').value.trim().toLowerCase();
+      const container = document.getElementById('menu-sections');
+
+      const filteredCats = MENU_CATEGORIES
+        .filter(cat => activeCategory === 'all' || cat.id === activeCategory)
+        .map(cat => {
+          const items = cat.items.filter(item => {
+            if (dietFilter === 'veg' && !item.veg) return false;
+            if (dietFilter === 'nonveg' && item.veg) return false;
+            if (query && !item.name.toLowerCase().includes(query) && !item.desc.toLowerCase().includes(query) && !cat.title.toLowerCase().includes(query)) return false;
+            return true;
+          });
+          return { ...cat, items };
+        })
+        .filter(cat => cat.items.length > 0);
+
+      if (filteredCats.length === 0) {
+        container.innerHTML = `<div class="p-12 text-center rounded-2xl bg-[#0F0D0B] border gold-border text-stone-400 text-sm">No dishes matched "${query}". Try searching for Wazwan, Pizza, Momos, or Biryani.</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredCats.map(cat => `
+        <div class="space-y-5">
+          <div class="border-b gold-border pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+            <div>
+              <h3 class="font-serif-luxury text-2xl font-bold text-[#F5F0E6]">${cat.title}</h3>
+              <p class="text-xs text-stone-400 mt-0.5">${cat.subtitle}</p>
+            </div>
+            <span class="text-[11px] text-[#D5B36A] font-medium">${cat.items.length} items</span>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            ${cat.items.map(item => {
+              const vIdx = selectedVariantIdx[item.id] || 0;
+              const activeVar = item.variants[vIdx];
+              const cartKey = `${item.id}__${vIdx}`;
+              const qty = cart[cartKey] ? cart[cartKey].qty : 0;
+
+              const vegBadge = item.veg
+                ? `<span title="Pure Veg" class="w-3.5 h-3.5 rounded-sm border border-emerald-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span></span>`
+                : `<span title="Non-Veg" class="w-3.5 h-3.5 rounded-sm border border-rose-500 flex items-center justify-center shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span></span>`;
+
+              const variantPills = item.variants.length > 1 ? `
+                <div class="flex flex-wrap gap-1.5 pt-2">
+                  ${item.variants.map((v, idx) => `
+                    <button onclick="selectVariant('${item.id}', ${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-medium transition ${idx === vIdx ? 'bg-[#D5B36A]/20 border border-[#D5B36A] text-[#E8CF96]' : 'bg-[#070605] border border-stone-800 text-stone-400 hover:border-stone-600'}">
+                      ${v.label} • ₹${v.price}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : '';
+
+              const actionControl = qty === 0
+                ? `<button onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${activeVar.label.replace(/'/g, "\\'")}', ${activeVar.price}, ${vIdx})" class="px-5 py-2 rounded-xl bg-[#18130E] hover:bg-[#D5B36A] border border-[#D5B36A]/60 text-[#D5B36A] hover:text-[#070605] font-serif-luxury text-xs font-bold uppercase tracking-wider transition shadow-sm">
+                    + ADD
+                  </button>`
+                : `<div class="inline-flex items-center rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs overflow-hidden shadow">
+                    <button onclick="updateQty('${cartKey}', -1)" class="px-3 py-2 hover:bg-black/10 transition">−</button>
+                    <span class="px-2.5 py-2 font-mono">${qty}</span>
+                    <button onclick="updateQty('${cartKey}', 1)" class="px-3 py-2 hover:bg-black/10 transition">+</button>
+                  </div>`;
+
+              return `
+                <div class="p-5 rounded-2xl bg-[#0F0D0B] border gold-border hover:border-[#D5B36A]/45 transition flex justify-between items-start gap-4">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      ${vegBadge}
+                      <h4 class="font-serif-luxury text-sm sm:text-base font-bold text-[#F5F0E6]">${item.name}</h4>
+                      ${item.tag ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#D5B36A]/15 text-[#D5B36A] font-semibold uppercase tracking-wider">${item.tag}</span>` : ''}
+                    </div>
+                    <div class="font-serif-luxury text-sm font-bold text-[#D5B36A]">₹${activeVar.price} <span class="text-[10px] font-sans font-normal text-stone-500">(${activeVar.label})</span></div>
+                    <p class="text-xs text-stone-400 leading-relaxed">${item.desc}</p>
+                    ${variantPills}
+                  </div>
+                  <div class="shrink-0 pt-1">
+                    ${actionControl}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // RENDER SPECIALS & DONATE CARDS
+    function renderSpecialsAndDonate() {
+      document.getElementById('preorder-cards').innerHTML = PREORDER_SPECIALS.map(sp => {
+        const key = `${sp.id}__0`;
+        const qty = cart[key] ? cart[key].qty : 0;
+        return `
+          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border flex flex-col justify-between space-y-4">
+            <div class="space-y-1.5">
+              <div class="text-[10px] uppercase tracking-wider text-[#D5B36A] font-semibold">${sp.unit}</div>
+              <h4 class="font-serif-luxury text-sm font-bold text-[#F5F0E6]">${sp.name}</h4>
+              <p class="text-[11px] text-stone-400 leading-relaxed">${sp.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t gold-border">
+              <span class="font-serif-luxury text-base font-bold text-[#D5B36A]">₹${sp.price}</span>
+              ${qty === 0
+                ? `<button onclick="addToCart('${sp.id}', '${sp.name}', '24h Pre-Order', ${sp.price}, 0)" class="px-3.5 py-1.5 rounded-lg bg-[#D5B36A] text-[#070605] font-serif-luxury text-[11px] font-bold uppercase tracking-wider hover:brightness-110 transition">+ Pre-Order</button>`
+                : `<span class="text-xs font-bold text-emerald-400">Added (${qty})</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('donate-cards').innerHTML = DONATE_ITEMS.map(dn => {
+        const key = `${dn.id}__0`;
+        const qty = cart[key] ? cart[key].qty : 0;
+        return `
+          <div class="p-4 rounded-xl bg-[#0F0D0B] border gold-border flex items-center justify-between gap-3">
+            <div>
+              <div class="font-serif-luxury text-sm font-bold text-[#E8CF96]">${dn.name} • ₹${dn.price}</div>
+              <div class="text-[11px] text-stone-400">${dn.desc}</div>
+            </div>
+            <button onclick="addToCart('${dn.id}', '${dn.name}', 'Charity', ${dn.price}, 0)" class="shrink-0 px-3.5 py-2 rounded-lg border border-[#D5B36A] text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] text-xs font-bold transition">
+              ${qty > 0 ? `Added (${qty})` : '+ Add'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // CART LOGIC
+    function addToCart(id, name, variantLabel, price, vIdx) {
+      const key = `${id}__${vIdx}`;
+      if (!cart[key]) {
+        cart[key] = { id, name, variantLabel, price, qty: 0 };
+      }
+      cart[key].qty += 1;
+      syncCartUI();
+    }
+
+    function updateQty(key, delta) {
+      if (!cart[key]) return;
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) delete cart[key];
+      syncCartUI();
+    }
+
+    function syncCartUI() {
+      const entries = Object.entries(cart);
+      const totalItems = entries.reduce((sum, [, item]) => sum + item.qty, 0);
+      const totalPrice = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
+
+      document.getElementById('nav-cart-count').textContent = totalItems;
+
+      const bar = document.getElementById('floating-cart-bar');
+      if (totalItems > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('bar-item-count').textContent = `${totalItems} ${totalItems === 1 ? 'ITEM' : 'ITEMS'} ADDED`;
+        document.getElementById('bar-total-price').innerHTML = `₹${totalPrice} <span class="text-[10px] font-sans font-normal">(incl. GST)</span>`;
+      } else {
+        bar.classList.add('hidden');
+      }
+
+      // Update Drawer
+      const listEl = document.getElementById('cart-items-list');
+      const billBox = document.getElementById('cart-bill-box');
+      const formEl = document.getElementById('checkout-form');
+
+      if (totalItems === 0) {
+        listEl.innerHTML = `<div class="p-8 text-center rounded-xl bg-[#14110E] border gold-border text-xs text-stone-400">Your cart is empty. Add dishes from the Mann té Salva menu to order online!</div>`;
+        billBox.classList.add('hidden');
+        formEl.classList.add('hidden');
+      } else {
+        listEl.innerHTML = entries.map(([key, item]) => `
+          <div class="p-3.5 rounded-xl bg-[#14110E] border gold-border flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-[#F5F0E6]">${item.name}</div>
+              <div class="text-[11px] text-stone-400">${item.variantLabel} • ₹${item.price} each</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center rounded-lg bg-[#D5B36A] text-[#070605] font-bold text-xs">
+                <button onclick="updateQty('${key}', -1)" class="px-2.5 py-1">−</button>
+                <span class="px-2 py-1 font-mono">${item.qty}</span>
+                <button onclick="updateQty('${key}', 1)" class="px-2.5 py-1">+</button>
+              </div>
+              <span class="font-serif-luxury text-xs font-bold text-[#E8CF96] w-14 text-right">₹${item.price * item.qty}</span>
+            </div>
+          </div>
+        `).join('');
+        billBox.classList.remove('hidden');
+        formEl.classList.remove('hidden');
+        document.getElementById('bill-subtotal').textContent = `₹${totalPrice}`;
+        document.getElementById('bill-grand-total').textContent = `₹${totalPrice}`;
+      }
+
+      renderMenu();
+      renderSpecialsAndDonate();
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function setOrderType(type) {
+      orderType = type;
+      const delBtn = document.getElementById('type-delivery');
+      const pickBtn = document.getElementById('type-pickup');
+      const addrField = document.getElementById('address-field');
+      const addrInput = document.getElementById('cust-address');
+
+      if (type === 'Home Delivery') {
+        delBtn.className = 'py-2 rounded-lg bg-[#D5B36A] text-[#070605] font-bold transition';
+        pickBtn.className = 'py-2 rounded-lg text-stone-300 font-medium transition';
+        addrField.classList.remove('hidden');
+        addrInput.required = true;
+      } else {
+        pickBtn.className = 'py-2 rounded-lg bg-[#D5B36A] text-[#070605] font-bold transition';
+        delBtn.className = 'py-2 rounded-lg text-stone-300 font-medium transition';
+        addrField.classList.add('hidden');
+        addrInput.required = false;
+      }
+    }
+
+    function placeOnlineOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const payment = document.getElementById('cust-payment').value;
+      const total = document.getElementById('bill-grand-total').textContent;
+
+      const summary = Object.values(cart).map(i => `${i.qty}x ${i.name} (${i.variantLabel})`).join(', ');
+      const successBox = document.getElementById('order-success-box');
+      const successMsg = document.getElementById('order-success-msg');
+
+      successMsg.innerHTML = `Thank you, <strong>${name}</strong>! Your <strong>${orderType}</strong> order (${total} via ${payment}) for <em>${summary}</em> has been received by <strong>Mann té Salva, Bypass Mominabad, Sopore</strong>. ${orderType === 'Home Delivery' ? `Delivering to: ${address}.` : 'Ready for pickup in 25–35 mins.'} Confirmation sent to ${phone}.`;
+      successBox.classList.remove('hidden');
+
+      cart = {};
+      syncCartUI();
     }
 
     function openReservationModal() {
-      const modal = document.getElementById('reservation-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('reservation-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
     function closeReservationModal() {
-      const modal = document.getElementById('reservation-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('reservation-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
     function submitReservation(e) {
       e.preventDefault();
@@ -497,6 +912,11 @@
         closeReservationModal();
       }, 2800);
     }
+
+    // INIT
+    renderCategoryPills();
+    renderMenu();
+    renderSpecialsAndDonate();
   </script>
 </body>
 </html>
