@@ -3,82 +3,235 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mann té Salva — Owner Sales & Loyalty Analytics</title>
+  <title>Mann té Salva — Owner Executive Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --mts-obsidian: #070605;
+      --mts-gold: #D5B36A;
+      --mts-gold-bright: #E8CE8E;
+      --mts-ivory: #F5EFE6;
+    }
+    body {
+      background-color: var(--mts-obsidian);
+      color: var(--mts-ivory);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(213, 179, 106, 0.08) 0%, rgba(7, 6, 5, 0.92) 55%, rgba(7, 6, 5, 0.98) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23D5B36A' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='62,14 118,14 166,62 166,118 118,166 62,166 14,118 14,62' stroke-width='1.4' stroke-opacity='0.14'/%3E%3Cpolygon points='68,28 112,28 152,68 152,112 112,152 68,152 28,112 28,68' stroke-width='1.0' stroke-opacity='0.10'/%3E%3Cpolygon points='90,34 103,61 130,50 119,77 146,90 119,103 130,130 103,119 90,146 77,119 50,130 61,103 34,90 61,77 50,50 77,61' stroke-width='1.2' stroke-opacity='0.15'/%3E%3Cpath d='M0,40 L28,68 M0,140 L28,112 M180,40 L152,68 M180,140 L152,112 M40,0 L68,28 M140,0 L112,28 M40,180 L68,152 M140,180 L112,152' stroke-width='1.1' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 100%, 180px 180px;
+      background-attachment: fixed;
+    }
+    .font-serif-mts {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .mts-card {
+      background: linear-gradient(180deg, rgba(19, 15, 11, 0.92) 0%, rgba(11, 9, 7, 0.96) 100%);
+      border: 1px solid rgba(213, 179, 106, 0.30);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(213, 179, 106, 0.12);
+      backdrop-filter: blur(10px);
+    }
+    .mts-card:hover {
+      border-color: rgba(213, 179, 106, 0.52);
+    }
+    .mts-btn-gold {
+      background: linear-gradient(135deg, #DFC07A 0%, #C6A155 100%);
+      border: 1px solid #E8CE8E;
+      color: #070605;
+      letter-spacing: 0.14em;
+      box-shadow: 0 4px 18px rgba(213, 179, 106, 0.22);
+      transition: all 180ms ease;
+    }
+    .mts-btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .mts-btn-outline {
+      background: rgba(213, 179, 106, 0.05);
+      border: 1px solid rgba(213, 179, 106, 0.30);
+      color: var(--mts-ivory);
+      letter-spacing: 0.12em;
+      transition: all 180ms ease;
+    }
+    .mts-btn-outline:hover {
+      background: rgba(213, 179, 106, 0.14);
+      border-color: var(--mts-gold);
+      color: var(--mts-gold);
+    }
+  </style>
 </head>
-<body class="bg-[#070605] text-[#F5EFE6] min-h-screen p-4 sm:p-6">
-  <div id="pin-gate" class="fixed inset-0 z-50 bg-[#070605] flex items-center justify-center p-4">
-    <div class="w-full max-w-xs bg-[#120F0B] border border-[#D5B36A]/50 rounded-2xl p-6 text-center shadow-2xl">
-      <p class="text-[11px] uppercase tracking-widest text-[#D5B36A]">Mann té Salva</p>
-      <h2 class="text-lg font-bold mt-1">Owner Analytics PIN</h2>
-      <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN (2026)"
-             onkeydown="if(event.key==='Enter') unlockAdmin()"
-             class="w-full mt-4 bg-[#070605] border border-[#D5B36A]/40 rounded-xl px-3 py-2.5 text-center tracking-widest text-sm text-white focus:outline-none focus:border-[#D5B36A]" />
-      <p id="pin-error" class="hidden text-xs text-red-400 mt-2">Incorrect PIN. Default PIN is 2026.</p>
-      <button type="button" onclick="unlockAdmin()" class="w-full mt-3 bg-[#D5B36A] hover:bg-[#e5c57c] text-[#070605] font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl cursor-pointer">
-        Unlock Dashboard
+<body class="min-h-screen antialiased selection:bg-[#D5B36A] selection:text-[#070605]">
+
+  <!-- Luxury PIN Lock Screen -->
+  <div id="pin-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070605]/95 backdrop-blur-md">
+    <div class="w-full max-w-sm mts-card rounded-2xl p-7 text-center">
+      <!-- Brand Emblem -->
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full border border-[#D5B36A]/50 flex items-center justify-center bg-[#0B0907]">
+        <svg class="w-9 h-9 text-[#D5B36A]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="32" cy="32" r="28" stroke-opacity="0.45"/>
+          <polygon points="32,8 38,22 52,16 46,30 56,32 46,34 52,48 38,42 32,56 26,42 12,48 18,34 8,32 18,30 12,16 26,22"/>
+          <circle cx="32" cy="32" r="6" fill="#070605"/>
+        </svg>
+      </div>
+      <p class="font-serif-mts text-base tracking-[0.2em] text-[#F5EFE6]">
+        mann <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#D5B36A] text-[#070605] text-[10px] font-bold align-middle mx-0.5">té</span> salva
+      </p>
+      <p class="text-[10px] uppercase tracking-[0.28em] text-[#D5B36A] mt-1">Owner Executive Portal</p>
+
+      <div class="mt-6">
+        <label for="pin-input" class="block text-[10px] uppercase tracking-[0.2em] text-[#F5EFE6]/65 mb-2">Security Passcode</label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="• • • •"
+               onkeydown="if(event.key==='Enter') unlockAdmin()"
+               class="w-full bg-[#070605] border border-[#D5B36A]/40 rounded-xl px-4 py-3 text-center tracking-[0.35em] text-base text-[#D5B36A] focus:outline-none focus:border-[#D5B36A]" />
+        <p id="pin-error" class="hidden text-xs text-red-400 mt-2">Invalid passcode. Default PIN is 2026.</p>
+      </div>
+
+      <button type="button" onclick="unlockAdmin()" class="mts-btn-gold w-full mt-5 font-bold text-xs uppercase py-3 rounded-xl cursor-pointer">
+        Enter Executive Suite
       </button>
     </div>
   </div>
 
-  <div id="dashboard" class="hidden max-w-7xl mx-auto">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[#D5B36A]/30 pb-4">
-      <div>
-        <p class="text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Executive Insights</p>
-        <h1 class="text-xl sm:text-2xl font-bold">Sales, Top Dishes & Loyal Customers</h1>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="loadAnalytics()" class="px-3.5 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/35 text-xs hover:border-[#D5B36A]">↻ Refresh</button>
-        <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs">⬇ Export CSV</button>
-        <a href="/kitchen.html" class="px-3.5 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/35 text-xs hover:border-[#D5B36A]">Kitchen Board →</a>
-      </div>
-    </header>
+  <!-- Main Owner Dashboard -->
+  <div id="dashboard" class="hidden">
+    <!-- Top Brand Navigation Bar (Matches index.html Header) -->
+    <nav class="sticky top-0 z-30 bg-[#070605]/92 border-b border-[#D5B36A]/25 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full border border-[#D5B36A]/55 flex items-center justify-center bg-[#0E0B08]">
+            <svg class="w-6 h-6 text-[#D5B36A]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="32" cy="32" r="28" stroke-opacity="0.45"/>
+              <polygon points="32,8 38,22 52,16 46,30 56,32 46,34 52,48 38,42 32,56 26,42 12,48 18,34 8,32 18,30 12,16 26,22"/>
+              <circle cx="32" cy="32" r="6" fill="#070605"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif-mts text-base sm:text-lg tracking-[0.16em] text-[#F5EFE6] leading-none">
+              mann <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#D5B36A] text-[#070605] text-[10px] font-bold align-middle mx-0.5">té</span> salva
+            </div>
+            <p class="text-[9px] uppercase tracking-[0.3em] text-[#D5B36A] mt-1">Owner Analytics • Live Ledger</p>
+          </div>
+        </a>
 
-    <div id="db-status" class="hidden mt-4 bg-red-950/70 border border-red-500/50 text-red-200 text-xs px-4 py-3 rounded-xl"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#120F0B] border border-[#D5B36A]/25 text-[11px] text-[#D5B36A]">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
+          </span>
+          <button type="button" onclick="loadAnalytics()" class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase">↻ Refresh</button>
+          <button type="button" onclick="exportCSV()" class="mts-btn-gold px-4 py-2 rounded-xl text-[11px] font-bold uppercase">⬇ Export CSV</button>
+          <a href="/kitchen.html" class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase">Kitchen KDS →</a>
+          <a href="/" class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase">Menu ↗</a>
+        </div>
+      </div>
+    </nav>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
-        <span class="text-xs text-[#F5EFE6]/60">Today's Revenue</span>
-        <p id="kpi-today" class="text-2xl font-bold text-[#D5B36A] mt-1">₹0</p>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <!-- Section Banner (Matches Menu Category Header Box) -->
+      <div class="mts-card rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-serif-mts text-lg sm:text-xl tracking-[0.14em] uppercase text-[#F5EFE6] flex items-center gap-2.5">
+            <span class="text-[#D5B36A] text-sm">❖</span> Executive Revenue & Dining Insights
+          </h1>
+          <p class="text-xs text-[#F5EFE6]/65 mt-0.5">Real-time table orders, signature dish performance & repeat guest loyalty</p>
+        </div>
+        <span id="last-updated" class="text-[11px] uppercase tracking-widest text-[#D5B36A]/80">Synced just now</span>
       </div>
-      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
-        <span class="text-xs text-[#F5EFE6]/60">Total Lifetime Sales</span>
-        <p id="kpi-total" class="text-2xl font-bold text-[#D5B36A] mt-1">₹0</p>
-      </div>
-      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
-        <span class="text-xs text-[#F5EFE6]/60">Total Orders</span>
-        <p id="kpi-orders" class="text-2xl font-bold mt-1">0</p>
-      </div>
-      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
-        <span class="text-xs text-[#F5EFE6]/60">Avg Order Value</span>
-        <p id="kpi-avg" class="text-2xl font-bold mt-1">₹0</p>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
-      <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5">
-        <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Most Ordered Dishes</h2>
-        <div id="top-dishes" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
+      <div id="db-status" class="hidden mt-4 bg-red-950/75 border border-red-500/50 text-red-200 text-xs px-4 py-3 rounded-xl"></div>
+
+      <!-- 4 Luxury KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-5">
+        <div class="mts-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D5B36A]">Today's Revenue</span>
+            <span class="text-[#D5B36A]/60 text-xs">◆</span>
+          </div>
+          <p id="kpi-today" class="font-serif-mts text-2xl sm:text-3xl font-semibold text-[#F5EFE6] mt-2">₹0</p>
+          <p class="text-[11px] text-[#F5EFE6]/50 mt-1">Direct table QR sales</p>
+        </div>
+
+        <div class="mts-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D5B36A]">Lifetime Sales</span>
+            <span class="text-[#D5B36A]/60 text-xs">◆</span>
+          </div>
+          <p id="kpi-total" class="font-serif-mts text-2xl sm:text-3xl font-semibold text-[#D5B36A] mt-2">₹0</p>
+          <p class="text-[11px] text-[#F5EFE6]/50 mt-1">100% commission-free</p>
+        </div>
+
+        <div class="mts-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D5B36A]">Total Orders</span>
+            <span class="text-[#D5B36A]/60 text-xs">◆</span>
+          </div>
+          <p id="kpi-orders" class="font-serif-mts text-2xl sm:text-3xl font-semibold text-[#F5EFE6] mt-2">0</p>
+          <p class="text-[11px] text-[#F5EFE6]/50 mt-1">Dispatched to kitchen</p>
+        </div>
+
+        <div class="mts-card rounded-2xl p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D5B36A]">Avg Table Ticket</span>
+            <span class="text-[#D5B36A]/60 text-xs">◆</span>
+          </div>
+          <p id="kpi-avg" class="font-serif-mts text-2xl sm:text-3xl font-semibold text-[#F5EFE6] mt-2">₹0</p>
+          <p class="text-[11px] text-[#F5EFE6]/50 mt-1">Per completed check</p>
+        </div>
+      </div>
+
+      <!-- Top Dishes & Loyal Customers -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
+        <section class="mts-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-3 mb-3">
+            <h2 class="font-serif-mts text-xs sm:text-sm uppercase tracking-[0.18em] text-[#D5B36A] flex items-center gap-2">
+              <span>❖</span> Most Ordered Delicacies
+            </h2>
+            <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/50">By Portions Sold</span>
+          </div>
+          <div id="top-dishes" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
+        </section>
+
+        <section class="mts-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-3 mb-3">
+            <h2 class="font-serif-mts text-xs sm:text-sm uppercase tracking-[0.18em] text-[#D5B36A] flex items-center gap-2">
+              <span>❖</span> Most Loyal Guests
+            </h2>
+            <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/50">Visits & Lifetime Spend</span>
+          </div>
+          <div id="loyal-customers" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
+        </section>
+      </div>
+
+      <!-- Order Ledger -->
+      <section class="mts-card rounded-2xl p-5 sm:p-6 mt-6">
+        <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-3 mb-3">
+          <h2 class="font-serif-mts text-xs sm:text-sm uppercase tracking-[0.18em] text-[#D5B36A] flex items-center gap-2">
+            <span>❖</span> Live Dine-In Order Ledger
+          </h2>
+          <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/50">Latest 30 Tickets</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-[#D5B36A]/25 text-[10px] uppercase tracking-[0.16em] text-[#D5B36A]">
+              <tr>
+                <th class="py-3 pr-3">Order ID</th>
+                <th class="py-3 px-3">Table</th>
+                <th class="py-3 px-3">Guest</th>
+                <th class="py-3 px-3">Dishes Ordered</th>
+                <th class="py-3 px-3">Amount</th>
+                <th class="py-3 px-3">Kitchen Status</th>
+                <th class="py-3 pl-3 text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body" class="divide-y divide-[#D5B36A]/12"></tbody>
+          </table>
+        </div>
       </section>
-
-      <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5">
-        <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Most Loyal Customers (By Visits & Spend)</h2>
-        <div id="loyal-customers" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
-      </section>
-    </div>
-
-    <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5 mt-6">
-      <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Recent Order Ledger</h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="border-b border-[#D5B36A]/25 text-[#D5B36A]">
-            <tr><th class="py-2">Order ID</th><th>Table</th><th>Guest</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th></tr>
-          </thead>
-          <tbody id="ledger-body" class="divide-y divide-[#D5B36A]/10"></tbody>
-        </table>
-      </div>
-    </section>
+    </main>
   </div>
 
   <script>
@@ -95,9 +248,20 @@
         document.getElementById("pin-gate").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
         loadAnalytics();
+        subscribeRealtime();
       } else {
         errEl.classList.remove("hidden");
       }
+    }
+
+    function subscribeRealtime() {
+      if (!db && window.supabase) {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+      if (!db) return;
+      db.channel("admin-live-orders")
+        .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => loadAnalytics())
+        .subscribe();
     }
 
     async function loadAnalytics() {
@@ -107,7 +271,7 @@
           db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         }
         if (!db) {
-          statusEl.textContent = "Supabase client library failed to load. Check internet connection or ad-blocker and click Refresh.";
+          statusEl.textContent = "Supabase client library failed to load. Check internet connection and click Refresh.";
           statusEl.classList.remove("hidden");
           return;
         }
@@ -119,6 +283,7 @@
         }
         statusEl.classList.add("hidden");
         cachedOrders = orders || [];
+        document.getElementById("last-updated").textContent = "Synced " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         const todayStr = new Date().toISOString().slice(0, 10);
         let todayRev = 0, totalRev = 0;
@@ -143,34 +308,49 @@
           }
         });
 
-        document.getElementById("kpi-today").textContent = "₹" + todayRev;
-        document.getElementById("kpi-total").textContent = "₹" + totalRev;
+        document.getElementById("kpi-today").textContent = "₹" + todayRev.toLocaleString("en-IN");
+        document.getElementById("kpi-total").textContent = "₹" + totalRev.toLocaleString("en-IN");
         document.getElementById("kpi-orders").textContent = cachedOrders.length;
-        document.getElementById("kpi-avg").textContent = cachedOrders.length ? "₹" + Math.round(totalRev / cachedOrders.length) : "₹0";
+        document.getElementById("kpi-avg").textContent = cachedOrders.length ? "₹" + Math.round(totalRev / cachedOrders.length).toLocaleString("en-IN") : "₹0";
 
         const sortedDishes = Object.entries(dishMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
         document.getElementById("top-dishes").innerHTML = sortedDishes.length
-          ? sortedDishes.map(([name, qty], i) => `<div class="py-2.5 flex justify-between"><span><b class="text-[#D5B36A]">#${i+1}</b> ${name}</span><span class="font-semibold">${qty} sold</span></div>`).join("")
-          : '<p class="text-xs text-[#F5EFE6]/50 py-3">No orders recorded yet.</p>';
+          ? sortedDishes.map(([name, qty], i) => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <span class="flex items-center gap-2.5">
+                  <span class="font-serif-mts text-xs text-[#D5B36A] w-6">0${i + 1}</span>
+                  <span class="text-[#F5EFE6] font-medium">${name}</span>
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs bg-[#D5B36A]/12 border border-[#D5B36A]/30 text-[#D5B36A] font-semibold">${qty} sold</span>
+              </div>`).join("")
+          : '<p class="text-xs text-[#F5EFE6]/50 py-5 text-center">No dishes ordered yet.</p>';
 
         const sortedCusts = Object.values(custMap).sort((a, b) => b.spend - a.spend).slice(0, 8);
         document.getElementById("loyal-customers").innerHTML = sortedCusts.length
-          ? sortedCusts.map((c, i) => `<div class="py-2.5 flex justify-between"><span><b class="text-[#D5B36A]">#${i+1}</b> ${c.name} (${c.phone})</span><span>${c.visits} visits • <b class="text-[#D5B36A]">₹${c.spend}</b></span></div>`).join("")
-          : '<p class="text-xs text-[#F5EFE6]/50 py-3">Guests who enter their phone number at checkout will appear here.</p>';
+          ? sortedCusts.map((c, i) => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-serif-mts text-xs text-[#D5B36A] mr-2">0${i + 1}</span>
+                  <span class="font-medium text-[#F5EFE6]">${c.name}</span>
+                  <span class="text-xs text-[#F5EFE6]/55 ml-1.5">(${c.phone})</span>
+                </div>
+                <span class="text-xs text-[#F5EFE6]/80">${c.visits} ${c.visits === 1 ? 'visit' : 'visits'} • <b class="text-[#D5B36A]">₹${c.spend.toLocaleString("en-IN")}</b></span>
+              </div>`).join("")
+          : '<p class="text-xs text-[#F5EFE6]/50 py-5 text-center">Guests who enter their mobile number at checkout will appear here.</p>';
 
         document.getElementById("ledger-body").innerHTML = cachedOrders.length
           ? cachedOrders.slice(0, 30).map(o => `
-            <tr>
-              <td class="py-2.5 font-semibold text-[#D5B36A]">${o.order_code}</td>
-              <td>#${o.table_no}</td>
-              <td>${o.customer_name || o.customer_phone || "Walk-in"}</td>
-              <td>${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
-              <td class="font-bold">₹${o.total_amount}</td>
-              <td>${o.status}</td>
-              <td class="text-[#F5EFE6]/60">${new Date(o.created_at).toLocaleString([], {dateStyle:'short', timeStyle:'short'})}</td>
+            <tr class="hover:bg-[#D5B36A]/[0.03] transition">
+              <td class="py-3 pr-3 font-serif-mts font-semibold text-[#D5B36A]">${o.order_code}</td>
+              <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">TBL ${o.table_no}</span></td>
+              <td class="py-3 px-3 text-[#F5EFE6]/85">${o.customer_name || o.customer_phone || "Walk-in Guest"}</td>
+              <td class="py-3 px-3 text-[#F5EFE6]/80">${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
+              <td class="py-3 px-3 font-semibold text-[#F5EFE6]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</td>
+              <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#D5B36A]/15 text-[#D5B36A] border border-[#D5B36A]/35">${o.status}</span></td>
+              <td class="py-3 pl-3 text-right text-[#F5EFE6]/55">${new Date(o.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}</td>
             </tr>
           `).join("")
-          : '<tr><td colspan="7" class="py-4 text-center text-[#F5EFE6]/50">No orders in ledger yet.</td></tr>';
+          : '<tr><td colspan="7" class="py-6 text-center text-[#F5EFE6]/50">No dine-in orders recorded in the ledger yet.</td></tr>';
       } catch (err) {
         statusEl.textContent = "Unexpected error: " + err.message;
         statusEl.classList.remove("hidden");
