@@ -143,6 +143,30 @@
     #menu-grid .flex.items-center.justify-between > div:last-child {
       flex: 0 0 auto;
     }
+  
+    /* Universal fix for any menu row containing a <select> dropdown on mobile */
+    div:has(> select) {
+      min-width: 0 !important;
+      flex: 1 1 0% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    div:has(> div > select) {
+      min-width: 0 !important;
+      flex: 1 1 0% !important;
+      overflow: hidden !important;
+    }
+    div:has(> select) + div,
+    div:has(> div > select) + div {
+      flex-shrink: 0 !important;
+    }
+    select {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      text-overflow: ellipsis !important;
+    }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
