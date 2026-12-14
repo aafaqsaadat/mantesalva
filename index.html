@@ -76,6 +76,28 @@
       width: 56px;
       background: linear-gradient(90deg, transparent, rgba(213, 179, 106, 0.55), transparent);
     }
+  
+    .khatamband-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23D5B36A' stroke-opacity='0.095' stroke-width='1'%3E%3Crect x='22' y='22' width='44' height='44'/%3E%3Crect x='22' y='22' width='44' height='44' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='10'/%3E%3Cpath d='M0 44h13M75 44h13M44 0v13M44 75v13M0 0l13 13M75 75l13 13M88 0L75 13M13 75L0 88'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 88px 88px;
+    }
+    .mts-ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      color: #D5B36A;
+      font-size: 13px;
+      margin: 0.65rem auto 0.5rem;
+    }
+    .mts-ornament-divider::before,
+    .mts-ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 72px;
+      background: linear-gradient(90deg, transparent, rgba(213, 179, 106, 0.75), transparent);
+    }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
@@ -153,7 +175,7 @@
   </header>
 
   <!-- SECTION 1: HERO (MOBILE-RESPONSIVE) -->
-  <section id="home" class="relative md:min-h-[88vh] w-full overflow-hidden bg-[#070504] flex flex-col md:flex-row md:items-center pt-16 sm:pt-20">
+  <section id="home" class="khatamband-bg relative md:min-h-[88vh] w-full overflow-hidden bg-[#070504] flex flex-col md:flex-row md:items-center pt-16 sm:pt-20">
     <!-- Desktop Background Image -->
     <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="hidden md:block absolute inset-0 w-full h-full object-cover object-[70%_center] select-none pointer-events-none z-0" />
     <div class="hidden md:block absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-[#070504] via-[#070504]/90 to-transparent pointer-events-none z-10"></div>
@@ -208,6 +230,7 @@
       <div class="space-y-2">
         <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">2026 Full Menu • Inclusive of GST</span>
         <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold">Order Online From Mann té Salva</h2>
+        <div class="mts-ornament-divider" aria-hidden="true"><span>❖</span></div>
         <p class="text-stone-400 text-xs sm:text-sm">Select size or portion, tap <strong class="text-[#E8CF96]">+ ADD</strong>, and checkout with C.O.D or UPI in seconds.</p>
       </div>
 
@@ -262,7 +285,7 @@
   </section>
 
   <!-- SECTION 3: MTS SPECIALS (24-HOUR PRE-ORDER) & COMMUNITY GIVING -->
-  <section id="specials" class="py-16 px-4 sm:px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
+  <section id="specials" class="khatamband-bg py-16 px-4 sm:px-6 lg:px-10 bg-[#0B0908] border-y gold-border">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-stretch">
       <!-- 24-Hour Pre-Order Royal Feasts -->
       <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-[#070605] border gold-border space-y-6">
@@ -300,6 +323,7 @@
         <h2 class="font-serif-luxury text-3xl lg:text-4xl font-bold leading-snug">
           The Blessing of <span class="gold-gradient-text">Mann-O-Salva</span>
         </h2>
+        <div class="mts-ornament-divider" aria-hidden="true"><span>❖</span></div>
         <p class="text-stone-300 text-sm leading-relaxed">
           Mann-O-Salva is a heavenly meal gifted to Bani Israel during the time of Prophet Musa (A.S) when they requested Allah SWT for a special meal to fulfill their hunger.
         </p>
@@ -786,7 +810,7 @@
         const visibleItems = shouldLimit ? cat.items.slice(0, 6) : cat.items;
         return `
         <div class="space-y-2 sm:space-y-5">
-          <div class="${cat.id === 'wazwan' ? 'khatamband-bg px-3 py-2.5 rounded-xl border border-[#D5B36A]/20' : 'border-b gold-border pb-2 sm:pb-3'} flex items-center justify-between gap-2">
+          <div class="${cat.id === 'wazwan' ? 'khatamband-bg px-3.5 py-3 rounded-xl border border-[#D5B36A]/45 bg-[#120F0B]' : 'border-b gold-border pb-2 sm:pb-3'} flex items-center justify-between gap-2">
             <div>
               <h3 class="font-serif-luxury text-base sm:text-2xl font-bold text-[#F5F0E6]">${cat.id === 'wazwan' ? '<span class="text-[#D5B36A] mr-1.5">❖</span>' : ''}${cat.title}</h3>
               <p class="hidden sm:block text-xs text-stone-400 mt-0.5">${cat.subtitle}</p>
