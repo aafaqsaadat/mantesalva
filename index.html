@@ -98,6 +98,31 @@
       width: 72px;
       background: linear-gradient(90deg, transparent, rgba(213, 179, 106, 0.75), transparent);
     }
+  
+    /* Prevent menu item rows & +Add buttons from overflowing narrow phone viewports */
+    #menu-grid > div,
+    #menu-grid .grid > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    @media (max-width: 639px) {
+      #menu-grid .flex.items-center.justify-between {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      #menu-grid .flex.items-center.justify-between > div:first-child {
+        min-width: 0;
+        flex: 1 1 55%;
+      }
+      #menu-grid .flex.items-center.justify-between > div:last-child {
+        flex-shrink: 0;
+        margin-left: auto;
+      }
+      #menu-grid h4 {
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
