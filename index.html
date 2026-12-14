@@ -53,6 +53,29 @@
     }
     .mts-welcome-emblem { animation: mtsEmblemIn 2.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .mts-welcome-text { animation: mtsTextRise 2.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  
+    .khatamband-bg {
+      position: relative;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D5B36A' stroke-opacity='0.045' stroke-width='0.9'%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Crect x='24' y='24' width='48' height='48' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3Cpath d='M0 48h14M82 48h14M48 0v14M48 82v14M0 0l14 14M82 82l14 14M96 0L82 14M14 82L0 96'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 96px 96px;
+    }
+    .mts-ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: rgba(213, 179, 106, 0.75);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+    }
+    .mts-ornament-divider::before,
+    .mts-ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, rgba(213, 179, 106, 0.55), transparent);
+    }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
@@ -179,7 +202,7 @@
   </section>
 
   <!-- SECTION 2: ZOMATO-STYLE ONLINE ORDERING MENU -->
-  <section id="order-menu" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+  <section id="order-menu" class="py-16 lg:py-24 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto khatamband-bg">
     <!-- Header & Search / Dietary Filters -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
       <div class="space-y-2">
@@ -270,7 +293,7 @@
   </section>
 
   <!-- SECTION 4: OUR STORY (FROM THE MENU BOOKLET) -->
-  <section id="about" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+  <section id="about" class="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto khatamband-bg">
     <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       <div class="lg:col-span-5 space-y-5">
         <span class="font-serif-luxury text-xs uppercase tracking-[0.28em] text-[#D5B36A]">The Meaning Behind Our Name</span>
@@ -763,9 +786,9 @@
         const visibleItems = shouldLimit ? cat.items.slice(0, 6) : cat.items;
         return `
         <div class="space-y-2 sm:space-y-5">
-          <div class="border-b gold-border pb-2 sm:pb-3 flex items-center justify-between gap-2">
+          <div class="${cat.id === 'wazwan' ? 'khatamband-bg px-3 py-2.5 rounded-xl border border-[#D5B36A]/20' : 'border-b gold-border pb-2 sm:pb-3'} flex items-center justify-between gap-2">
             <div>
-              <h3 class="font-serif-luxury text-base sm:text-2xl font-bold text-[#F5F0E6]">${cat.title}</h3>
+              <h3 class="font-serif-luxury text-base sm:text-2xl font-bold text-[#F5F0E6]">${cat.id === 'wazwan' ? '<span class="text-[#D5B36A] mr-1.5">❖</span>' : ''}${cat.title}</h3>
               <p class="hidden sm:block text-xs text-stone-400 mt-0.5">${cat.subtitle}</p>
             </div>
             <span class="text-[10px] sm:text-[11px] text-[#D5B36A] font-medium shrink-0">${cat.items.length} items</span>
