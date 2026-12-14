@@ -38,9 +38,53 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    @keyframes mtsEmblemIn {
+      0% { opacity: 0; transform: scale(0.88); filter: brightness(0.6); }
+      45% { opacity: 1; transform: scale(1.02); filter: brightness(1.25) drop-shadow(0 0 28px rgba(213,179,106,0.55)); }
+      75% { opacity: 1; transform: scale(1.0); filter: brightness(1.0) drop-shadow(0 0 14px rgba(213,179,106,0.28)); }
+      100% { opacity: 0.25; transform: scale(0.96); filter: brightness(0.45); }
+    }
+    @keyframes mtsTextRise {
+      0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.18em; }
+      45% { opacity: 1; transform: translateY(0); letter-spacing: 0.04em; }
+      80% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+    .mts-welcome-emblem { animation: mtsEmblemIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .mts-welcome-text { animation: mtsTextRise 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
+  <!-- RESTAURANT LOGO WELCOME INTRO (AUTO-DIMS & MERGES INTO WEBPAGE) -->
+  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 650ms ease-out;" class="fixed inset-0 z-[100] bg-[#070605] flex flex-col items-center justify-center px-6 select-none pointer-events-none">
+    <div class="relative flex flex-col items-center text-center">
+      <!-- Radial Gold Ambient Glow -->
+      <div class="absolute -inset-12 rounded-full bg-[#D5B36A]/15 blur-2xl pointer-events-none"></div>
+
+      <!-- Geometric 8-Point Gold Emblem -->
+      <svg viewBox="0 0 100 100" class="mts-welcome-emblem w-24 h-24 sm:w-28 sm:h-28 mb-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="#D5B36A" stroke-width="2"/>
+        <circle cx="50" cy="50" r="38" fill="#D5B36A"/>
+        <g stroke="#070605" stroke-width="2" fill="none">
+          <polygon points="50,17 59,41 83,50 59,59 50,83 41,59 17,50 41,41"/>
+          <polygon points="50,17 59,41 83,50 59,59 50,83 41,59 17,50 41,41" transform="rotate(45 50 50)"/>
+          <circle cx="50" cy="50" r="11" fill="#D5B36A" stroke="#070605" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <!-- Restaurant Wordmark & Tagline -->
+      <div class="mts-welcome-text space-y-2">
+        <div class="font-wordmark text-3xl sm:text-5xl font-bold text-[#F5F0E6]">
+          mann <span class="inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#D5B36A] text-[#070605] text-base sm:text-xl font-bold align-middle mx-1">té</span> salva
+        </div>
+        <div class="font-serif-luxury text-[10px] sm:text-xs tracking-[0.34em] text-[#D5B36A] uppercase">
+          The Taste From Skies
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- STICKY TOP NAVIGATION (MOBILE-FIRST COMPACT) -->
   <header class="fixed top-0 inset-x-0 z-40 glass-nav">
@@ -991,6 +1035,17 @@
         closeReservationModal();
       }, 2800);
     }
+
+    
+    // Welcome Logo Auto-Dim & Merge into Website
+    (function() {
+      const splash = document.getElementById('mts-welcome-splash');
+      if (!splash) return;
+      setTimeout(() => {
+        splash.style.opacity = '0';
+        setTimeout(() => { splash.remove(); }, 700);
+      }, 1150);
+    })();
 
     // INIT
     renderCategoryPills();
