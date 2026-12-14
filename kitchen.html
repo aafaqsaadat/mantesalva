@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mann té Salva — Live Kitchen & Waiter Display</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-[#070605] text-[#F5EFE6] min-h-screen p-4 sm:p-6">
+  <header class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-[#D5B36A]/30 pb-4">
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Live KDS</p>
+      <h1 class="text-xl sm:text-2xl font-bold">Kitchen Orders & Table Service Board</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="enableSound()" id="sound-btn" class="px-3 py-2 rounded-xl bg-[#D5B36A]/15 border border-[#D5B36A]/40 text-xs text-[#D5B36A]">🔔 Enable Chime</button>
+      <a href="/admin.html" class="px-3 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/30 text-xs hover:border-[#D5B36A]">Owner Analytics →</a>
+    </div>
+  </header>
+
+  <section class="max-w-7xl mx-auto mt-5">
+    <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-2.5">Active Table Service Calls (Water / Waiter)</h2>
+    <div id="calls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+  </section>
+
+  <section class="max-w-7xl mx-auto mt-7">
+    <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Active Kitchen Order Tickets</h2>
+    <div id="orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <script>
+    const db = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
+    let soundReady = false;
+    function enableSound() {
+      soundReady = true;
+      document.getElementById("sound-btn").textContent = "🔊 Chime Active";
+      playBeep();
+    }
+    function playBeep() {
+      if (!soundReady) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    const NEXT_STATUS = { Placed: "Accepted", Accepted: "Cooking", Cooking: "Ready", Ready: "Served" };
+
+    async function updateOrderStatus(id, nextStatus) {
+      await db.from("orders").update({ status: nextStatus }).eq("id", id);
+      loadBoard();
+    }
+
+    async function completeCall(id) {
+      await db.from("service_calls").update({ status: "Done" }).eq("id", id);
+      loadBoard();
+    }
+
+    async function loadBoard() {
+      const { data: calls } = await db.from("service_calls").select("*").eq("status", "Pending").order("created_at", { ascending: false });
+      const callsEl = document.getElementById("calls-grid");
+      callsEl.innerHTML = (calls && calls.length) ? calls.map(c => `
+        <div class="bg-[#1A130B] border border-amber-400/60 rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-[#D5B36A]">TABLE #${c.table_no}</span>
+            <p class="text-sm font-semibold mt-0.5">${c.request_type === 'Water Bottle' ? '💧 Water Bottle' : '🔔 ' + c.request_type}</p>
+            <p class="text-[11px] text-[#F5EFE6]/60">${new Date(c.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</p>
+          </div>
+          <button onclick="completeCall('${c.id}')" class="bg-[#D5B36A] text-[#070605] text-xs font-bold px-3 py-2 rounded-lg">✓ Done</button>
+        </div>
+      `).join("") : '<p class="text-xs text-[#F5EFE6]/45 col-span-full">No pending water or waiter calls.</p>';
+
+      const { data: orders } = await db.from("orders").select("*").neq("status", "Served").order("created_at", { ascending: true });
+      const ordersEl = document.getElementById("orders-grid");
+      ordersEl.innerHTML = (orders && orders.length) ? orders.map(o => {
+        const nextSt = NEXT_STATUS[o.status];
+        const itemsHtml = (o.items || []).map(i => `<li class="flex justify-between py-1"><span><b>${i.qty}×</b> ${i.name}</span><span class="text-[#D5B36A]">₹${i.qty * i.price}</span></li>`).join("");
+        return `
+          <div class="bg-[#120F0B] border border-[#D5B36A]/45 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-2.5">
+                <div>
+                  <span class="text-xs font-bold text-[#D5B36A]">TABLE #${o.table_no}</span>
+                  <h3 class="text-base font-bold">${o.order_code}</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#D5B36A]/20 text-[#D5B36A]">${o.status}</span>
+              </div>
+              <ul class="divide-y divide-[#D5B36A]/10 my-3 text-sm">${itemsHtml}</ul>
+            </div>
+            <div class="pt-3 border-t border-[#D5B36A]/20 flex items-center justify-between">
+              <span class="text-sm font-bold text-[#D5B36A]">₹${o.total_amount}</span>
+              ${nextSt ? `<button onclick="updateOrderStatus('${o.id}', '${nextSt}')" class="bg-[#D5B36A] hover:bg-[#e4c47d] text-[#070605] font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl">Mark ${nextSt} →</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("") : '<p class="text-sm text-[#F5EFE6]/50 col-span-full">All kitchen orders completed. Waiting for new table QR orders...</p>';
+    }
+
+    db.channel("kds-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, () => { playBeep(); loadBoard(); })
+      .on("postgres_changes", { event: "*", schema: "public", table: "service_calls" }, () => { playBeep(); loadBoard(); })
+      .subscribe();
+
+    loadBoard();
+  </script>
+</body>
+</html>

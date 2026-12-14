@@ -1178,5 +1178,254 @@
     renderMenu();
     renderSpecialsAndDonate();
   </script>
+<!-- MTS-QR-POS-ENGINE-START -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<div id="mts-table-pill" class="fixed bottom-20 left-3 z-40 flex items-center gap-2 bg-[#120F0B]/95 border border-[#D5B36A]/50 text-[#F5EFE6] px-3 py-1.5 rounded-full shadow-xl backdrop-blur-md text-xs">
+  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+  <span class="uppercase tracking-wider text-[#D5B36A] font-semibold" id="mts-table-label">Table #01</span>
+  <button onclick="mtsChangeTable()" class="text-[10px] underline text-[#F5EFE6]/60 hover:text-[#D5B36A] ml-1">Change</button>
+</div>
+
+<div class="fixed bottom-3 inset-x-3 z-40 max-w-xl mx-auto flex items-center justify-between gap-2 bg-[#0E0C09]/95 border border-[#D5B36A]/45 p-2 rounded-2xl shadow-2xl backdrop-blur-md">
+  <button onclick="mtsServiceCall('Water Bottle')" class="flex-1 flex items-center justify-center gap-1.5 bg-[#191510] hover:bg-[#241E17] border border-[#D5B36A]/35 text-[#F5EFE6] text-xs font-medium py-2.5 px-2.5 rounded-xl transition active:scale-95">
+    <span>💧</span><span>Water</span>
+  </button>
+  <button onclick="mtsServiceCall('Call Waiter')" class="flex-1 flex items-center justify-center gap-1.5 bg-[#191510] hover:bg-[#241E17] border border-[#D5B36A]/35 text-[#F5EFE6] text-xs font-medium py-2.5 px-2.5 rounded-xl transition active:scale-95">
+    <span>🔔</span><span>Waiter</span>
+  </button>
+  <button onclick="mtsOpenKitchenModal()" class="flex-[1.5] flex items-center justify-center gap-1.5 bg-[#D5B36A] hover:bg-[#e2c27b] text-[#070605] text-xs font-bold uppercase tracking-wider py-2.5 px-3 rounded-xl shadow-lg transition active:scale-95">
+    <span>🍽️</span><span>Kitchen Order</span>
+  </button>
+</div>
+
+<div id="mts-live-tracker" class="hidden fixed top-16 inset-x-3 z-40 max-w-lg mx-auto bg-[#120F0B]/95 border border-[#D5B36A] rounded-2xl p-3.5 shadow-2xl backdrop-blur-md">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <p class="text-[10px] uppercase tracking-widest text-[#D5B36A]">Live Kitchen Status • <span id="mts-track-code">#MTS-0000</span></p>
+      <p id="mts-track-status-text" class="text-sm font-semibold text-[#F5EFE6] mt-0.5">Order Sent to Kitchen</p>
+    </div>
+    <span id="mts-track-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#D5B36A]/20 text-[#D5B36A] border border-[#D5B36A]/40">Placed</span>
+  </div>
+  <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+    <div id="step-Placed" class="h-1.5 rounded-full bg-[#D5B36A]"></div>
+    <div id="step-Accepted" class="h-1.5 rounded-full bg-[#D5B36A]/20"></div>
+    <div id="step-Cooking" class="h-1.5 rounded-full bg-[#D5B36A]/20"></div>
+    <div id="step-Ready" class="h-1.5 rounded-full bg-[#D5B36A]/20"></div>
+    <div id="step-Served" class="h-1.5 rounded-full bg-[#D5B36A]/20"></div>
+  </div>
+</div>
+
+<div id="mts-kitchen-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+  <div class="w-full max-w-md bg-[#110E0A] border border-[#D5B36A]/50 rounded-2xl p-5 text-[#F5EFE6] shadow-2xl">
+    <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-3">
+      <div>
+        <h3 class="text-base font-bold text-[#D5B36A] uppercase tracking-wider">Send Order to Kitchen</h3>
+        <p class="text-xs text-[#F5EFE6]/70">Direct to kitchen display • Zero waiter wait</p>
+      </div>
+      <button onclick="mtsCloseKitchenModal()" class="text-[#F5EFE6]/70 hover:text-white text-lg px-2">✕</button>
+    </div>
+    <div id="mts-modal-items" class="max-h-48 overflow-y-auto divide-y divide-[#D5B36A]/15 my-3 text-xs"></div>
+    <div class="space-y-2.5 mt-3">
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Table Number</label>
+          <input id="mts-input-table" type="text" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Mobile (Loyalty & Bill)</label>
+          <input id="mts-input-phone" type="tel" placeholder="Optional 10-digit" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-lg px-3 py-2 text-xs text-white" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Guest Name (Optional)</label>
+        <input id="mts-input-name" type="text" placeholder="Your name" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-lg px-3 py-2 text-xs text-white" />
+      </div>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#D5B36A]/20">
+      <div>
+        <span class="text-[11px] text-[#F5EFE6]/60 block">Total Payable</span>
+        <span id="mts-modal-total" class="text-lg font-bold text-[#D5B36A]">₹0</span>
+      </div>
+      <button id="mts-submit-order-btn" onclick="mtsSubmitKitchenOrder()" class="bg-[#D5B36A] hover:bg-[#e5c57c] text-[#070605] font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-lg">
+        Confirm & Send to Kitchen
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="mts-toast" class="hidden fixed bottom-24 inset-x-4 z-50 max-w-sm mx-auto bg-[#18140E] border border-[#D5B36A] text-[#F5EFE6] text-xs px-4 py-3 rounded-xl shadow-2xl text-center"></div>
+
+<script>
+  const mtsDb = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
+  const urlParams = new URLSearchParams(window.location.search);
+  let mtsTableNo = urlParams.get("table") || localStorage.getItem("mts_table") || "01";
+  localStorage.setItem("mts_table", mtsTableNo);
+
+  document.getElementById("mts-table-label").textContent = "Table #" + mtsTableNo.padStart(2, "0");
+  document.getElementById("mts-input-table").value = mtsTableNo.padStart(2, "0");
+  document.getElementById("mts-input-name").value = localStorage.getItem("mts_guest_name") || "";
+  document.getElementById("mts-input-phone").value = localStorage.getItem("mts_guest_phone") || "";
+
+  function mtsToast(msg) {
+    const el = document.getElementById("mts-toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(window._mtsToastTimer);
+    window._mtsToastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
+  }
+
+  function mtsChangeTable() {
+    const t = prompt("Enter your Table Number (01 to 15):", mtsTableNo);
+    if (t && t.trim()) {
+      mtsTableNo = t.trim().padStart(2, "0");
+      localStorage.setItem("mts_table", mtsTableNo);
+      document.getElementById("mts-table-label").textContent = "Table #" + mtsTableNo;
+      document.getElementById("mts-input-table").value = mtsTableNo;
+      mtsToast("Switched to Table #" + mtsTableNo);
+    }
+  }
+
+  async function mtsServiceCall(type) {
+    const { error } = await mtsDb.from("service_calls").insert([{
+      table_no: mtsTableNo.padStart(2, "0"),
+      request_type: type,
+      status: "Pending"
+    }]);
+    if (error) {
+      mtsToast("Could not reach counter: " + error.message);
+    } else {
+      mtsToast(type === "Water Bottle"
+        ? "💧 Water bottle request sent to staff for Table #" + mtsTableNo.padStart(2, "0")
+        : "🔔 Waiter alerted for Table #" + mtsTableNo.padStart(2, "0"));
+    }
+  }
+
+  function mtsReadCart() {
+    if (Array.isArray(window.cart) && window.cart.length) return window.cart;
+    for (const k of Object.keys(localStorage)) {
+      if (k.toLowerCase().includes("cart") || k.toLowerCase().includes("bag")) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        } catch (e) {}
+      }
+    }
+    return [];
+  }
+
+  function mtsOpenKitchenModal() {
+    const items = mtsReadCart();
+    const listEl = document.getElementById("mts-modal-items");
+    let total = 0;
+    if (!items.length) {
+      listEl.innerHTML = '<p class="py-4 text-center text-[#F5EFE6]/70">Your bag is empty — tap <b>+ ADD</b> on any dish first.</p>';
+      document.getElementById("mts-modal-total").textContent = "₹0";
+    } else {
+      listEl.innerHTML = items.map(it => {
+        const qty = Number(it.qty || it.quantity || 1);
+        const price = Number(it.price || 0);
+        total += qty * price;
+        return `<div class="py-2 flex justify-between"><span>${qty}× ${it.name} ${it.variant ? '('+it.variant+')' : ''}</span><span class="text-[#D5B36A]">₹${qty * price}</span></div>`;
+      }).join("");
+      document.getElementById("mts-modal-total").textContent = "₹" + total;
+    }
+    document.getElementById("mts-kitchen-modal").classList.remove("hidden");
+  }
+
+  function mtsCloseKitchenModal() {
+    document.getElementById("mts-kitchen-modal").classList.add("hidden");
+  }
+
+  const STATUS_STEPS = ["Placed", "Accepted", "Cooking", "Ready", "Served"];
+  const STATUS_LABELS = {
+    Placed: "Order Received by Kitchen",
+    Accepted: "Chef Accepted Your Order",
+    Cooking: "Currently Being Prepared & Cooked",
+    Ready: "Fresh & Ready — Coming to Your Table",
+    Served: "Served — Enjoy Your Meal!"
+  };
+
+  function mtsRenderTracker(order) {
+    if (!order) return;
+    document.getElementById("mts-live-tracker").classList.remove("hidden");
+    document.getElementById("mts-track-code").textContent = order.order_code;
+    document.getElementById("mts-track-badge").textContent = order.status;
+    document.getElementById("mts-track-status-text").textContent = STATUS_LABELS[order.status] || order.status;
+    const activeIdx = STATUS_STEPS.indexOf(order.status);
+    STATUS_STEPS.forEach((st, idx) => {
+      const bar = document.getElementById("step-" + st);
+      if (bar) bar.style.backgroundColor = idx <= activeIdx ? "#D5B36A" : "rgba(213,179,106,0.2)";
+    });
+  }
+
+  function mtsSubscribeOrder(orderCode) {
+    localStorage.setItem("mts_active_order_code", orderCode);
+    mtsDb.channel("order-" + orderCode)
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "orders", filter: "order_code=eq." + orderCode }, payload => {
+        mtsRenderTracker(payload.new);
+        mtsToast("Kitchen Update (" + orderCode + "): " + payload.new.status);
+      })
+      .subscribe();
+  }
+
+  async function mtsSubmitKitchenOrder() {
+    const items = mtsReadCart();
+    if (!items.length) {
+      mtsToast("Add at least one dish to your order first.");
+      return;
+    }
+    const tableVal = (document.getElementById("mts-input-table").value || mtsTableNo).trim().padStart(2, "0");
+    const phoneVal = document.getElementById("mts-input-phone").value.trim();
+    const nameVal = document.getElementById("mts-input-name").value.trim();
+    if (nameVal) localStorage.setItem("mts_guest_name", nameVal);
+    if (phoneVal) localStorage.setItem("mts_guest_phone", phoneVal);
+
+    const normalizedItems = items.map(it => ({
+      name: it.name + (it.variant ? " (" + it.variant + ")" : ""),
+      qty: Number(it.qty || it.quantity || 1),
+      price: Number(it.price || 0)
+    }));
+    const totalAmount = normalizedItems.reduce((sum, i) => sum + i.qty * i.price, 0);
+    const orderCode = "#MTS-" + Math.floor(1000 + Math.random() * 9000);
+
+    const btn = document.getElementById("mts-submit-order-btn");
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    const { data, error } = await mtsDb.from("orders").insert([{
+      order_code: orderCode,
+      table_no: tableVal,
+      customer_name: nameVal || null,
+      customer_phone: phoneVal || null,
+      items: normalizedItems,
+      total_amount: totalAmount,
+      status: "Placed"
+    }]).select().single();
+
+    btn.disabled = false;
+    btn.textContent = "Confirm & Send to Kitchen";
+
+    if (error) {
+      mtsToast("Order failed: " + error.message);
+      return;
+    }
+    mtsCloseKitchenModal();
+    mtsRenderTracker(data);
+    mtsSubscribeOrder(orderCode);
+    mtsToast("Order " + orderCode + " sent directly to kitchen!");
+  }
+
+  (async () => {
+    const savedCode = localStorage.getItem("mts_active_order_code");
+    if (savedCode) {
+      const { data } = await mtsDb.from("orders").select("*").eq("order_code", savedCode).maybeSingle();
+      if (data && data.status !== "Served") {
+        mtsRenderTracker(data);
+        mtsSubscribeOrder(savedCode);
+      }
+    }
+  })();
+</script>
 </body>
 </html>

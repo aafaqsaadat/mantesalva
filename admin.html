@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mann té Salva — Owner Sales & Loyalty Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-[#070605] text-[#F5EFE6] min-h-screen p-4 sm:p-6">
+  <div id="pin-gate" class="fixed inset-0 z-50 bg-[#070605] flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-[#120F0B] border border-[#D5B36A]/50 rounded-2xl p-6 text-center">
+      <p class="text-[11px] uppercase tracking-widest text-[#D5B36A]">Mann té Salva</p>
+      <h2 class="text-lg font-bold mt-1">Owner Analytics PIN</h2>
+      <input id="pin-input" type="password" maxlength="6" placeholder="Enter PIN (2026)" class="w-full mt-4 bg-[#070605] border border-[#D5B36A]/40 rounded-xl px-3 py-2.5 text-center tracking-widest text-sm" />
+      <button onclick="unlockAdmin()" class="w-full mt-3 bg-[#D5B36A] text-[#070605] font-bold text-xs uppercase tracking-wider py-2.5 rounded-xl">Unlock Dashboard</button>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden max-w-7xl mx-auto">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[#D5B36A]/30 pb-4">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Executive Insights</p>
+        <h1 class="text-xl sm:text-2xl font-bold">Sales, Top Dishes & Loyal Customers</h1>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs">⬇ Export CSV</button>
+        <a href="/kitchen.html" class="px-3.5 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/35 text-xs">Kitchen Board →</a>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
+        <span class="text-xs text-[#F5EFE6]/60">Today's Revenue</span>
+        <p id="kpi-today" class="text-2xl font-bold text-[#D5B36A] mt-1">₹0</p>
+      </div>
+      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
+        <span class="text-xs text-[#F5EFE6]/60">Total Lifetime Sales</span>
+        <p id="kpi-total" class="text-2xl font-bold text-[#D5B36A] mt-1">₹0</p>
+      </div>
+      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
+        <span class="text-xs text-[#F5EFE6]/60">Total Orders</span>
+        <p id="kpi-orders" class="text-2xl font-bold mt-1">0</p>
+      </div>
+      <div class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-4">
+        <span class="text-xs text-[#F5EFE6]/60">Avg Order Value</span>
+        <p id="kpi-avg" class="text-2xl font-bold mt-1">₹0</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
+      <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5">
+        <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Most Ordered Dishes</h2>
+        <div id="top-dishes" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
+      </section>
+
+      <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5">
+        <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Most Loyal Customers (By Visits & Spend)</h2>
+        <div id="loyal-customers" class="divide-y divide-[#D5B36A]/15 text-sm"></div>
+      </section>
+    </div>
+
+    <section class="bg-[#120F0B] border border-[#D5B36A]/35 rounded-2xl p-5 mt-6">
+      <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Recent Order Ledger</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-[#D5B36A]/25 text-[#D5B36A]">
+            <tr><th class="py-2">Order ID</th><th>Table</th><th>Guest</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th></tr>
+          </thead>
+          <tbody id="ledger-body" class="divide-y divide-[#D5B36A]/10"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const db = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
+    let cachedOrders = [];
+
+    function unlockAdmin() {
+      if (document.getElementById("pin-input").value === "2026") {
+        document.getElementById("pin-gate").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
+        loadAnalytics();
+      } else {
+        alert("Incorrect PIN (Default: 2026)");
+      }
+    }
+
+    async function loadAnalytics() {
+      const { data: orders } = await db.from("orders").select("*").order("created_at", { ascending: false });
+      cachedOrders = orders || [];
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      let todayRev = 0, totalRev = 0;
+      const dishMap = {};
+      const custMap = {};
+
+      cachedOrders.forEach(o => {
+        const amt = Number(o.total_amount || 0);
+        totalRev += amt;
+        if ((o.created_at || "").startsWith(todayStr)) todayRev += amt;
+
+        (o.items || []).forEach(it => {
+          dishMap[it.name] = (dishMap[it.name] || 0) + Number(it.qty || 1);
+        });
+
+        if (o.customer_phone) {
+          if (!custMap[o.customer_phone]) {
+            custMap[o.customer_phone] = { name: o.customer_name || "Guest", phone: o.customer_phone, visits: 0, spend: 0 };
+          }
+          custMap[o.customer_phone].visits += 1;
+          custMap[o.customer_phone].spend += amt;
+        }
+      });
+
+      document.getElementById("kpi-today").textContent = "₹" + todayRev;
+      document.getElementById("kpi-total").textContent = "₹" + totalRev;
+      document.getElementById("kpi-orders").textContent = cachedOrders.length;
+      document.getElementById("kpi-avg").textContent = cachedOrders.length ? "₹" + Math.round(totalRev / cachedOrders.length) : "₹0";
+
+      const sortedDishes = Object.entries(dishMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      document.getElementById("top-dishes").innerHTML = sortedDishes.length
+        ? sortedDishes.map(([name, qty], i) => `<div class="py-2.5 flex justify-between"><span><b class="text-[#D5B36A]">#${i+1}</b> ${name}</span><span class="font-semibold">${qty} sold</span></div>`).join("")
+        : '<p class="text-xs text-[#F5EFE6]/50 py-3">No orders recorded yet.</p>';
+
+      const sortedCusts = Object.values(custMap).sort((a, b) => b.spend - a.spend).slice(0, 8);
+      document.getElementById("loyal-customers").innerHTML = sortedCusts.length
+        ? sortedCusts.map((c, i) => `<div class="py-2.5 flex justify-between"><span><b class="text-[#D5B36A]">#${i+1}</b> ${c.name} (${c.phone})</span><span>${c.visits} visits • <b class="text-[#D5B36A]">₹${c.spend}</b></span></div>`).join("")
+        : '<p class="text-xs text-[#F5EFE6]/50 py-3">Guests who enter their phone number at checkout will appear here.</p>';
+
+      document.getElementById("ledger-body").innerHTML = cachedOrders.slice(0, 30).map(o => `
+        <tr>
+          <td class="py-2.5 font-semibold text-[#D5B36A]">${o.order_code}</td>
+          <td>#${o.table_no}</td>
+          <td>${o.customer_name || o.customer_phone || "Walk-in"}</td>
+          <td>${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
+          <td class="font-bold">₹${o.total_amount}</td>
+          <td>${o.status}</td>
+          <td class="text-[#F5EFE6]/60">${new Date(o.created_at).toLocaleString([], {dateStyle:'short', timeStyle:'short'})}</td>
+        </tr>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const rows = [["Order Code", "Table", "Name", "Phone", "Total", "Status", "Created At"]];
+      cachedOrders.forEach(o => rows.push([o.order_code, o.table_no, o.customer_name || "", o.customer_phone || "", o.total_amount, o.status, o.created_at]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = "mantesalva-sales-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
