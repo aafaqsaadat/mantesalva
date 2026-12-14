@@ -101,9 +101,14 @@
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
-  <!-- RESTAURANT LOGO WELCOME INTRO (AUTO-DIMS & MERGES INTO WEBPAGE) -->
-  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 975ms ease-out;" class="fixed inset-0 z-[100] bg-[#070605] flex flex-col items-center justify-center px-6 select-none pointer-events-none">
-    <div class="relative flex flex-col items-center text-center">
+  <!-- RESTAURANT LOGO WELCOME INTRO (TRANSLUCENT GIRIH TILE WATERMARK + AUTO-MERGE) -->
+  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 975ms ease-out;" class="fixed inset-0 z-[100] bg-[#070605] overflow-hidden flex flex-col items-center justify-center px-6 select-none pointer-events-none">
+    <!-- Translucent Geometric Mosaic Watermark Layer (cropped slightly to hide corner edges) -->
+    <div class="absolute inset-0 bg-cover bg-center scale-[1.14] opacity-[0.18] mix-blend-luminosity" style="background-image: url('./tile-watermark.webp'); filter: sepia(0.35) contrast(1.15);"></div>
+    <!-- Soft Obsidian Radial Vignette so the Gold Emblem & Wordmark Stay Razor-Sharp -->
+    <div class="absolute inset-0" style="background: radial-gradient(circle at center, rgba(7,6,5,0.42) 0%, rgba(7,6,5,0.86) 68%, rgba(7,6,5,0.98) 100%);"></div>
+
+    <div class="relative z-10 flex flex-col items-center text-center">
       <!-- Radial Gold Ambient Glow -->
       <div class="absolute -inset-12 rounded-full bg-[#D5B36A]/15 blur-2xl pointer-events-none"></div>
 
