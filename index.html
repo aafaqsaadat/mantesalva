@@ -51,13 +51,13 @@
       80% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(-4px); }
     }
-    .mts-welcome-emblem { animation: mtsEmblemIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .mts-welcome-text { animation: mtsTextRise 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .mts-welcome-emblem { animation: mtsEmblemIn 2.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .mts-welcome-text { animation: mtsTextRise 2.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
   <!-- RESTAURANT LOGO WELCOME INTRO (AUTO-DIMS & MERGES INTO WEBPAGE) -->
-  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 650ms ease-out;" class="fixed inset-0 z-[100] bg-[#070605] flex flex-col items-center justify-center px-6 select-none pointer-events-none">
+  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 975ms ease-out;" class="fixed inset-0 z-[100] bg-[#070605] flex flex-col items-center justify-center px-6 select-none pointer-events-none">
     <div class="relative flex flex-col items-center text-center">
       <!-- Radial Gold Ambient Glow -->
       <div class="absolute -inset-12 rounded-full bg-[#D5B36A]/15 blur-2xl pointer-events-none"></div>
@@ -1043,8 +1043,8 @@
       if (!splash) return;
       setTimeout(() => {
         splash.style.opacity = '0';
-        setTimeout(() => { splash.remove(); }, 700);
-      }, 1150);
+        setTimeout(() => { splash.remove(); }, 1020);
+      }, 1725);
     })();
 
     // INIT
