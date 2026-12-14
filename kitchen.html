@@ -3,54 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mann té Salva — Live Kitchen & Waiter Display</title>
+  <title>Mann té Salva — Live Kitchen & Table Service Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --mts-obsidian: #070605;
+      --mts-gold: #D5B36A;
+      --mts-gold-bright: #E8CE8E;
+      --mts-ivory: #F5EFE6;
+    }
+    body {
+      background-color: var(--mts-obsidian);
+      color: var(--mts-ivory);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(213, 179, 106, 0.08) 0%, rgba(7, 6, 5, 0.92) 55%, rgba(7, 6, 5, 0.98) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23D5B36A' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='62,14 118,14 166,62 166,118 118,166 62,166 14,118 14,62' stroke-width='1.4' stroke-opacity='0.14'/%3E%3Cpolygon points='68,28 112,28 152,68 152,112 112,152 68,152 28,112 28,68' stroke-width='1.0' stroke-opacity='0.10'/%3E%3Cpolygon points='90,34 103,61 130,50 119,77 146,90 119,103 130,130 103,119 90,146 77,119 50,130 61,103 34,90 61,77 50,50 77,61' stroke-width='1.2' stroke-opacity='0.15'/%3E%3Cpath d='M0,40 L28,68 M0,140 L28,112 M180,40 L152,68 M180,140 L152,112 M40,0 L68,28 M140,0 L112,28 M40,180 L68,152 M140,180 L112,152' stroke-width='1.1' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, repeat;
+      background-size: 100% 100%, 180px 180px;
+      background-attachment: fixed;
+    }
+    .font-serif-mts {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+    .mts-card {
+      background: linear-gradient(180deg, rgba(19, 15, 11, 0.93) 0%, rgba(11, 9, 7, 0.97) 100%);
+      border: 1px solid rgba(213, 179, 106, 0.32);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(213, 179, 106, 0.12);
+      backdrop-filter: blur(10px);
+    }
+    .mts-card:hover {
+      border-color: rgba(213, 179, 106, 0.55);
+    }
+    .mts-call-card {
+      background: linear-gradient(180deg, rgba(32, 23, 12, 0.95) 0%, rgba(16, 12, 7, 0.98) 100%);
+      border: 1px solid rgba(213, 179, 106, 0.65);
+      box-shadow: 0 10px 28px rgba(213, 179, 106, 0.12), inset 0 1px 0 rgba(232, 206, 142, 0.25);
+    }
+    .mts-btn-gold {
+      background: linear-gradient(135deg, #DFC07A 0%, #C6A155 100%);
+      border: 1px solid #E8CE8E;
+      color: #070605;
+      letter-spacing: 0.14em;
+      box-shadow: 0 4px 18px rgba(213, 179, 106, 0.22);
+      transition: all 180ms ease;
+    }
+    .mts-btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .mts-btn-outline {
+      background: rgba(213, 179, 106, 0.05);
+      border: 1px solid rgba(213, 179, 106, 0.30);
+      color: var(--mts-ivory);
+      letter-spacing: 0.12em;
+      transition: all 180ms ease;
+    }
+    .mts-btn-outline:hover {
+      background: rgba(213, 179, 106, 0.14);
+      border-color: var(--mts-gold);
+      color: var(--mts-gold);
+    }
+  </style>
 </head>
-<body class="bg-[#070605] text-[#F5EFE6] min-h-screen p-4 sm:p-6">
-  <header class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 border-b border-[#D5B36A]/30 pb-4">
-    <div>
-      <p class="text-[11px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Live KDS</p>
-      <h1 class="text-xl sm:text-2xl font-bold">Kitchen Orders & Table Service Board</h1>
-    </div>
-    <div class="flex items-center gap-3">
-      <button onclick="enableSound()" id="sound-btn" class="px-3 py-2 rounded-xl bg-[#D5B36A]/15 border border-[#D5B36A]/40 text-xs text-[#D5B36A]">🔔 Enable Chime</button>
-      <a href="/admin.html" class="px-3 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/30 text-xs hover:border-[#D5B36A]">Owner Analytics →</a>
-    </div>
-  </header>
+<body onclick="autoUnlockSound()" class="min-h-screen antialiased selection:bg-[#D5B36A] selection:text-[#070605]">
 
-  <section class="max-w-7xl mx-auto mt-5">
-    <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-2.5">Active Table Service Calls (Water / Waiter)</h2>
-    <div id="calls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-  </section>
+  <!-- Top Brand Navigation Bar (Matches index.html & admin.html) -->
+  <nav class="sticky top-0 z-30 bg-[#070605]/92 border-b border-[#D5B36A]/25 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-[#D5B36A]/55 flex items-center justify-center bg-[#0E0B08]">
+          <svg class="w-6 h-6 text-[#D5B36A]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="32" cy="32" r="28" stroke-opacity="0.45"/>
+            <polygon points="32,8 38,22 52,16 46,30 56,32 46,34 52,48 38,42 32,56 26,42 12,48 18,34 8,32 18,30 12,16 26,22"/>
+            <circle cx="32" cy="32" r="6" fill="#070605"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif-mts text-base sm:text-lg tracking-[0.16em] text-[#F5EFE6] leading-none">
+            mann <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#D5B36A] text-[#070605] text-[10px] font-bold align-middle mx-0.5">té</span> salva
+          </div>
+          <p class="text-[9px] uppercase tracking-[0.3em] text-[#D5B36A] mt-1">Live Kitchen Display • KDS</p>
+        </div>
+      </a>
 
-  <section class="max-w-7xl mx-auto mt-7">
-    <h2 class="text-xs uppercase tracking-widest text-[#D5B36A] mb-3">Active Kitchen Order Tickets</h2>
-    <div id="orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-  </section>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#120F0B] border border-[#D5B36A]/25 text-[11px] text-[#D5B36A]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Realtime Socket
+        </span>
+        <button type="button" onclick="enableSound(true); event.stopPropagation();" id="sound-btn"
+                class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-[#D5B36A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="sound-label">Enable Chime</span>
+        </button>
+        <button type="button" onclick="loadBoard(); event.stopPropagation();" class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase">↻ Sync</button>
+        <a href="/admin.html" class="mts-btn-gold px-4 py-2 rounded-xl text-[11px] font-bold uppercase">Owner Suite →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="db-status" class="hidden mb-5 bg-red-950/75 border border-red-500/50 text-red-200 text-xs px-4 py-3 rounded-xl"></div>
+
+    <!-- Section 1: Active Table Service Calls (Water & Waiter) -->
+    <section>
+      <div class="mts-card rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-serif-mts text-xs sm:text-sm uppercase tracking-[0.18em] text-[#F5EFE6] flex items-center gap-2.5">
+          <span class="text-[#D5B36A]">❖</span> Floor Service Requests (Water & Waiter)
+        </h2>
+        <span id="calls-count" class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#D5B36A]/15 border border-[#D5B36A]/35 text-[#D5B36A] font-semibold">0 Pending</span>
+      </div>
+      <div id="calls-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Section 2: Active Kitchen Order Tickets -->
+    <section class="mt-8">
+      <div class="mts-card rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3 mb-4">
+        <h2 class="font-serif-mts text-xs sm:text-sm uppercase tracking-[0.18em] text-[#F5EFE6] flex items-center gap-2.5">
+          <span class="text-[#D5B36A]">❖</span> Active Kitchen Order Tickets
+        </h2>
+        <span id="orders-count" class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#D5B36A]/15 border border-[#D5B36A]/35 text-[#D5B36A] font-semibold">0 Active</span>
+      </div>
+      <div id="orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
 
   <script>
-    const db = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
+    const SUPABASE_URL = "https://nqrocveoczivnzlpsifu.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
     let soundReady = false;
-    function enableSound() {
-      soundReady = true;
-      document.getElementById("sound-btn").textContent = "🔊 Chime Active";
-      playBeep();
+    let audioCtx = null;
+
+    function autoUnlockSound() {
+      if (!soundReady) enableSound(false);
     }
-    function playBeep() {
-      if (!soundReady) return;
+
+    function enableSound(withTestTone) {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.18);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        soundReady = true;
+        document.getElementById("sound-label").textContent = "Chime Active";
+        document.getElementById("sound-btn").style.borderColor = "rgba(213, 179, 106, 0.75)";
+        document.getElementById("sound-btn").style.color = "#D5B36A";
+        if (withTestTone) playBeep();
       } catch (e) {}
     }
 
-    const NEXT_STATUS = { Placed: "Accepted", Accepted: "Cooking", Cooking: "Ready", Ready: "Served" };
+    function playBeep() {
+      if (!soundReady || !audioCtx) return;
+      try {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    const NEXT_STATUS = {
+      Placed: "Accepted",
+      Accepted: "Cooking",
+      Cooking: "Ready",
+      Ready: "Served"
+    };
 
     async function updateOrderStatus(id, nextStatus) {
       await db.from("orders").update({ status: nextStatus }).eq("id", id);
@@ -62,44 +192,79 @@
       loadBoard();
     }
 
-    async function loadBoard() {
-      const { data: calls } = await db.from("service_calls").select("*").eq("status", "Pending").order("created_at", { ascending: false });
-      const callsEl = document.getElementById("calls-grid");
-      callsEl.innerHTML = (calls && calls.length) ? calls.map(c => `
-        <div class="bg-[#1A130B] border border-amber-400/60 rounded-xl p-3.5 flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold text-[#D5B36A]">TABLE #${c.table_no}</span>
-            <p class="text-sm font-semibold mt-0.5">${c.request_type === 'Water Bottle' ? '💧 Water Bottle' : '🔔 ' + c.request_type}</p>
-            <p class="text-[11px] text-[#F5EFE6]/60">${new Date(c.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</p>
-          </div>
-          <button onclick="completeCall('${c.id}')" class="bg-[#D5B36A] text-[#070605] text-xs font-bold px-3 py-2 rounded-lg">✓ Done</button>
-        </div>
-      `).join("") : '<p class="text-xs text-[#F5EFE6]/45 col-span-full">No pending water or waiter calls.</p>';
+    const WATER_ICON = `<svg class="w-4 h-4 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.75C12 2.75 6 9.5 6 14.25C6 17.56 8.69 20.25 12 20.25C15.31 20.25 18 17.56 18 14.25C18 9.5 12 2.75 12 2.75Z" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const WAITER_ICON = `<svg class="w-4 h-4 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17H20M6 17C6 12.58 8.69 9 12 9C15.31 9 18 12.58 18 17M12 6V9M10 6H14" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-      const { data: orders } = await db.from("orders").select("*").neq("status", "Served").order("created_at", { ascending: true });
-      const ordersEl = document.getElementById("orders-grid");
-      ordersEl.innerHTML = (orders && orders.length) ? orders.map(o => {
-        const nextSt = NEXT_STATUS[o.status];
-        const itemsHtml = (o.items || []).map(i => `<li class="flex justify-between py-1"><span><b>${i.qty}×</b> ${i.name}</span><span class="text-[#D5B36A]">₹${i.qty * i.price}</span></li>`).join("");
+    async function loadBoard() {
+      const statusEl = document.getElementById("db-status");
+      const { data: calls, error: callErr } = await db.from("service_calls").select("*").eq("status", "Pending").order("created_at", { ascending: false });
+      const { data: orders, error: ordErr } = await db.from("orders").select("*").neq("status", "Served").order("created_at", { ascending: true });
+
+      if (callErr || ordErr) {
+        statusEl.textContent = "Database error: " + (callErr?.message || ordErr?.message);
+        statusEl.classList.remove("hidden");
+        return;
+      }
+      statusEl.classList.add("hidden");
+
+      const pendingCalls = calls || [];
+      document.getElementById("calls-count").textContent = `${pendingCalls.length} Pending`;
+      const callsEl = document.getElementById("calls-grid");
+      callsEl.innerHTML = pendingCalls.length ? pendingCalls.map(c => {
+        const isWater = c.request_type === "Water Bottle";
         return `
-          <div class="bg-[#120F0B] border border-[#D5B36A]/45 rounded-2xl p-4 flex flex-col justify-between">
+          <div class="mts-call-card rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between border-b border-[#D5B36A]/20 pb-2.5">
-                <div>
-                  <span class="text-xs font-bold text-[#D5B36A]">TABLE #${o.table_no}</span>
-                  <h3 class="text-base font-bold">${o.order_code}</h3>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#D5B36A]/20 text-[#D5B36A]">${o.status}</span>
-              </div>
-              <ul class="divide-y divide-[#D5B36A]/10 my-3 text-sm">${itemsHtml}</ul>
+              <span class="font-serif-mts text-[11px] tracking-[0.2em] text-[#D5B36A] font-semibold">TABLE #${c.table_no}</span>
+              <p class="text-sm font-semibold text-[#F5EFE6] mt-1 flex items-center gap-2">
+                ${isWater ? WATER_ICON : WAITER_ICON}
+                <span>${c.request_type}</span>
+              </p>
+              <p class="text-[11px] text-[#F5EFE6]/55 mt-1">${new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
             </div>
-            <div class="pt-3 border-t border-[#D5B36A]/20 flex items-center justify-between">
-              <span class="text-sm font-bold text-[#D5B36A]">₹${o.total_amount}</span>
-              ${nextSt ? `<button onclick="updateOrderStatus('${o.id}', '${nextSt}')" class="bg-[#D5B36A] hover:bg-[#e4c47d] text-[#070605] font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl">Mark ${nextSt} →</button>` : ''}
+            <button type="button" onclick="completeCall('${c.id}')" class="mts-btn-gold text-[11px] font-bold uppercase px-3.5 py-2.5 rounded-xl cursor-pointer">
+              ✓ Served
+            </button>
+          </div>
+        `;
+      }).join("") : '<div class="mts-card rounded-2xl p-5 col-span-full text-center text-xs text-[#F5EFE6]/50">No pending water bottle or waiter requests on the floor.</div>';
+
+      const activeOrders = orders || [];
+      document.getElementById("orders-count").textContent = `${activeOrders.length} Active`;
+      const ordersEl = document.getElementById("orders-grid");
+      ordersEl.innerHTML = activeOrders.length ? activeOrders.map(o => {
+        const nextSt = NEXT_STATUS[o.status];
+        const itemsHtml = (o.items || []).map(i => `
+          <li class="flex items-center justify-between py-2">
+            <span class="text-[#F5EFE6]/90"><b class="text-[#D5B36A] mr-1.5">${i.qty}×</b> ${i.name}</span>
+            <span class="text-[#D5B36A]/85 text-xs">₹${Number(i.qty * i.price).toLocaleString("en-IN")}</span>
+          </li>
+        `).join("");
+        return `
+          <div class="mts-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between border-b border-[#D5B36A]/20 pb-3">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">TABLE #${o.table_no}</span>
+                  <h3 class="font-serif-mts text-lg font-bold text-[#F5EFE6] mt-1.5 tracking-wider">${o.order_code}</h3>
+                  <p class="text-[11px] text-[#F5EFE6]/55">${o.customer_name || "Dine-In Guest"} • ${new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-[#D5B36A]/15 text-[#D5B36A] border border-[#D5B36A]/40">
+                  ${o.status}
+                </span>
+              </div>
+              <ul class="divide-y divide-[#D5B36A]/12 my-3 text-sm">${itemsHtml}</ul>
+            </div>
+            <div class="pt-3.5 border-t border-[#D5B36A]/20 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/50 block">Ticket Total</span>
+                <span class="font-serif-mts text-base font-bold text-[#D5B36A]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</span>
+              </div>
+              ${nextSt ? `<button type="button" onclick="updateOrderStatus('${o.id}', '${nextSt}')" class="mts-btn-gold font-bold text-[11px] uppercase px-4 py-2.5 rounded-xl cursor-pointer">Mark ${nextSt} →</button>` : ''}
             </div>
           </div>
         `;
-      }).join("") : '<p class="text-sm text-[#F5EFE6]/50 col-span-full">All kitchen orders completed. Waiting for new table QR orders...</p>';
+      }).join("") : '<div class="mts-card rounded-2xl p-8 col-span-full text-center text-xs text-[#F5EFE6]/50">All kitchen tickets completed. Listening live for incoming table QR orders...</div>';
     }
 
     db.channel("kds-live")
