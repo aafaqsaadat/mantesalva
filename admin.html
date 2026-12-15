@@ -120,7 +120,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#120F0B] border border-[#D5B36A]/25 text-[11px] text-[#D5B36A]">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Sync
+            TODAY'S TABLE CODE: <b id="admin-daily-code" class="text-[#F5EFE6] ml-1">----</b>
           </span>
           <button type="button" onclick="loadAnalytics()" class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase">↻ Refresh</button>
           <button type="button" onclick="exportCSV()" class="mts-btn-gold px-4 py-2 rounded-xl text-[11px] font-bold uppercase">⬇ Export CSV</button>
@@ -247,7 +247,7 @@
         errEl.classList.add("hidden");
         document.getElementById("pin-gate").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
-        loadAnalytics();
+        document.getElementById("admin-daily-code").textContent = (function(){ const d = new Date(Date.now()+5.5*3600*1000).toISOString().slice(0,10); const s="MTS-SOPORE-"+d; let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);} return String(1000+(Math.abs(h)%9000)); })(); loadAnalytics();
         subscribeRealtime();
       } else {
         errEl.classList.remove("hidden");
@@ -282,7 +282,7 @@
           return;
         }
         statusEl.classList.add("hidden");
-        cachedOrders = orders || [];
+        cachedOrders = (orders || []).filter(o => o.status !== "Cancelled");
         document.getElementById("last-updated").textContent = "Synced " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
         const todayStr = new Date().toISOString().slice(0, 10);
@@ -343,7 +343,7 @@
             <tr class="hover:bg-[#D5B36A]/[0.03] transition">
               <td class="py-3 pr-3 font-serif-mts font-semibold text-[#D5B36A]">${o.order_code}</td>
               <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">TBL ${o.table_no}</span></td>
-              <td class="py-3 px-3 text-[#F5EFE6]/85">${o.customer_name || o.customer_phone || "Walk-in Guest"}</td>
+              <td class="py-3 px-3 text-[#F5EFE6]/85">${(o.customer_name || o.customer_phone || "Walk-in Guest").replace(/\s*\[[^\]]+\]/g, "")}</td>
               <td class="py-3 px-3 text-[#F5EFE6]/80">${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
               <td class="py-3 px-3 font-semibold text-[#F5EFE6]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</td>
               <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#D5B36A]/15 text-[#D5B36A] border border-[#D5B36A]/35">${o.status}</span></td>

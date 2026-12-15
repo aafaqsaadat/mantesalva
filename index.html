@@ -1227,10 +1227,9 @@
   }
 </style>
 
-<!-- Unified Luxury Dine-In Dock (Table Selector + Water + Waiter + Send to Kitchen) -->
+<!-- Unified Luxury Dine-In Dock -->
 <div class="fixed bottom-3 inset-x-3 z-40 max-w-2xl mx-auto">
   <div class="mts-dock-wrap rounded-2xl p-2 flex items-center gap-1.5 sm:gap-2">
-    <!-- Integrated Table Selector -->
     <div class="relative flex items-center shrink-0">
       <span class="w-1.5 h-1.5 rounded-full bg-[#D5B36A] animate-pulse absolute left-2.5 pointer-events-none"></span>
       <select id="mts-table-select" onchange="mtsSelectTable(this.value)" aria-label="Select Table Number"
@@ -1241,7 +1240,6 @@
       </svg>
     </div>
 
-    <!-- Water Request Button -->
     <button type="button" onclick="mtsServiceCall('Water Bottle')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl text-[11px] font-medium uppercase">
       <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M12 2.75C12 2.75 6 9.5 6 14.25C6 17.56 8.69 20.25 12 20.25C15.31 20.25 18 17.56 18 14.25C18 9.5 12 2.75 12 2.75Z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1249,7 +1247,6 @@
       <span>Water</span>
     </button>
 
-    <!-- Waiter Request Button -->
     <button type="button" onclick="mtsServiceCall('Call Waiter')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl text-[11px] font-medium uppercase">
       <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M4 17H20M6 17C6 12.58 8.69 9 12 9C15.31 9 18 12.58 18 17M12 6V9M10 6H14" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1257,7 +1254,6 @@
       <span>Waiter</span>
     </button>
 
-    <!-- Direct-to-Kitchen Order CTA -->
     <button type="button" onclick="mtsOpenKitchenModal()" class="mts-dock-cta flex-[1.35] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-[11px] font-bold uppercase whitespace-nowrap">
       <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M5 12H19M13 6L19 12L13 18" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1285,18 +1281,18 @@
   </div>
 </div>
 
-<!-- Direct-to-Kitchen Checkout Modal -->
+<!-- Direct-to-Kitchen Checkout Modal (With Daily Table Code Verification) -->
 <div id="mts-kitchen-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
   <div class="w-full max-w-md mts-dock-wrap rounded-2xl p-5 text-[#F5EFE6]">
     <div class="flex items-center justify-between border-b border-[#D5B36A]/25 pb-3">
       <div>
         <h3 class="text-sm font-semibold text-[#D5B36A] uppercase tracking-[0.18em]">Send Order to Kitchen</h3>
-        <p class="text-xs text-[#F5EFE6]/65 mt-0.5">Direct kitchen display dispatch • No waiter wait</p>
+        <p class="text-xs text-[#F5EFE6]/65 mt-0.5">Direct kitchen dispatch • Verified table order</p>
       </div>
       <button type="button" onclick="mtsCloseKitchenModal()" class="text-[#F5EFE6]/70 hover:text-[#D5B36A] text-base px-2">✕</button>
     </div>
 
-    <div id="mts-modal-items" class="max-h-48 overflow-y-auto divide-y divide-[#D5B36A]/15 my-3 text-xs"></div>
+    <div id="mts-modal-items" class="max-h-44 overflow-y-auto divide-y divide-[#D5B36A]/15 my-3 text-xs"></div>
 
     <div class="space-y-2.5 mt-3">
       <div class="grid grid-cols-2 gap-2.5">
@@ -1305,14 +1301,22 @@
           <select id="mts-modal-table-select" onchange="mtsSelectTable(this.value)" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]"></select>
         </div>
         <div>
-          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Mobile (Loyalty)</label>
-          <input id="mts-input-phone" type="tel" placeholder="Optional 10-digit" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Today's Table Code *</label>
+          <input id="mts-input-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit on table"
+                 class="w-full bg-[#070605] border border-[#D5B36A]/55 rounded-xl px-3 py-2 text-xs text-[#D5B36A] tracking-[0.22em] text-center font-semibold focus:outline-none focus:border-[#D5B36A]" />
         </div>
       </div>
-      <div>
-        <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Guest Name (Optional)</label>
-        <input id="mts-input-name" type="text" placeholder="Your name" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Mobile (Loyalty)</label>
+          <input id="mts-input-phone" type="tel" maxlength="10" placeholder="10-digit mobile" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Guest Name</label>
+          <input id="mts-input-name" type="text" placeholder="Optional" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+        </div>
       </div>
+      <p class="text-[10px] text-[#F5EFE6]/55">Ask your server or check the tent card on your table for today's 4-digit dining code.</p>
     </div>
 
     <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#D5B36A]/25">
@@ -1327,16 +1331,54 @@
   </div>
 </div>
 
-<!-- Luxury Gold-Bordered Notification Toast -->
 <div id="mts-toast" class="hidden fixed bottom-20 inset-x-4 z-50 max-w-sm mx-auto bg-[#120F0B]/95 border border-[#D5B36A]/65 text-[#F5EFE6] text-xs tracking-wide px-4 py-3 rounded-xl shadow-2xl text-center backdrop-blur-md"></div>
 
 <script>
   const mtsDb = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
+  // Mann té Salva Sopore coordinates (adjust if needed)
+  const MTS_LAT = 34.2987;
+  const MTS_LNG = 74.4701;
+  const MTS_MAX_METERS = 150;
+
+  // Deterministic Daily 4-Digit Dining Passcode (Rotates automatically at midnight IST)
+  function mtsGetDailyCode() {
+    const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    const seed = "MTS-SOPORE-" + istDate;
+    let h = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      h ^= seed.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return String(1000 + (Math.abs(h) % 9000));
+  }
+
+  function mtsDistanceMeters(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function mtsCheckGeofence() {
+    return new Promise(resolve => {
+      if (!navigator.geolocation) return resolve("UNVERIFIED");
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const dist = mtsDistanceMeters(pos.coords.latitude, pos.coords.longitude, MTS_LAT, MTS_LNG);
+          resolve(dist <= MTS_MAX_METERS ? "GPS-VERIFIED" : "REMOTE-" + Math.round(dist) + "m");
+        },
+        () => resolve("GPS-DENIED"),
+        { enableHighAccuracy: true, timeout: 4000, maximumAge: 60000 }
+      );
+    });
+  }
+
   const urlParams = new URLSearchParams(window.location.search);
   let mtsTableNo = (urlParams.get("table") || localStorage.getItem("mts_table") || "01").padStart(2, "0");
   localStorage.setItem("mts_table", mtsTableNo);
 
-  // Populate both dock & modal table dropdowns (Table 01 to Table 15)
   const tableOptionsHtml = Array.from({ length: 15 }, (_, i) => {
     const num = String(i + 1).padStart(2, "0");
     return `<option value="${num}" class="bg-[#0B0907] text-[#F5EFE6]">TBL ${num}</option>`;
@@ -1350,14 +1392,15 @@
   modalSelect.value = mtsTableNo;
 
   document.getElementById("mts-input-name").value = localStorage.getItem("mts_guest_name") || "";
-  document.getElementById("mts_guest_phone") && (document.getElementById("mts-input-phone").value = localStorage.getItem("mts_guest_phone") || "");
+  document.getElementById("mts-input-phone").value = localStorage.getItem("mts_guest_phone") || "";
+  document.getElementById("mts-input-pin").value = sessionStorage.getItem("mts_verified_pin") || "";
 
   function mtsToast(msg) {
     const el = document.getElementById("mts-toast");
     el.textContent = msg;
     el.classList.remove("hidden");
     clearTimeout(window._mtsToastTimer);
-    window._mtsToastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+    window._mtsToastTimer = setTimeout(() => el.classList.add("hidden"), 3800);
   }
 
   function mtsSelectTable(val) {
@@ -1369,6 +1412,11 @@
   }
 
   async function mtsServiceCall(type) {
+    const lastCall = Number(localStorage.getItem("mts_last_call_ts") || 0);
+    if (Date.now() - lastCall < 30000) {
+      mtsToast("Request already sent — staff is on the way.");
+      return;
+    }
     const { error } = await mtsDb.from("service_calls").insert([{
       table_no: mtsTableNo,
       request_type: type,
@@ -1377,6 +1425,7 @@
     if (error) {
       mtsToast("Unable to send request: " + error.message);
     } else {
+      localStorage.setItem("mts_last_call_ts", String(Date.now()));
       mtsToast(type === "Water Bottle"
         ? "Water bottle requested for Table #" + mtsTableNo
         : "Waiter summoned to Table #" + mtsTableNo);
@@ -1425,7 +1474,8 @@
     Accepted: "Chef Accepted Your Order",
     Cooking: "Currently Being Prepared & Cooked",
     Ready: "Fresh & Ready — Coming to Your Table",
-    Served: "Served — Enjoy Your Meal"
+    Served: "Served — Enjoy Your Meal",
+    Cancelled: "Order Cancelled by Restaurant"
   };
 
   function mtsRenderTracker(order) {
@@ -1457,11 +1507,43 @@
       mtsToast("Add at least one dish to your selection first.");
       return;
     }
-    const tableVal = modalSelect.value || mtsTableNo;
+
+    // 1. Daily Rotating Dining Code Check
+    const enteredPin = (document.getElementById("mts-input-pin").value || "").trim();
+    const expectedPin = mtsGetDailyCode();
+    if (enteredPin !== expectedPin) {
+      mtsToast("Invalid Table Code — ask your server for today's 4-digit dining code.");
+      document.getElementById("mts-input-pin").focus();
+      return;
+    }
+    sessionStorage.setItem("mts_verified_pin", enteredPin);
+
+    // 2. Anti-Spam Cooldown (45 seconds between orders)
+    const lastOrdTs = Number(localStorage.getItem("mts_last_order_ts") || 0);
+    if (Date.now() - lastOrdTs < 45000) {
+      mtsToast("Please wait 45 seconds before placing another order.");
+      return;
+    }
+
+    // 3. Validate Mobile if entered
     const phoneVal = document.getElementById("mts-input-phone").value.trim();
+    if (phoneVal && !/^[6-9]\d{9}$/.test(phoneVal)) {
+      mtsToast("Enter a valid 10-digit mobile number or leave it blank.");
+      return;
+    }
+
+    const tableVal = modalSelect.value || mtsTableNo;
     const nameVal = document.getElementById("mts-input-name").value.trim();
     if (nameVal) localStorage.setItem("mts_guest_name", nameVal);
     if (phoneVal) localStorage.setItem("mts_guest_phone", phoneVal);
+
+    const btn = document.getElementById("mts-submit-order-btn");
+    btn.disabled = true;
+    btn.textContent = "Verifying...";
+
+    // 4. GPS Geofence Tagging
+    const geoTag = await mtsCheckGeofence();
+    const taggedCustomerName = `${nameVal || "Dine-In Guest"} [${geoTag}]`;
 
     const normalizedItems = items.map(it => ({
       name: it.name + (it.variant ? " (" + it.variant + ")" : ""),
@@ -1471,14 +1553,10 @@
     const totalAmount = normalizedItems.reduce((sum, i) => sum + i.qty * i.price, 0);
     const orderCode = "#MTS-" + Math.floor(1000 + Math.random() * 9000);
 
-    const btn = document.getElementById("mts-submit-order-btn");
-    btn.disabled = true;
-    btn.textContent = "Sending...";
-
     const { data, error } = await mtsDb.from("orders").insert([{
       order_code: orderCode,
       table_no: tableVal,
-      customer_name: nameVal || null,
+      customer_name: taggedCustomerName,
       customer_phone: phoneVal || null,
       items: normalizedItems,
       total_amount: totalAmount,
@@ -1492,17 +1570,18 @@
       mtsToast("Order failed: " + error.message);
       return;
     }
+    localStorage.setItem("mts_last_order_ts", String(Date.now()));
     mtsCloseKitchenModal();
     mtsRenderTracker(data);
     mtsSubscribeOrder(orderCode);
-    mtsToast("Order " + orderCode + " dispatched to kitchen");
+    mtsToast("Order " + orderCode + " verified & dispatched to kitchen");
   }
 
   (async () => {
     const savedCode = localStorage.getItem("mts_active_order_code");
     if (savedCode) {
       const { data } = await mtsDb.from("orders").select("*").eq("order_code", savedCode).maybeSingle();
-      if (data && data.status !== "Served") {
+      if (data && data.status !== "Served" && data.status !== "Cancelled") {
         mtsRenderTracker(data);
         mtsSubscribeOrder(savedCode);
       }

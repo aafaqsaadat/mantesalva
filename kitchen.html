@@ -92,8 +92,8 @@
       </a>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#120F0B] border border-[#D5B36A]/25 text-[11px] text-[#D5B36A]">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Realtime Socket
+        <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#16120D] border border-[#D5B36A]/55 text-[11px] text-[#D5B36A] font-semibold tracking-wider">
+          TODAY'S TABLE CODE: <b id="kds-daily-code" class="text-sm text-[#F5EFE6] ml-1">----</b>
         </span>
         <button type="button" onclick="enableSound(true); event.stopPropagation();" id="sound-btn"
                 class="mts-btn-outline px-3.5 py-2 rounded-xl text-[11px] font-medium uppercase flex items-center gap-1.5 cursor-pointer">
@@ -184,12 +184,36 @@
 
     async function updateOrderStatus(id, nextStatus) {
       await db.from("orders").update({ status: nextStatus }).eq("id", id);
-      loadBoard();
+  
+    function mtsGetDailyCode() {
+      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+      const seed = "MTS-SOPORE-" + istDate;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(1000 + (Math.abs(h) % 9000));
+    }
+    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
+    loadBoard();
     }
 
     async function completeCall(id) {
       await db.from("service_calls").update({ status: "Done" }).eq("id", id);
-      loadBoard();
+  
+    function mtsGetDailyCode() {
+      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+      const seed = "MTS-SOPORE-" + istDate;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(1000 + (Math.abs(h) % 9000));
+    }
+    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
+    loadBoard();
     }
 
     const WATER_ICON = `<svg class="w-4 h-4 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.75C12 2.75 6 9.5 6 14.25C6 17.56 8.69 20.25 12 20.25C15.31 20.25 18 17.56 18 14.25C18 9.5 12 2.75 12 2.75Z" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -198,7 +222,7 @@
     async function loadBoard() {
       const statusEl = document.getElementById("db-status");
       const { data: calls, error: callErr } = await db.from("service_calls").select("*").eq("status", "Pending").order("created_at", { ascending: false });
-      const { data: orders, error: ordErr } = await db.from("orders").select("*").neq("status", "Served").order("created_at", { ascending: true });
+      const { data: orders, error: ordErr } = await db.from("orders").select("*").not("status", "in", "(Served,Cancelled)").order("created_at", { ascending: true });
 
       if (callErr || ordErr) {
         statusEl.textContent = "Database error: " + (callErr?.message || ordErr?.message);
@@ -234,6 +258,13 @@
       const ordersEl = document.getElementById("orders-grid");
       ordersEl.innerHTML = activeOrders.length ? activeOrders.map(o => {
         const nextSt = NEXT_STATUS[o.status];
+        const rawName = o.customer_name || "Dine-In Guest";
+        const isRemote = rawName.includes("REMOTE-") || rawName.includes("GPS-DENIED");
+        const isGpsOk = rawName.includes("GPS-VERIFIED");
+        const cleanName = rawName.replace(/\s*\[[^\]]+\]/g, "");
+        const verifyBadge = isRemote
+          ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[10px] font-bold">⚠ VERIFY TABLE</span>`
+          : (isGpsOk ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px]">✓ IN-HOUSE</span>` : "");
         const itemsHtml = (o.items || []).map(i => `
           <li class="flex items-center justify-between py-2">
             <span class="text-[#F5EFE6]/90"><b class="text-[#D5B36A] mr-1.5">${i.qty}×</b> ${i.name}</span>
@@ -245,9 +276,12 @@
             <div>
               <div class="flex items-start justify-between border-b border-[#D5B36A]/20 pb-3">
                 <div>
-                  <span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">TABLE #${o.table_no}</span>
+                  <div class="flex items-center flex-wrap gap-1">
+                    <span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">TABLE #${o.table_no}</span>
+                    ${verifyBadge}
+                  </div>
                   <h3 class="font-serif-mts text-lg font-bold text-[#F5EFE6] mt-1.5 tracking-wider">${o.order_code}</h3>
-                  <p class="text-[11px] text-[#F5EFE6]/55">${o.customer_name || "Dine-In Guest"} • ${new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                  <p class="text-[11px] text-[#F5EFE6]/55">${cleanName} • ${new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-[#D5B36A]/15 text-[#D5B36A] border border-[#D5B36A]/40">
                   ${o.status}
@@ -260,7 +294,10 @@
                 <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/50 block">Ticket Total</span>
                 <span class="font-serif-mts text-base font-bold text-[#D5B36A]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</span>
               </div>
-              ${nextSt ? `<button type="button" onclick="updateOrderStatus('${o.id}', '${nextSt}')" class="mts-btn-gold font-bold text-[11px] uppercase px-4 py-2.5 rounded-xl cursor-pointer">Mark ${nextSt} →</button>` : ''}
+              <div class="flex items-center gap-1.5">
+                ${o.status === 'Placed' ? `<button type="button" onclick="if(confirm('Reject & cancel this order?')) updateOrderStatus('${o.id}', 'Cancelled')" class="px-2.5 py-2.5 rounded-xl bg-red-950/70 border border-red-500/45 text-red-300 text-[10px] font-bold uppercase cursor-pointer">✕ Reject</button>` : ''}
+                ${nextSt ? `<button type="button" onclick="updateOrderStatus('${o.id}', '${nextSt}')" class="mts-btn-gold font-bold text-[11px] uppercase px-4 py-2.5 rounded-xl cursor-pointer">Mark ${nextSt} →</button>` : ''}
+              </div>
             </div>
           </div>
         `;
@@ -272,6 +309,18 @@
       .on("postgres_changes", { event: "*", schema: "public", table: "service_calls" }, () => { playBeep(); loadBoard(); })
       .subscribe();
 
+
+    function mtsGetDailyCode() {
+      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+      const seed = "MTS-SOPORE-" + istDate;
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return String(1000 + (Math.abs(h) % 9000));
+    }
+    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
     loadBoard();
   </script>
 </body>
