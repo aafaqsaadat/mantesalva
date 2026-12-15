@@ -1258,50 +1258,51 @@
   }
 </style>
 
-<!-- Unified Luxury Dock (Dine-In/Takeaway + Table + Water + Waiter + Order Bag Count) -->
-<div class="fixed bottom-3 inset-x-2.5 sm:inset-x-4 z-40 max-w-3xl mx-auto">
-  <div class="mts-dock-wrap rounded-2xl p-2 flex items-center gap-1.5 sm:gap-2">
-    <!-- Dine-In / Takeaway Mode Switch -->
-    <div class="flex items-center bg-[#070605] border border-[#D5B36A]/35 rounded-xl p-0.5 shrink-0">
-      <button type="button" id="dock-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active px-2 py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition">
-        Dine-In
-      </button>
-      <button type="button" id="dock-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive px-2 py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition">
-        Takeaway
-      </button>
+<!-- Unified Responsive Luxury Dock (2 Clean Rows on Mobile, 1 Row on Desktop) -->
+<div class="fixed bottom-2.5 inset-x-2.5 sm:inset-x-4 z-40 max-w-3xl mx-auto">
+  <div class="mts-dock-wrap rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center gap-2">
+    <!-- Row 1 on Mobile: Dine-In / Takeaway + Table Selector -->
+    <div class="flex items-center justify-between gap-2 sm:shrink-0">
+      <div class="flex items-center bg-[#070605] border border-[#D5B36A]/35 rounded-xl p-0.5 flex-1 sm:flex-initial">
+        <button type="button" id="dock-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active flex-1 sm:flex-initial px-2.5 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center">
+          Dine-In
+        </button>
+        <button type="button" id="dock-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive flex-1 sm:flex-initial px-2.5 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center">
+          Takeaway
+        </button>
+      </div>
+
+      <div id="dock-table-wrap" class="relative flex items-center shrink-0">
+        <select id="mts-table-select" onchange="mtsSelectTable(this.value)" aria-label="Select Table Number"
+                class="mts-table-select rounded-xl pl-3 pr-7 py-1.5 sm:py-2 text-[11px] font-semibold uppercase cursor-pointer">
+        </select>
+        <svg class="w-3.5 h-3.5 text-[#D5B36A] absolute right-2 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
     </div>
 
-    <!-- Table Selector (Hidden automatically if Takeaway is selected) -->
-    <div id="dock-table-wrap" class="relative flex items-center shrink-0">
-      <select id="mts-table-select" onchange="mtsSelectTable(this.value)" aria-label="Select Table Number"
-              class="mts-table-select rounded-xl pl-2.5 pr-5 py-2 text-[11px] font-semibold uppercase cursor-pointer">
-      </select>
-      <svg class="w-3 h-3 text-[#D5B36A] absolute right-1.5 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <!-- Row 2 on Mobile: Water + Waiter + Order CTA -->
+    <div class="flex items-center gap-2 flex-1">
+      <button type="button" id="dock-water-btn" onclick="mtsServiceCall('Water Bottle')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-medium uppercase">
+        <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M12 2.75C12 2.75 6 9.5 6 14.25C6 17.56 8.69 20.25 12 20.25C15.31 20.25 18 17.56 18 14.25C18 9.5 12 2.75 12 2.75Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Water</span>
+      </button>
+
+      <button type="button" id="dock-waiter-btn" onclick="mtsServiceCall('Call Waiter')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-medium uppercase">
+        <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M4 17H20M6 17C6 12.58 8.69 9 12 9C15.31 9 18 12.58 18 17M12 6V9M10 6H14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Waiter</span>
+      </button>
+
+      <button type="button" onclick="mtsOpenKitchenModal()" class="mts-dock-cta flex-[1.25] flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[11px] font-bold uppercase whitespace-nowrap">
+        <span>Order</span>
+        <span id="mts-dock-count" class="px-1.5 py-0.5 rounded-full bg-[#070605] text-[#D5B36A] text-[10px] font-bold leading-none">0</span>
+      </button>
     </div>
-
-    <!-- Water Request Button -->
-    <button type="button" id="dock-water-btn" onclick="mtsServiceCall('Water Bottle')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-[10px] sm:text-[11px] font-medium uppercase">
-      <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-        <path d="M12 2.75C12 2.75 6 9.5 6 14.25C6 17.56 8.69 20.25 12 20.25C15.31 20.25 18 17.56 18 14.25C18 9.5 12 2.75 12 2.75Z" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="hidden xs:inline sm:inline">Water</span>
-    </button>
-
-    <!-- Waiter Request Button -->
-    <button type="button" id="dock-waiter-btn" onclick="mtsServiceCall('Call Waiter')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1 py-2 px-2 rounded-xl text-[10px] sm:text-[11px] font-medium uppercase">
-      <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-        <path d="M4 17H20M6 17C6 12.58 8.69 9 12 9C15.31 9 18 12.58 18 17M12 6V9M10 6H14" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="hidden xs:inline sm:inline">Waiter</span>
-    </button>
-
-    <!-- Direct-to-Kitchen Order CTA with Live Item Counter -->
-    <button type="button" onclick="mtsOpenKitchenModal()" class="mts-dock-cta flex-[1.4] flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[11px] font-bold uppercase whitespace-nowrap">
-      <span>Order</span>
-      <span id="mts-dock-count" class="px-1.5 py-0.2 rounded-full bg-[#070605] text-[#D5B36A] text-[10px] font-bold">0</span>
-    </button>
   </div>
 </div>
 
