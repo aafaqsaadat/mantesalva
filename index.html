@@ -814,7 +814,7 @@
     let activeCategory = 'all';
     let dietFilter = 'all';
     let selectedVariantIdx = {}; // itemId -> variant index
-    let cart = {}; // key: "itemId__variantIdx" -> { id, name, variantLabel, price, qty }
+    let cart = {}; window.__MTS_NATIVE_CART__ = cart; // key: "itemId__variantIdx" -> { id, name, variantLabel, price, qty }
     let orderType = 'Home Delivery';
 
     let expandedCategories = {};
@@ -1008,7 +1008,7 @@
     }
 
     // INSTANT COMBO PRESETS
-    function addComboPreset(preset) {
+    function addComboPreset(preset) { /* __MTS_SYNC_addComboPreset__ */ try { window.__MTS_NATIVE_CART__ = cart; if (typeof mtsUpdateDockBadge === 'function') setTimeout(mtsUpdateDockBadge, 10); } catch(e) {}
       if (preset === 'wazwan') {
         addToCart('wz-combo', 'MTS Combo Wazwan Thali', 'Full Thali', 850, 0);
         addToCart('ds-sweets', 'Traditional Desserts & Ice-Cream', 'Shahi Firni', 50, 0);
@@ -1029,7 +1029,7 @@
     }
 
     // CART LOGIC
-    function addToCart(id, name, variantLabel, price, vIdx) {
+    function addToCart(id, name, variantLabel, price, vIdx) { /* __MTS_SYNC_addToCart__ */ try { window.__MTS_NATIVE_CART__ = cart; if (typeof mtsUpdateDockBadge === 'function') setTimeout(mtsUpdateDockBadge, 10); } catch(e) {}
       const key = `${id}__${vIdx}`;
       if (!cart[key]) {
         cart[key] = { id, name, variantLabel, price, qty: 0 };
@@ -1038,14 +1038,14 @@
       syncCartUI();
     }
 
-    function updateQty(key, delta) {
+    function updateQty(key, delta) { /* __MTS_SYNC_updateQty__ */ try { window.__MTS_NATIVE_CART__ = cart; if (typeof mtsUpdateDockBadge === 'function') setTimeout(mtsUpdateDockBadge, 10); } catch(e) {}
       if (!cart[key]) return;
       cart[key].qty += delta;
       if (cart[key].qty <= 0) delete cart[key];
       syncCartUI();
     }
 
-    function syncCartUI() {
+    function syncCartUI() { /* __MTS_SYNC_syncCartUI__ */ try { window.__MTS_NATIVE_CART__ = cart; if (typeof mtsUpdateDockBadge === 'function') setTimeout(mtsUpdateDockBadge, 10); } catch(e) {}
       const entries = Object.entries(cart);
       const totalItems = entries.reduce((sum, [, item]) => sum + item.qty, 0);
       const totalPrice = entries.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
@@ -1506,47 +1506,48 @@
   }
 
   // Universal Cart Reader: checks captured cart, window globals, all localStorage JSON arrays, AND live DOM quantity badges!
+  function mtsNormalizeNativeCart(raw) {
+    if (!raw) return [];
+    const list = Array.isArray(raw) ? raw : Object.values(raw);
+    return list
+      .filter(it => it && typeof it === "object" && Number(it.qty || it.quantity || it.count || 0) > 0)
+      .map(it => ({
+        name: it.name || it.title || it.item || "Dish",
+        variant: it.variant || it.size || it.portion || "",
+        qty: Number(it.qty || it.quantity || it.count || 1),
+        price: Number(it.price || it.unitPrice || it.rate || 0)
+      }));
+  }
+
   function mtsReadCart() {
-    if (Array.isArray(window.__MTS_CAPTURED_CART__) && window.__MTS_CAPTURED_CART__.length) {
-      return window.__MTS_CAPTURED_CART__;
+    if (window.__MTS_NATIVE_CART__) {
+      const norm = mtsNormalizeNativeCart(window.__MTS_NATIVE_CART__);
+      if (norm.length) return norm;
     }
-    for (const key of Object.keys(window)) {
-      try {
-        const val = window[key];
-        if (Array.isArray(val) && val.length && val[0] && typeof val[0] === "object" && (val[0].name || val[0].title) && val[0].price !== undefined) {
-          return val;
-        }
-      } catch (e) {}
+    if (Array.isArray(window.__MTS_CAPTURED_CART__) && window.__MTS_CAPTURED_CART__.length) {
+      return mtsNormalizeNativeCart(window.__MTS_CAPTURED_CART__);
     }
     for (const k of Object.keys(localStorage)) {
       try {
         const parsed = JSON.parse(localStorage.getItem(k));
-        if (Array.isArray(parsed) && parsed.length && parsed[0] && (parsed[0].name || parsed[0].title) && parsed[0].price !== undefined) {
-          return parsed;
-        }
-        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-          const vals = Object.values(parsed);
-          if (vals.length && vals[0] && typeof vals[0] === "object" && (vals[0].name || vals[0].title) && vals[0].price !== undefined) {
-            return vals;
-          }
-        }
+        const norm = mtsNormalizeNativeCart(parsed);
+        if (norm.length && norm[0].price > 0) return norm;
       } catch (e) {}
     }
-    // Fallback: scan visible menu cards that show an active "- 1 +" counter
     const domItems = [];
     document.querySelectorAll("button").forEach(btn => {
       if (btn.textContent.trim() === "+") {
         const stepper = btn.parentElement;
-        const card = stepper && stepper.closest("div[class*='border'], article, .menu-item, .card") || stepper?.parentElement?.parentElement;
+        const card = stepper && (stepper.closest("[class*='rounded']")?.parentElement || stepper.parentElement?.parentElement);
         if (stepper && card) {
-          const qtyMatch = stepper.textContent.match(/\d+/);
-          const qty = qtyMatch ? Number(qtyMatch[0]) : 1;
-          const titleEl = card.querySelector("h3, h4, .font-serif, [class*='title']");
+          const qtyMatch = stepper.textContent.match(/\b(\d+)\b/);
+          const qty = qtyMatch ? Number(qtyMatch[1]) : 1;
+          const heading = card.querySelector("h2, h3, h4, [class*='font-serif'], [class*='uppercase']");
           const priceMatch = card.textContent.match(/₹\s*(\d+)/);
-          if (titleEl && priceMatch && qty > 0) {
-            const name = titleEl.textContent.trim();
+          if (heading && priceMatch && qty > 0) {
+            const name = heading.textContent.trim();
             if (!domItems.some(d => d.name === name)) {
-              domItems.push({ name, qty, price: Number(priceMatch[1]) });
+              domItems.push({ name, variant: "", qty, price: Number(priceMatch[1]) });
             }
           }
         }
@@ -1554,6 +1555,18 @@
     });
     return domItems;
   }
+
+  document.addEventListener("click", function(e) {
+    const target = e.target.closest("button, a");
+    if (!target) return;
+    const txt = (target.textContent || "").toUpperCase();
+    if ((txt.includes("CART") || txt.includes("VIEW CART")) && !target.closest("#mts-kitchen-modal")) {
+      e.preventDefault();
+      e.stopPropagation();
+      mtsUpdateDockBadge();
+      mtsOpenKitchenModal();
+    }
+  }, true);
 
   function mtsUpdateDockBadge() {
     const items = mtsReadCart();
