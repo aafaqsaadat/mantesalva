@@ -1181,25 +1181,7 @@
 <!-- MTS-QR-POS-ENGINE-START -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-  // Bridge original page cart state to QR POS modal
-  (function() {
-    const origSetItem = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = function(k, v) {
-      origSetItem(k, v);
-      try {
-        const parsed = JSON.parse(v);
-        if (Array.isArray(parsed) && parsed.length && parsed[0] && (parsed[0].name || parsed[0].title) && (parsed[0].price !== undefined)) {
-          window.__MTS_CAPTURED_CART__ = parsed;
-          if (typeof mtsUpdateDockBadge === "function") mtsUpdateDockBadge();
-        }
-      } catch (e) {}
-    };
-  })();
-</script>
-
 <style>
-  /* Hide original floating bottom-right cart bar so it doesn't overlap our unified luxury dock */
   #floating-cart, .floating-cart, [id*="cart-bar"], [class*="cart-bar"] {
     display: none !important;
   }
@@ -1254,21 +1236,24 @@
   .mts-mode-pill-inactive {
     background: transparent;
     color: #F5EFE6;
-    opacity: 0.7;
+    opacity: 0.72;
   }
 </style>
 
-<!-- Unified Responsive Luxury Dock (2 Clean Rows on Mobile, 1 Row on Desktop) -->
+<!-- Unified Responsive Luxury Dock (Dine-In | Takeaway | Delivery + Table + Water + Waiter + Order) -->
 <div class="fixed bottom-2.5 inset-x-2.5 sm:inset-x-4 z-40 max-w-3xl mx-auto">
   <div class="mts-dock-wrap rounded-2xl p-2 flex flex-col sm:flex-row sm:items-center gap-2">
-    <!-- Row 1 on Mobile: Dine-In / Takeaway + Table Selector -->
+    <!-- Row 1 on Mobile: 3-Way Mode Toggle + Table Selector -->
     <div class="flex items-center justify-between gap-2 sm:shrink-0">
-      <div class="flex items-center bg-[#070605] border border-[#D5B36A]/35 rounded-xl p-0.5 flex-1 sm:flex-initial">
-        <button type="button" id="dock-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active flex-1 sm:flex-initial px-2.5 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center">
+      <div class="grid grid-cols-3 bg-[#070605] border border-[#D5B36A]/35 rounded-xl p-0.5 flex-1 sm:flex-initial">
+        <button type="button" id="dock-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap">
           Dine-In
         </button>
-        <button type="button" id="dock-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive flex-1 sm:flex-initial px-2.5 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center">
+        <button type="button" id="dock-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap">
           Takeaway
+        </button>
+        <button type="button" id="dock-mode-delivery" onclick="mtsSetOrderMode('Delivery')" class="mts-mode-pill-inactive px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap">
+          Delivery
         </button>
       </div>
 
@@ -1282,7 +1267,7 @@
       </div>
     </div>
 
-    <!-- Row 2 on Mobile: Water + Waiter + Order CTA -->
+    <!-- Row 2 on Mobile: Water + Waiter (Dine-In only) + Order CTA -->
     <div class="flex items-center gap-2 flex-1">
       <button type="button" id="dock-water-btn" onclick="mtsServiceCall('Water Bottle')" class="mts-dock-btn flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-[11px] font-medium uppercase">
         <svg class="w-3.5 h-3.5 text-[#D5B36A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -1306,7 +1291,7 @@
   </div>
 </div>
 
-<!-- Live Order Status Banner -->
+<!-- Live Kitchen Status Banner -->
 <div id="mts-live-tracker" class="hidden fixed top-16 inset-x-3 z-40 max-w-lg mx-auto mts-dock-wrap rounded-2xl p-3.5">
   <div class="flex items-center justify-between gap-2">
     <div>
@@ -1324,57 +1309,79 @@
   </div>
 </div>
 
-<!-- Direct-to-Kitchen Checkout Modal -->
+<!-- Unified 3-Mode Checkout Modal (Dine-In | Takeaway | Home Delivery) -->
 <div id="mts-kitchen-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
-  <div class="w-full max-w-md mts-dock-wrap rounded-2xl p-5 text-[#F5EFE6]">
+  <div class="w-full max-w-md mts-dock-wrap rounded-2xl p-5 text-[#F5EFE6] max-h-[92vh] overflow-y-auto">
     <div class="flex items-center justify-between border-b border-[#D5B36A]/25 pb-3">
       <div>
         <h3 class="text-sm font-semibold text-[#D5B36A] uppercase tracking-[0.18em]">Send Order to Kitchen</h3>
-        <p class="text-xs text-[#F5EFE6]/65 mt-0.5">Direct kitchen dispatch • Dine-In or Takeaway</p>
+        <p class="text-xs text-[#F5EFE6]/65 mt-0.5">Mann té Salva • Sopore</p>
       </div>
       <button type="button" onclick="mtsCloseKitchenModal()" class="text-[#F5EFE6]/70 hover:text-[#D5B36A] text-base px-2">✕</button>
     </div>
 
-    <!-- Prominent Dine-In vs Takeaway Selector Inside Modal -->
-    <div class="grid grid-cols-2 gap-2 bg-[#070605] border border-[#D5B36A]/30 rounded-xl p-1 mt-3">
-      <button type="button" id="modal-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active py-2 rounded-lg text-xs uppercase tracking-wider cursor-pointer transition">
-        🍽️ Dine-In (Table)
+    <!-- 3-Way Mode Selector Inside Modal -->
+    <div class="grid grid-cols-3 gap-1.5 bg-[#070605] border border-[#D5B36A]/30 rounded-xl p-1 mt-3">
+      <button type="button" id="modal-mode-dinein" onclick="mtsSetOrderMode('Dine-In')" class="mts-mode-pill-active py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition">
+        Dine-In
       </button>
-      <button type="button" id="modal-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive py-2 rounded-lg text-xs uppercase tracking-wider cursor-pointer transition">
-        🛍️ Takeaway (Parcel)
+      <button type="button" id="modal-mode-takeaway" onclick="mtsSetOrderMode('Takeaway')" class="mts-mode-pill-inactive py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition">
+        Takeaway
+      </button>
+      <button type="button" id="modal-mode-delivery" onclick="mtsSetOrderMode('Delivery')" class="mts-mode-pill-inactive py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition">
+        Delivery
       </button>
     </div>
 
-    <div id="mts-modal-items" class="max-h-44 overflow-y-auto divide-y divide-[#D5B36A]/15 my-3 text-xs"></div>
+    <div id="mts-modal-items" class="max-h-40 overflow-y-auto divide-y divide-[#D5B36A]/15 my-3 text-xs"></div>
 
     <div class="space-y-2.5 mt-3">
-      <div class="grid grid-cols-2 gap-2.5">
-        <div id="modal-table-field">
+      <!-- Dine-In Specific Fields -->
+      <div id="modal-dinein-fields" class="grid grid-cols-2 gap-2.5">
+        <div>
           <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Table Number</label>
           <select id="mts-modal-table-select" onchange="mtsSelectTable(this.value)" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]"></select>
         </div>
-        <div id="modal-pin-field">
+        <div>
           <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Today's Table Code *</label>
           <input id="mts-input-pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit code"
                  class="w-full bg-[#070605] border border-[#D5B36A]/55 rounded-xl px-3 py-2 text-xs text-[#D5B36A] tracking-[0.22em] text-center font-semibold focus:outline-none focus:border-[#D5B36A]" />
         </div>
       </div>
+
+      <!-- Shared Name & Mobile Fields -->
       <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1" id="modal-name-label">Guest Name</label>
+          <input id="mts-input-name" type="text" placeholder="Your name" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+        </div>
         <div>
           <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1" id="modal-phone-label">Mobile (Loyalty)</label>
           <input id="mts-input-phone" type="tel" maxlength="10" placeholder="10-digit mobile" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
         </div>
+      </div>
+
+      <!-- Home Delivery Specific Fields -->
+      <div id="modal-delivery-fields" class="hidden space-y-2.5">
         <div>
-          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Guest Name</label>
-          <input id="mts-input-name" type="text" placeholder="Your name" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Delivery Address in Sopore *</label>
+          <input id="mts-input-address" type="text" placeholder="House/Street, Mohalla, Landmark in Sopore" class="w-full bg-[#070605] border border-[#D5B36A]/45 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-[0.16em] text-[#D5B36A] mb-1">Payment Mode</label>
+          <select id="mts-input-payment" class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]">
+            <option value="UPI / QR on Delivery">UPI / QR Code on Delivery</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
         </div>
       </div>
+
       <p id="modal-helper-note" class="text-[10px] text-[#F5EFE6]/55">Check your table tent card or ask your server for today's 4-digit dining code.</p>
     </div>
 
     <div class="flex items-center justify-between mt-4 pt-3 border-t border-[#D5B36A]/25">
       <div>
-        <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/60 block">Total Payable</span>
+        <span class="text-[10px] uppercase tracking-wider text-[#F5EFE6]/60 block">Total Payable (GST Incl.)</span>
         <span id="mts-modal-total" class="text-lg font-semibold text-[#D5B36A]">₹0</span>
       </div>
       <button type="button" id="mts-submit-order-btn" onclick="mtsSubmitKitchenOrder()" class="mts-dock-cta font-bold text-[11px] uppercase px-5 py-3 rounded-xl">
@@ -1384,7 +1391,7 @@
   </div>
 </div>
 
-<div id="mts-toast" class="hidden fixed bottom-20 inset-x-4 z-50 max-w-sm mx-auto bg-[#120F0B]/95 border border-[#D5B36A]/65 text-[#F5EFE6] text-xs tracking-wide px-4 py-3 rounded-xl shadow-2xl text-center backdrop-blur-md"></div>
+<div id="mts-toast" class="hidden fixed bottom-24 inset-x-4 z-50 max-w-sm mx-auto bg-[#120F0B]/95 border border-[#D5B36A]/65 text-[#F5EFE6] text-xs tracking-wide px-4 py-3 rounded-xl shadow-2xl text-center backdrop-blur-md"></div>
 
 <script>
   const mtsDb = window.supabase.createClient("https://nqrocveoczivnzlpsifu.supabase.co", "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh");
@@ -1428,7 +1435,10 @@
 
   const urlParams = new URLSearchParams(window.location.search);
   let mtsTableNo = (urlParams.get("table") || localStorage.getItem("mts_table") || "01").padStart(2, "0");
-  let mtsOrderMode = urlParams.get("mode") === "takeaway" ? "Takeaway" : (localStorage.getItem("mts_order_mode") || "Dine-In");
+  const modeParam = (urlParams.get("mode") || "").toLowerCase();
+  let mtsOrderMode = modeParam === "takeaway" ? "Takeaway"
+    : (modeParam === "delivery" ? "Delivery"
+    : (urlParams.has("table") ? "Dine-In" : (localStorage.getItem("mts_order_mode") || "Dine-In")));
   localStorage.setItem("mts_table", mtsTableNo);
 
   const tableOptionsHtml = Array.from({ length: 15 }, (_, i) => {
@@ -1445,27 +1455,38 @@
 
   document.getElementById("mts-input-name").value = localStorage.getItem("mts_guest_name") || "";
   document.getElementById("mts-input-phone").value = localStorage.getItem("mts_guest_phone") || "";
+  document.getElementById("mts-input-address").value = localStorage.getItem("mts_guest_address") || "";
   document.getElementById("mts-input-pin").value = sessionStorage.getItem("mts_verified_pin") || "";
 
   function mtsSetOrderMode(mode) {
     mtsOrderMode = mode;
     localStorage.setItem("mts_order_mode", mode);
     const isDineIn = mode === "Dine-In";
+    const isTakeaway = mode === "Takeaway";
+    const isDelivery = mode === "Delivery";
 
-    document.getElementById("dock-mode-dinein").className = (isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " px-2 py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition";
-    document.getElementById("dock-mode-takeaway").className = (!isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " px-2 py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition";
-    document.getElementById("modal-mode-dinein").className = (isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " py-2 rounded-lg text-xs uppercase tracking-wider cursor-pointer transition";
-    document.getElementById("modal-mode-takeaway").className = (!isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " py-2 rounded-lg text-xs uppercase tracking-wider cursor-pointer transition";
+    document.getElementById("dock-mode-dinein").className = (isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap";
+    document.getElementById("dock-mode-takeaway").className = (isTakeaway ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap";
+    document.getElementById("dock-mode-delivery").className = (isDelivery ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " px-2 py-1.5 sm:py-2 rounded-lg text-[10px] uppercase tracking-wider cursor-pointer transition text-center whitespace-nowrap";
+
+    document.getElementById("modal-mode-dinein").className = (isDineIn ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition";
+    document.getElementById("modal-mode-takeaway").className = (isTakeaway ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition";
+    document.getElementById("modal-mode-delivery").className = (isDelivery ? "mts-mode-pill-active" : "mts-mode-pill-inactive") + " py-2 rounded-lg text-[11px] uppercase tracking-wider cursor-pointer transition";
 
     document.getElementById("dock-table-wrap").style.display = isDineIn ? "flex" : "none";
     document.getElementById("dock-water-btn").style.display = isDineIn ? "flex" : "none";
     document.getElementById("dock-waiter-btn").style.display = isDineIn ? "flex" : "none";
-    document.getElementById("modal-table-field").style.display = isDineIn ? "block" : "none";
-    document.getElementById("modal-pin-field").style.display = isDineIn ? "block" : "none";
+
+    document.getElementById("modal-dinein-fields").style.display = isDineIn ? "grid" : "none";
+    document.getElementById("modal-delivery-fields").classList.toggle("hidden", !isDelivery);
+
+    document.getElementById("modal-name-label").textContent = isDelivery ? "Your Name *" : "Guest Name";
     document.getElementById("modal-phone-label").textContent = isDineIn ? "Mobile (Loyalty)" : "Mobile Number *";
     document.getElementById("modal-helper-note").textContent = isDineIn
       ? "Check your table tent card or ask your server for today's 4-digit dining code."
-      : "Takeaway parcel order: please enter your 10-digit mobile number so we can notify you when packed.";
+      : (isTakeaway
+          ? "Takeaway parcel: enter your 10-digit mobile number so we can notify you when packed."
+          : "Home Delivery across Sopore: rider collects via UPI / QR or Cash on Delivery.");
   }
   mtsSetOrderMode(mtsOrderMode);
 
@@ -1506,7 +1527,6 @@
     }
   }
 
-  // Universal Cart Reader: checks captured cart, window globals, all localStorage JSON arrays, AND live DOM quantity badges!
   function mtsNormalizeNativeCart(raw) {
     if (!raw) return [];
     const list = Array.isArray(raw) ? raw : Object.values(raw);
@@ -1521,12 +1541,13 @@
   }
 
   function mtsReadCart() {
+    if (typeof cart !== "undefined" && cart && typeof cart === "object") {
+      const norm = mtsNormalizeNativeCart(cart);
+      if (norm.length) return norm;
+    }
     if (window.__MTS_NATIVE_CART__) {
       const norm = mtsNormalizeNativeCart(window.__MTS_NATIVE_CART__);
       if (norm.length) return norm;
-    }
-    if (Array.isArray(window.__MTS_CAPTURED_CART__) && window.__MTS_CAPTURED_CART__.length) {
-      return mtsNormalizeNativeCart(window.__MTS_CAPTURED_CART__);
     }
     for (const k of Object.keys(localStorage)) {
       try {
@@ -1541,7 +1562,7 @@
         const stepper = btn.parentElement;
         const card = stepper && (stepper.closest("[class*='rounded']")?.parentElement || stepper.parentElement?.parentElement);
         if (stepper && card) {
-          const qtyMatch = stepper.textContent.match(/\b(\d+)\b/);
+          const qtyMatch = stepper.textContent.match(/(\d+)/);
           const qty = qtyMatch ? Number(qtyMatch[1]) : 1;
           const heading = card.querySelector("h2, h3, h4, [class*='font-serif'], [class*='uppercase']");
           const priceMatch = card.textContent.match(/₹\s*(\d+)/);
@@ -1557,6 +1578,16 @@
     return domItems;
   }
 
+  function mtsUpdateDockBadge() {
+    const items = mtsReadCart();
+    const count = items.reduce((sum, it) => sum + Number(it.qty || it.quantity || 1), 0);
+    const badge = document.getElementById("mts-dock-count");
+    if (badge) badge.textContent = count;
+  }
+
+  document.addEventListener("click", () => setTimeout(mtsUpdateDockBadge, 80));
+  setInterval(mtsUpdateDockBadge, 1000);
+
   document.addEventListener("click", function(e) {
     const target = e.target.closest("button, a");
     if (!target) return;
@@ -1569,17 +1600,6 @@
     }
   }, true);
 
-  function mtsUpdateDockBadge() {
-    const items = mtsReadCart();
-    const count = items.reduce((sum, it) => sum + Number(it.qty || it.quantity || 1), 0);
-    const badge = document.getElementById("mts-dock-count");
-    if (badge) badge.textContent = count;
-  }
-
-  // Keep dock item badge synced whenever user taps + ADD or +/- on the menu
-  document.addEventListener("click", () => setTimeout(mtsUpdateDockBadge, 80));
-  setInterval(mtsUpdateDockBadge, 1200);
-
   function mtsOpenKitchenModal() {
     const items = mtsReadCart();
     const listEl = document.getElementById("mts-modal-items");
@@ -1589,11 +1609,10 @@
       document.getElementById("mts-modal-total").textContent = "₹0";
     } else {
       listEl.innerHTML = items.map(it => {
-        const itemName = it.name || it.title || "Item";
-        const qty = Number(it.qty || it.quantity || 1);
+        const qty = Number(it.qty || 1);
         const price = Number(it.price || 0);
         total += qty * price;
-        return `<div class="py-2 flex justify-between"><span>${qty}× ${itemName} ${it.variant ? '('+it.variant+')' : ''}</span><span class="text-[#D5B36A]">₹${qty * price}</span></div>`;
+        return `<div class="py-2 flex justify-between"><span>${qty}× ${it.name} ${it.variant ? '('+it.variant+')' : ''}</span><span class="text-[#D5B36A]">₹${qty * price}</span></div>`;
       }).join("");
       document.getElementById("mts-modal-total").textContent = "₹" + total;
     }
@@ -1645,7 +1664,12 @@
     }
 
     const isDineIn = mtsOrderMode === "Dine-In";
+    const isTakeaway = mtsOrderMode === "Takeaway";
+    const isDelivery = mtsOrderMode === "Delivery";
+    const nameVal = document.getElementById("mts-input-name").value.trim();
     const phoneVal = document.getElementById("mts-input-phone").value.trim();
+    const addressVal = document.getElementById("mts-input-address").value.trim();
+    const paymentVal = document.getElementById("mts-input-payment").value;
 
     if (isDineIn) {
       const enteredPin = (document.getElementById("mts-input-pin").value || "").trim();
@@ -1655,17 +1679,30 @@
         return;
       }
       sessionStorage.setItem("mts_verified_pin", enteredPin);
-    } else {
-      if (!/^[6-9]\d{9}$/.test(phoneVal)) {
-        mtsToast("Please enter a valid 10-digit mobile number for Takeaway pickup.");
-        document.getElementById("mts-input-phone").focus();
-        return;
-      }
+    }
+
+    if ((isTakeaway || isDelivery) && !/^[6-9]\d{9}$/.test(phoneVal)) {
+      mtsToast("Please enter a valid 10-digit mobile number.");
+      document.getElementById("mts-input-phone").focus();
+      return;
     }
 
     if (phoneVal && !/^[6-9]\d{9}$/.test(phoneVal)) {
       mtsToast("Enter a valid 10-digit mobile number or leave it blank.");
       return;
+    }
+
+    if (isDelivery) {
+      if (!nameVal) {
+        mtsToast("Please enter your name for Home Delivery.");
+        document.getElementById("mts-input-name").focus();
+        return;
+      }
+      if (addressVal.length < 5) {
+        mtsToast("Please enter your complete delivery address in Sopore.");
+        document.getElementById("mts-input-address").focus();
+        return;
+      }
     }
 
     const lastOrdTs = Number(localStorage.getItem("mts_last_order_ts") || 0);
@@ -1674,22 +1711,23 @@
       return;
     }
 
-    const tableVal = isDineIn ? (modalSelect.value || mtsTableNo) : "TAKEAWAY";
-    const nameVal = document.getElementById("mts-input-name").value.trim();
     if (nameVal) localStorage.setItem("mts_guest_name", nameVal);
     if (phoneVal) localStorage.setItem("mts_guest_phone", phoneVal);
+    if (addressVal) localStorage.setItem("mts_guest_address", addressVal);
 
     const btn = document.getElementById("mts-submit-order-btn");
     btn.disabled = true;
-    btn.textContent = "Verifying...";
+    btn.textContent = "Sending...";
 
-    const geoTag = await mtsCheckGeofence();
-    const modeTag = isDineIn ? "DINE-IN" : "TAKEAWAY";
-    const taggedCustomerName = `${nameVal || (isDineIn ? "Dine-In Guest" : "Takeaway Guest")} [${modeTag} | ${geoTag}]`;
+    const tableVal = isDineIn ? (modalSelect.value || mtsTableNo) : (isTakeaway ? "TAKEAWAY" : "DELIVERY");
+    const geoTag = isDineIn ? await mtsCheckGeofence() : "ONLINE";
+    const taggedCustomerName = isDelivery
+      ? `${nameVal} • ${addressVal} (${paymentVal}) [DELIVERY]`
+      : `${nameVal || (isDineIn ? "Dine-In Guest" : "Takeaway Guest")} [${isDineIn ? "DINE-IN" : "TAKEAWAY"} | ${geoTag}]`;
 
     const normalizedItems = items.map(it => ({
-      name: (it.name || it.title || "Item") + (it.variant ? " (" + it.variant + ")" : ""),
-      qty: Number(it.qty || it.quantity || 1),
+      name: it.name + (it.variant ? " (" + it.variant + ")" : ""),
+      qty: Number(it.qty || 1),
       price: Number(it.price || 0)
     }));
     const totalAmount = normalizedItems.reduce((sum, i) => sum + i.qty * i.price, 0);
@@ -1712,11 +1750,17 @@
       mtsToast("Order failed: " + error.message);
       return;
     }
+
     localStorage.setItem("mts_last_order_ts", String(Date.now()));
+    if (typeof cart !== "undefined" && cart && typeof cart === "object") {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      if (typeof syncCartUI === "function") syncCartUI();
+    }
+    mtsUpdateDockBadge();
     mtsCloseKitchenModal();
     mtsRenderTracker(data);
     mtsSubscribeOrder(orderCode);
-    mtsToast(`${modeTag} order ${orderCode} dispatched to kitchen!`);
+    mtsToast(`${mtsOrderMode} order ${orderCode} dispatched to kitchen!`);
   }
 
   (async () => {
