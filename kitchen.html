@@ -277,7 +277,7 @@
               <div class="flex items-start justify-between border-b border-[#D5B36A]/20 pb-3">
                 <div>
                   <div class="flex items-center flex-wrap gap-1">
-                    <span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">TABLE #${o.table_no}</span>
+                    ${o.table_no === "TAKEAWAY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] text-[11px] font-bold tracking-wider">🛍️ TAKEAWAY PARCEL</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">🍽️ DINE-IN • TABLE #${o.table_no}</span>`}
                     ${verifyBadge}
                   </div>
                   <h3 class="font-serif-mts text-lg font-bold text-[#F5EFE6] mt-1.5 tracking-wider">${o.order_code}</h3>

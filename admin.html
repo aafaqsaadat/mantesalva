@@ -342,7 +342,7 @@
           ? cachedOrders.slice(0, 30).map(o => `
             <tr class="hover:bg-[#D5B36A]/[0.03] transition">
               <td class="py-3 pr-3 font-serif-mts font-semibold text-[#D5B36A]">${o.order_code}</td>
-              <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">TBL ${o.table_no}</span></td>
+              <td class="py-3 px-3">${o.table_no === "TAKEAWAY" ? `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] font-bold">TAKEAWAY</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">DINE-IN • TBL ${o.table_no}</span>`}</td>
               <td class="py-3 px-3 text-[#F5EFE6]/85">${(o.customer_name || o.customer_phone || "Walk-in Guest").replace(/\s*\[[^\]]+\]/g, "")}</td>
               <td class="py-3 px-3 text-[#F5EFE6]/80">${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
               <td class="py-3 px-3 font-semibold text-[#F5EFE6]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</td>
