@@ -461,5 +461,39 @@
     }
   })();
 </script>
+<script>
+    (async function attachDailyPinToggle() {
+      const check = setInterval(async () => {
+        const client = window._mtsAuthClient;
+        if (!client) return;
+        const { data: { session } } = await client.auth.getSession();
+        if (!session) return;
+        clearInterval(check);
+
+        const el = document.getElementById("kds-daily-code");
+        if (!el) return;
+
+        const { data, error } = await client.rpc("mts_compute_daily_pin");
+        if (error || !data) {
+          console.error("Daily PIN RPC error:", error);
+          el.textContent = "RETRY";
+          el.title = error ? error.message : "Click to retry";
+          el.style.cursor = "pointer";
+          el.onclick = () => attachDailyPinToggle();
+          return;
+        }
+
+        window._kdsRealPin = String(data);
+        window._kdsPinVisible = false;
+        el.textContent = "•••• (Show)";
+        el.title = "Click to show/hide today's 4-digit table code";
+        el.style.cursor = "pointer";
+        el.onclick = () => {
+          window._kdsPinVisible = !window._kdsPinVisible;
+          el.textContent = window._kdsPinVisible ? window._kdsRealPin : "•••• (Show)";
+        };
+      }, 400);
+    })();
+    </script>
 </body>
 </html>
