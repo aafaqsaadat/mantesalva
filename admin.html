@@ -698,12 +698,12 @@ async function triggerDailyDigest() {
   btn.disabled = true;
   btn.innerHTML = '<span>⏳ Sending Report...</span>';
   try {
-    const res = await fetch('/api/daily-digest', { method: 'POST' });
+    const res = await fetch('/api/daily-digest', { method: 'POST', headers: { 'x-admin-trigger': '1' } });
     const data = await res.json();
     if (res.ok && data.ok) {
       btn.innerHTML = `<span>✅ Sent (₹${Number(data.totalRevenue || 0).toLocaleString('en-IN')})</span>`;
     } else {
-      btn.innerHTML = '<span>❌ Failed — Check Logs</span>';
+      btn.innerHTML = `<span>❌ ${data.error || res.status}</span>`;
       console.error('Digest error:', data);
     }
   } catch (e) {
