@@ -1399,16 +1399,7 @@
   const MTS_LNG = 74.4701;
   const MTS_MAX_METERS = 150;
 
-  function mtsGetDailyCode() {
-    const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-    const seed = "MTS-SOPORE-" + istDate;
-    let h = 2166136261;
-    for (let i = 0; i < seed.length; i++) {
-      h ^= seed.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return String(1000 + (Math.abs(h) % 9000));
-  }
+  
 
   function mtsDistanceMeters(lat1, lon1, lat2, lon2) {
     const R = 6371000;
@@ -1673,8 +1664,8 @@
 
     if (isDineIn) {
       const enteredPin = (document.getElementById("mts-input-pin").value || "").trim();
-      if (enteredPin !== mtsGetDailyCode()) {
-        mtsToast("Invalid Table Code — ask your server for today's 4-digit code.");
+      if (!/^\d{4}$/.test(enteredPin)) {
+        mtsToast("Enter today's 4-digit table code from your table card or server.");
         document.getElementById("mts-input-pin").focus();
         return;
       }
@@ -1740,6 +1731,7 @@
       customer_phone: phoneVal || null,
       items: normalizedItems,
       total_amount: totalAmount,
+      table_pin: isDineIn ? (document.getElementById("mts-input-pin").value || "").trim() : null,
       status: "Placed"
     }]).select().single();
 
@@ -1747,7 +1739,7 @@
     btn.textContent = "Confirm Order";
 
     if (error) {
-      mtsToast("Order failed: " + error.message);
+      mtsToast(error.message.includes("INVALID_TABLE_PIN") ? "Invalid Table Code — ask your server for today's 4-digit code." : (error.message.includes("RATE_LIMIT_EXCEEDED") ? "Too many orders from this table. Please wait a few minutes." : "Order failed: " + error.message));
       return;
     }
 

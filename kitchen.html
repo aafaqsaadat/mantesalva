@@ -185,34 +185,42 @@
     async function updateOrderStatus(id, nextStatus) {
       await db.from("orders").update({ status: nextStatus }).eq("id", id);
   
-    function mtsGetDailyCode() {
-      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-      const seed = "MTS-SOPORE-" + istDate;
-      let h = 2166136261;
-      for (let i = 0; i < seed.length; i++) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return String(1000 + (Math.abs(h) % 9000));
+    
+    window._kdsRealPin = "----";
+    window._kdsPinVisible = false;
+    window.toggleKdsPin = function() {
+      window._kdsPinVisible = !window._kdsPinVisible;
+      const el = document.getElementById("kds-daily-code");
+      if (el) el.textContent = window._kdsPinVisible ? window._kdsRealPin : "••••";
+    };
+    const codeEl = document.getElementById("kds-daily-code");
+    if (codeEl) {
+      codeEl.textContent = "••••";
+      codeEl.title = "Click to show/hide today's table code";
+      codeEl.style.cursor = "pointer";
+      codeEl.onclick = window.toggleKdsPin;
     }
-    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
     loadBoard();
     }
 
     async function completeCall(id) {
       await db.from("service_calls").update({ status: "Done" }).eq("id", id);
   
-    function mtsGetDailyCode() {
-      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-      const seed = "MTS-SOPORE-" + istDate;
-      let h = 2166136261;
-      for (let i = 0; i < seed.length; i++) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return String(1000 + (Math.abs(h) % 9000));
+    
+    window._kdsRealPin = "----";
+    window._kdsPinVisible = false;
+    window.toggleKdsPin = function() {
+      window._kdsPinVisible = !window._kdsPinVisible;
+      const el = document.getElementById("kds-daily-code");
+      if (el) el.textContent = window._kdsPinVisible ? window._kdsRealPin : "••••";
+    };
+    const codeEl = document.getElementById("kds-daily-code");
+    if (codeEl) {
+      codeEl.textContent = "••••";
+      codeEl.title = "Click to show/hide today's table code";
+      codeEl.style.cursor = "pointer";
+      codeEl.onclick = window.toggleKdsPin;
     }
-    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
     loadBoard();
     }
 
@@ -239,10 +247,10 @@
         return `
           <div class="mts-call-card rounded-2xl p-4 flex items-center justify-between gap-3">
             <div>
-              <span class="font-serif-mts text-[11px] tracking-[0.2em] text-[#D5B36A] font-semibold">TABLE #${c.table_no}</span>
+              <span class="font-serif-mts text-[11px] tracking-[0.2em] text-[#D5B36A] font-semibold">TABLE #${mtsEscapeHtml(c.table_no)}</span>
               <p class="text-sm font-semibold text-[#F5EFE6] mt-1 flex items-center gap-2">
                 ${isWater ? WATER_ICON : WAITER_ICON}
-                <span>${c.request_type}</span>
+                <span>${mtsEscapeHtml(c.request_type)}</span>
               </p>
               <p class="text-[11px] text-[#F5EFE6]/55 mt-1">${new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
             </div>
@@ -267,7 +275,7 @@
           : (isGpsOk ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px]">✓ IN-HOUSE</span>` : "");
         const itemsHtml = (o.items || []).map(i => `
           <li class="flex items-center justify-between py-2">
-            <span class="text-[#F5EFE6]/90"><b class="text-[#D5B36A] mr-1.5">${i.qty}×</b> ${i.name}</span>
+            <span class="text-[#F5EFE6]/90"><b class="text-[#D5B36A] mr-1.5">${i.qty}×</b> ${mtsEscapeHtml(i.name)}</span>
             <span class="text-[#D5B36A]/85 text-xs">₹${Number(i.qty * i.price).toLocaleString("en-IN")}</span>
           </li>
         `).join("");
@@ -277,10 +285,10 @@
               <div class="flex items-start justify-between border-b border-[#D5B36A]/20 pb-3">
                 <div>
                   <div class="flex items-center flex-wrap gap-1">
-                    ${o.table_no === "DELIVERY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] text-[11px] font-bold tracking-wider">🛵 HOME DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] text-[11px] font-bold tracking-wider">🛍️ TAKEAWAY PARCEL</span>` : `${o.table_no === "DELIVERY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] text-[11px] font-bold tracking-wider">🛵 HOME DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] text-[11px] font-bold tracking-wider">🛍️ TAKEAWAY PARCEL</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">🍽️ DINE-IN • TABLE #${o.table_no}</span>`)}`)}
+                    ${o.table_no === "DELIVERY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] text-[11px] font-bold tracking-wider">🛵 HOME DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] text-[11px] font-bold tracking-wider">🛍️ TAKEAWAY PARCEL</span>` : `${o.table_no === "DELIVERY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] text-[11px] font-bold tracking-wider">🛵 HOME DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2.5 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] text-[11px] font-bold tracking-wider">🛍️ TAKEAWAY PARCEL</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/12 border border-[#D5B36A]/35 text-[11px] font-semibold tracking-wider text-[#D5B36A]">🍽️ DINE-IN • TABLE #${mtsEscapeHtml(o.table_no)}</span>`)}`)}
                     ${verifyBadge}
                   </div>
-                  <h3 class="font-serif-mts text-lg font-bold text-[#F5EFE6] mt-1.5 tracking-wider">${o.order_code}</h3>
+                  <h3 class="font-serif-mts text-lg font-bold text-[#F5EFE6] mt-1.5 tracking-wider">${mtsEscapeHtml(o.order_code)}</h3>
                   <p class="text-[11px] text-[#F5EFE6]/55">${cleanName} • ${new Date(o.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold bg-[#D5B36A]/15 text-[#D5B36A] border border-[#D5B36A]/40">
@@ -310,18 +318,59 @@
       .subscribe();
 
 
-    function mtsGetDailyCode() {
-      const istDate = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-      const seed = "MTS-SOPORE-" + istDate;
-      let h = 2166136261;
-      for (let i = 0; i < seed.length; i++) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return String(1000 + (Math.abs(h) % 9000));
+    
+    window._kdsRealPin = "----";
+    window._kdsPinVisible = false;
+    window.toggleKdsPin = function() {
+      window._kdsPinVisible = !window._kdsPinVisible;
+      const el = document.getElementById("kds-daily-code");
+      if (el) el.textContent = window._kdsPinVisible ? window._kdsRealPin : "••••";
+    };
+    const codeEl = document.getElementById("kds-daily-code");
+    if (codeEl) {
+      codeEl.textContent = "••••";
+      codeEl.title = "Click to show/hide today's table code";
+      codeEl.style.cursor = "pointer";
+      codeEl.onclick = window.toggleKdsPin;
     }
-    document.getElementById("kds-daily-code").textContent = mtsGetDailyCode();
     loadBoard();
   </script>
+
+<script>
+  (async () => {
+    const db = typeof kdsDb !== "undefined" ? kdsDb : (typeof mtsDb !== "undefined" ? mtsDb : null);
+    if (!db) return;
+    const gate = document.getElementById("mts-auth-gate");
+    async function loadServerPin() {
+      const { data } = await db.rpc("mts_compute_daily_pin");
+      if (data) {
+        window._kdsRealPin = data;
+        const el = document.getElementById("kds-daily-code");
+        if (el) el.textContent = window._kdsPinVisible ? data : "••••";
+      }
+    }
+    const { data: { session } } = await db.auth.getSession();
+    if (session) {
+      gate.classList.add("hidden");
+      loadServerPin();
+    }
+    document.getElementById("mts-auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("mts-auth-err");
+      errEl.classList.add("hidden");
+      const email = document.getElementById("mts-auth-email").value.trim();
+      const password = document.getElementById("mts-auth-pass").value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove("hidden");
+      } else {
+        gate.classList.add("hidden");
+        loadServerPin();
+        if (typeof loadKds === "function") loadKds();
+      }
+    });
+  })();
+</script>
 </body>
 </html>

@@ -243,7 +243,7 @@
     function unlockAdmin() {
       const val = document.getElementById("pin-input").value.trim();
       const errEl = document.getElementById("pin-error");
-      if (val === "2026") {
+      if (val === "__DISABLED_STATIC_PIN__") {
         errEl.classList.add("hidden");
         document.getElementById("pin-gate").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
@@ -319,7 +319,7 @@
               <div class="py-3 flex items-center justify-between gap-3">
                 <span class="flex items-center gap-2.5">
                   <span class="font-serif-mts text-xs text-[#D5B36A] w-6">0${i + 1}</span>
-                  <span class="text-[#F5EFE6] font-medium">${name}</span>
+                  <span class="text-[#F5EFE6] font-medium">${mtsEscapeHtml(name)}</span>
                 </span>
                 <span class="px-2.5 py-0.5 rounded-full text-xs bg-[#D5B36A]/12 border border-[#D5B36A]/30 text-[#D5B36A] font-semibold">${qty} sold</span>
               </div>`).join("")
@@ -341,8 +341,8 @@
         document.getElementById("ledger-body").innerHTML = cachedOrders.length
           ? cachedOrders.slice(0, 30).map(o => `
             <tr class="hover:bg-[#D5B36A]/[0.03] transition">
-              <td class="py-3 pr-3 font-serif-mts font-semibold text-[#D5B36A]">${o.order_code}</td>
-              <td class="py-3 px-3">${o.table_no === "DELIVERY" ? `<span class="px-2 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] font-bold">DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] font-bold">TAKEAWAY</span>` : `${o.table_no === "DELIVERY" ? `<span class="px-2 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] font-bold">DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] font-bold">TAKEAWAY</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">DINE-IN • TBL ${o.table_no}</span>`)}`)}</td>
+              <td class="py-3 pr-3 font-serif-mts font-semibold text-[#D5B36A]">${mtsEscapeHtml(o.order_code)}</td>
+              <td class="py-3 px-3">${o.table_no === "DELIVERY" ? `<span class="px-2 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] font-bold">DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] font-bold">TAKEAWAY</span>` : `${o.table_no === "DELIVERY" ? `<span class="px-2 py-0.5 rounded-md bg-[#E8CE8E] text-[#070605] font-bold">DELIVERY</span>` : (o.table_no === "TAKEAWAY" ? `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A] text-[#070605] font-bold">TAKEAWAY</span>` : `<span class="px-2 py-0.5 rounded-md bg-[#D5B36A]/10 border border-[#D5B36A]/30 text-[#D5B36A] font-medium">DINE-IN • TBL ${mtsEscapeHtml(o.table_no)}</span>`)}`)}</td>
               <td class="py-3 px-3 text-[#F5EFE6]/85">${(o.customer_name || o.customer_phone || "Walk-in Guest").replace(/\s*\[[^\]]+\]/g, "")}</td>
               <td class="py-3 px-3 text-[#F5EFE6]/80">${(o.items || []).map(i => i.qty + "× " + i.name).join(", ")}</td>
               <td class="py-3 px-3 font-semibold text-[#F5EFE6]">₹${Number(o.total_amount || 0).toLocaleString("en-IN")}</td>
@@ -367,5 +367,36 @@
       a.click();
     }
   </script>
+
+<script>
+  (async () => {
+    const db = typeof adminDb !== "undefined" ? adminDb : (typeof mtsDb !== "undefined" ? mtsDb : null);
+    if (!db) return;
+    const gate = document.getElementById("mts-auth-gate");
+    const oldPinModal = document.getElementById("pin-modal") || document.getElementById("login-modal");
+    if (oldPinModal) oldPinModal.style.display = "none";
+
+    const { data: { session } } = await db.auth.getSession();
+    if (session) {
+      gate.classList.add("hidden");
+    }
+    document.getElementById("mts-auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("mts-auth-err");
+      errEl.classList.add("hidden");
+      const email = document.getElementById("mts-auth-email").value.trim();
+      const password = document.getElementById("mts-auth-pass").value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        errEl.classList.remove("hidden");
+      } else {
+        gate.classList.add("hidden");
+        if (typeof loadDashboard === "function") loadDashboard();
+        else location.reload();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
