@@ -67,6 +67,41 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-[#D5B36A] selection:text-[#070605]">
 
+<script>
+  window.mtsEscapeHtml = function(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+</script>
+<div id="mts-auth-gate" class="fixed inset-0 z-[9999] bg-[#070605]/98 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="w-full max-w-sm rounded-2xl border border-[#D5B36A]/45 bg-[#0F0C09] p-6 text-[#F5EFE6] shadow-2xl">
+    <p class="text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Restricted</p>
+    <h2 class="text-lg font-semibold text-[#F5EFE6] mt-1">Staff & Owner Sign In</h2>
+    <p class="text-xs text-[#F5EFE6]/60 mt-1">Authenticated Supabase session required to access live orders and analytics.</p>
+    <form id="mts-auth-form" class="space-y-3 mt-4">
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Staff Email</label>
+        <input id="mts-auth-email" type="email" required placeholder="owner@mantesalva.com"
+               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Password</label>
+        <input id="mts-auth-pass" type="password" required placeholder="••••••••"
+               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+      </div>
+      <p id="mts-auth-err" class="hidden text-xs text-red-400"></p>
+      <button type="submit" id="mts-auth-btn" class="w-full py-2.5 rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs uppercase tracking-widest cursor-pointer">
+        Unlock Portal
+      </button>
+    </form>
+  </div>
+</div>
+
+
   <!-- Luxury PIN Lock Screen -->
   <div id="pin-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070605]/95 backdrop-blur-md">
     <div class="w-full max-w-sm mts-card rounded-2xl p-7 text-center">
@@ -88,7 +123,7 @@
         <input id="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="• • • •"
                onkeydown="if(event.key==='Enter') unlockAdmin()"
                class="w-full bg-[#070605] border border-[#D5B36A]/40 rounded-xl px-4 py-3 text-center tracking-[0.35em] text-base text-[#D5B36A] focus:outline-none focus:border-[#D5B36A]" />
-        <p id="pin-error" class="hidden text-xs text-red-400 mt-2">Invalid passcode. Default PIN is 2026.</p>
+        <p id="pin-error" class="hidden text-xs text-red-400 mt-2">Authentication required.</p>
       </div>
 
       <button type="button" onclick="unlockAdmin()" class="mts-btn-gold w-full mt-5 font-bold text-xs uppercase py-3 rounded-xl cursor-pointer">
@@ -243,7 +278,7 @@
     function unlockAdmin() {
       const val = document.getElementById("pin-input").value.trim();
       const errEl = document.getElementById("pin-error");
-      if (val === "__DISABLED_STATIC_PIN__") {
+      if (val === "__DISABLED__") {
         errEl.classList.add("hidden");
         document.getElementById("pin-gate").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
