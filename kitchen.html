@@ -72,6 +72,31 @@
 </head>
 <body onclick="autoUnlockSound()" class="min-h-screen antialiased selection:bg-[#D5B36A] selection:text-[#070605]">
 
+<div id="mts-auth-gate" class="fixed inset-0 z-[9999] bg-[#070605] flex items-center justify-center p-4">
+  <div class="w-full max-w-sm rounded-2xl border border-[#D5B36A]/45 bg-[#0F0C09] p-6 text-[#F5EFE6] shadow-2xl">
+    <p class="text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Kitchen KDS</p>
+    <h2 class="text-lg font-semibold text-[#F5EFE6] mt-1">Kitchen Staff Sign In</h2>
+    <p class="text-xs text-[#F5EFE6]/60 mt-1">Authorized kitchen credentials required to view or update live orders.</p>
+    <form id="mts-auth-form" class="space-y-3 mt-4">
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Kitchen Email</label>
+        <input id="mts-auth-email" type="email" required placeholder="kitchen@mantesalva.com"
+               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Password</label>
+        <input id="mts-auth-pass" type="password" required placeholder="••••••••••••"
+               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
+      </div>
+      <p id="mts-auth-err" class="hidden text-xs text-red-400"></p>
+      <button type="submit" id="mts-auth-btn" class="w-full py-2.5 rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs uppercase tracking-widest cursor-pointer">
+        Unlock Kitchen Display
+      </button>
+    </form>
+  </div>
+</div>
+
+
 <script>
   window.mtsEscapeHtml = function(str) {
     return String(str ?? "")
@@ -82,29 +107,7 @@
       .replace(/'/g, "&#39;");
   };
 </script>
-<div id="mts-auth-gate" class="fixed inset-0 z-[9999] bg-[#070605]/98 backdrop-blur-md flex items-center justify-center p-4">
-  <div class="w-full max-w-sm rounded-2xl border border-[#D5B36A]/45 bg-[#0F0C09] p-6 text-[#F5EFE6] shadow-2xl">
-    <p class="text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Restricted</p>
-    <h2 class="text-lg font-semibold text-[#F5EFE6] mt-1">Staff & Owner Sign In</h2>
-    <p class="text-xs text-[#F5EFE6]/60 mt-1">Authenticated Supabase session required to access live orders and analytics.</p>
-    <form id="mts-auth-form" class="space-y-3 mt-4">
-      <div>
-        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Staff Email</label>
-        <input id="mts-auth-email" type="email" required placeholder="owner@mantesalva.com"
-               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
-      </div>
-      <div>
-        <label class="block text-[10px] uppercase tracking-wider text-[#D5B36A] mb-1">Password</label>
-        <input id="mts-auth-pass" type="password" required placeholder="••••••••"
-               class="w-full bg-[#070605] border border-[#D5B36A]/35 rounded-xl px-3 py-2.5 text-xs text-[#F5EFE6] focus:outline-none focus:border-[#D5B36A]" />
-      </div>
-      <p id="mts-auth-err" class="hidden text-xs text-red-400"></p>
-      <button type="submit" id="mts-auth-btn" class="w-full py-2.5 rounded-xl bg-[#D5B36A] text-[#070605] font-bold text-xs uppercase tracking-widest cursor-pointer">
-        Unlock Portal
-      </button>
-    </form>
-  </div>
-</div>
+
 
 
   <!-- Top Brand Navigation Bar (Matches index.html & admin.html) -->
@@ -143,7 +146,7 @@
     </div>
   </nav>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <main class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
     <div id="db-status" class="hidden mb-5 bg-red-950/75 border border-red-500/50 text-red-200 text-xs px-4 py-3 rounded-xl"></div>
 
     <!-- Section 1: Active Table Service Calls (Water & Waiter) -->
@@ -372,6 +375,7 @@
   </script>
 
 
+
 <script>
   (async () => {
     const SB_URL = "https://nqrocveoczivnzlpsifu.supabase.co";
@@ -381,61 +385,46 @@
     const errEl = document.getElementById("mts-auth-err");
     const btn = document.getElementById("mts-auth-btn");
 
-    if (!window.supabase || !SB_URL || !SB_KEY) {
-      if (errEl) {
-        errEl.textContent = "Supabase SDK or config missing on page.";
-        errEl.classList.remove("hidden");
-      }
-      return;
-    }
-
-    // Reuse existing client if accessible, otherwise create dedicated auth client
-    const client = (typeof adminDb !== "undefined" ? adminDb :
-                   (typeof kdsDb !== "undefined" ? kdsDb :
+    const client = (typeof kdsDb !== "undefined" ? kdsDb :
                    (typeof mtsDb !== "undefined" ? mtsDb :
-                    window.supabase.createClient(SB_URL, SB_KEY))));
+                    window.supabase.createClient(SB_URL, SB_KEY)));
     window._mtsAuthClient = client;
 
-    async function onAuthenticated() {
+    async function unlockKitchen() {
       if (gate) gate.style.display = "none";
-      // Hide any legacy lock overlay if still present
-      document.querySelectorAll('[id*="lock"], [id*="pin"]').forEach(el => {
-        if (el.id !== "kds-daily-code" && el.classList.contains("fixed")) {
-          el.style.display = "none";
-        }
-      });
+      document.querySelectorAll("main.hidden").forEach(m => m.classList.remove("hidden"));
 
-      if ("kitchen.html" === "kitchen.html") {
-        try {
-          const { data } = await client.rpc("mts_compute_daily_pin");
-          if (data) {
-            window._kdsRealPin = data;
-            const el = document.getElementById("kds-daily-code");
-            if (el) {
-          el.textContent = window._kdsPinVisible ? data : "•••• (Show)";
+      // Fetch today's server PIN (only succeeds for authenticated staff)
+      try {
+        const { data } = await client.rpc("mts_compute_daily_pin");
+        const el = document.getElementById("kds-daily-code");
+        if (data && el) {
+          window._kdsRealPin = data;
+          window._kdsPinVisible = false;
+          el.textContent = "•••• (Show)";
           el.style.cursor = "pointer";
           el.onclick = () => {
             window._kdsPinVisible = !window._kdsPinVisible;
             el.textContent = window._kdsPinVisible ? window._kdsRealPin : "•••• (Show)";
           };
         }
-          }
-        } catch (e) { console.warn(e); }
-        if (typeof loadKds === "function") loadKds();
-      } else {
-        if (typeof unlockAdmin === "function") {
-          try { unlockAdmin(); } catch (e) {}
-        }
-        if (typeof loadAdminData === "function") loadAdminData();
-        if (typeof loadDashboard === "function") loadDashboard();
-        if (typeof fetchOrders === "function") fetchOrders();
-      }
+      } catch (e) {}
+
+      if (typeof loadKds === "function") await loadKds();
+      if (typeof fetchOrders === "function") await fetchOrders();
     }
 
-    // Check existing session on page load
+    // Re-lock immediately if signed out or session expires
+    client.auth.onAuthStateChange((event, session) => {
+      if (!session) {
+        if (gate) gate.style.display = "flex";
+        document.querySelectorAll("main").forEach(m => m.classList.add("hidden"));
+      }
+    });
+
     const { data: { session } } = await client.auth.getSession();
     if (session) {
-      await onAuthenticated();
+      await unlockKitchen();
     }
 
     if (form) {
@@ -443,14 +432,14 @@
         e.preventDefault();
         errEl.classList.add("hidden");
         btn.disabled = true;
-        btn.textContent = "SIGNING IN...";
+        btn.textContent = "VERIFYING...";
 
         const email = document.getElementById("mts-auth-email").value.trim();
         const password = document.getElementById("mts-auth-pass").value;
-
         const { data, error } = await client.auth.signInWithPassword({ email, password });
+
         btn.disabled = false;
-        btn.textContent = "UNLOCK PORTAL";
+        btn.textContent = "UNLOCK KITCHEN DISPLAY";
 
         if (error) {
           errEl.textContent = error.message;
@@ -458,7 +447,7 @@
           return;
         }
         if (data && data.session) {
-          await onAuthenticated();
+          await unlockKitchen();
         }
       });
     }
