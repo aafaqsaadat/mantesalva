@@ -388,6 +388,8 @@
     const client = (typeof kdsDb !== "undefined" ? kdsDb :
                    (typeof mtsDb !== "undefined" ? mtsDb :
                     window.supabase.createClient(SB_URL, SB_KEY)));
+    if (typeof kdsDb !== "undefined") window._mtsAuthClient = kdsDb;
+    if (typeof mtsDb !== "undefined") window._mtsAuthClient = mtsDb;
     window._mtsAuthClient = client;
 
     async function unlockKitchen() {
@@ -495,5 +497,13 @@
       }, 400);
     })();
     </script>
+
+<script>
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    console.log("[KDS Click]", btn.textContent.trim(), "onclick=", btn.getAttribute("onclick"));
+  }, true);
+</script>
 </body>
 </html>
