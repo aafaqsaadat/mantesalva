@@ -403,34 +403,90 @@
     }
   </script>
 
+
 <script>
   (async () => {
-    const db = typeof adminDb !== "undefined" ? adminDb : (typeof mtsDb !== "undefined" ? mtsDb : null);
-    if (!db) return;
+    const SB_URL = "https://nqrocveoczivnzlpsifu.supabase.co";
+    const SB_KEY = "sb_publishable_1UQks8sjDytCkwJFcilzTw_mO9ngnFh";
     const gate = document.getElementById("mts-auth-gate");
-    const oldPinModal = document.getElementById("pin-modal") || document.getElementById("login-modal");
-    if (oldPinModal) oldPinModal.style.display = "none";
+    const form = document.getElementById("mts-auth-form");
+    const errEl = document.getElementById("mts-auth-err");
+    const btn = document.getElementById("mts-auth-btn");
 
-    const { data: { session } } = await db.auth.getSession();
-    if (session) {
-      gate.classList.add("hidden");
-    }
-    document.getElementById("mts-auth-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("mts-auth-err");
-      errEl.classList.add("hidden");
-      const email = document.getElementById("mts-auth-email").value.trim();
-      const password = document.getElementById("mts-auth-pass").value;
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) {
-        errEl.textContent = error.message;
+    if (!window.supabase || !SB_URL || !SB_KEY) {
+      if (errEl) {
+        errEl.textContent = "Supabase SDK or config missing on page.";
         errEl.classList.remove("hidden");
-      } else {
-        gate.classList.add("hidden");
-        if (typeof loadDashboard === "function") loadDashboard();
-        else location.reload();
       }
-    });
+      return;
+    }
+
+    // Reuse existing client if accessible, otherwise create dedicated auth client
+    const client = (typeof adminDb !== "undefined" ? adminDb :
+                   (typeof kdsDb !== "undefined" ? kdsDb :
+                   (typeof mtsDb !== "undefined" ? mtsDb :
+                    window.supabase.createClient(SB_URL, SB_KEY))));
+    window._mtsAuthClient = client;
+
+    async function onAuthenticated() {
+      if (gate) gate.style.display = "none";
+      // Hide any legacy lock overlay if still present
+      document.querySelectorAll('[id*="lock"], [id*="pin"]').forEach(el => {
+        if (el.id !== "kds-daily-code" && el.classList.contains("fixed")) {
+          el.style.display = "none";
+        }
+      });
+
+      if ("admin.html" === "kitchen.html") {
+        try {
+          const { data } = await client.rpc("mts_compute_daily_pin");
+          if (data) {
+            window._kdsRealPin = data;
+            const el = document.getElementById("kds-daily-code");
+            if (el) el.textContent = window._kdsPinVisible ? data : "••••";
+          }
+        } catch (e) { console.warn(e); }
+        if (typeof loadKds === "function") loadKds();
+      } else {
+        if (typeof unlockAdmin === "function") {
+          try { unlockAdmin(); } catch (e) {}
+        }
+        if (typeof loadAdminData === "function") loadAdminData();
+        if (typeof loadDashboard === "function") loadDashboard();
+        if (typeof fetchOrders === "function") fetchOrders();
+      }
+    }
+
+    // Check existing session on page load
+    const { data: { session } } = await client.auth.getSession();
+    if (session) {
+      await onAuthenticated();
+    }
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "SIGNING IN...";
+
+        const email = document.getElementById("mts-auth-email").value.trim();
+        const password = document.getElementById("mts-auth-pass").value;
+
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        btn.disabled = false;
+        btn.textContent = "UNLOCK PORTAL";
+
+        if (error) {
+          errEl.textContent = error.message;
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (data && data.session) {
+          await onAuthenticated();
+        }
+      });
+    }
   })();
 </script>
 </body>
