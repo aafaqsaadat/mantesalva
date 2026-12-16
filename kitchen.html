@@ -410,8 +410,16 @@
         }
       } catch (e) {}
 
-      if (typeof loadKds === "function") await loadKds();
-      if (typeof fetchOrders === "function") await fetchOrders();
+      // Run all data-fetching/sync functions in kitchen.html automatically upon login
+      const candidateFns = ['autoUnlockSound', 'enableSound', 'playBeep', 'updateOrderStatus', 'completeCall', 'loadBoard', 'unlockKitchen'];
+      for (const fnName of candidateFns) {
+        if (/load|fetch|sync|refresh|init|render|kds/i.test(fnName) && typeof window[fnName] === "function") {
+          try { await window[fnName](); } catch (e) { console.warn(fnName, e); }
+        }
+      }
+      // Also click the Sync/Refresh button programmatically if its handler is scoped locally
+      const syncBtn = Array.from(document.querySelectorAll("button")).find(b => /sync|refresh/i.test(b.textContent || ""));
+      if (syncBtn) syncBtn.click();
     }
 
     // Re-lock immediately if signed out or session expires
