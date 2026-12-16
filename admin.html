@@ -474,5 +474,167 @@
     }
   })();
 </script>
+
+<script>
+  (function initLiveFloorGrid() {
+    let sessionsMap = {};
+
+    function formatDuration(isoStart) {
+      if (!isoStart) return "00m 00s";
+      const diffSec = Math.max(0, Math.floor((Date.now() - new Date(isoStart).getTime()) / 1000));
+      const hrs = Math.floor(diffSec / 3600);
+      const mins = Math.floor((diffSec % 3600) / 60);
+      const secs = diffSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return hrs > 0 ? `${hrs}h ${pad(mins)}m ${pad(secs)}s` : `${pad(mins)}m ${pad(secs)}s`;
+    }
+
+    function ensureContainer() {
+      let wrap = document.getElementById("mts-floor-section");
+      if (wrap) return wrap;
+      wrap = document.createElement("section");
+      wrap.id = "mts-floor-section";
+      wrap.className = "max-w-7xl mx-auto px-4 sm:px-6 mt-6 mb-8";
+      wrap.innerHTML = `
+        <div class="rounded-2xl border border-[#D5B36A]/35 bg-[#0F0C09]/95 p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Live Floor Telemetry</p>
+              <h2 class="text-base font-semibold text-[#F5EFE6]">Table Occupancy & Dwell Time</h2>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span id="mts-occ-count" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-semibold">0 Occupied</span>
+              <span id="mts-free-count" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-semibold">15 Free</span>
+            </div>
+          </div>
+          <div id="mts-floor-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+        </div>
+      `;
+      const mainEl = document.querySelector("main") || document.body;
+      mainEl.insertBefore(wrap, mainEl.firstChild);
+      return wrap;
+    }
+
+    function renderFloor() {
+      const client = window._mtsAuthClient;
+      if (!client) return;
+      ensureContainer();
+
+      const grid = document.getElementById("mts-floor-grid");
+      if (!grid) return;
+
+      let occ = 0;
+      let cardsHtml = "";
+
+      for (let i = 1; i <= 15; i++) {
+        const tNo = String(i).padStart(2, "0");
+        const row = sessionsMap[tNo] || { table_no: tNo, is_occupied: false };
+        const isOcc = Boolean(row.is_occupied);
+        if (isOcc) occ++;
+
+        const elapsedMin = isOcc && row.seated_at
+          ? Math.floor((Date.now() - new Date(row.seated_at).getTime()) / 60000)
+          : 0;
+        const isLongStay = elapsedMin >= 60;
+        const esc = window.mtsEscapeHtml || ((s) => String(s ?? ""));
+
+        cardsHtml += `
+          <div class="rounded-xl border ${isOcc ? (isLongStay ? "border-red-400/60 bg-red-950/20" : "border-[#D5B36A]/55 bg-[#17120D]") : "border-emerald-500/25 bg-[#070605]/80"} p-3 flex flex-col justify-between transition">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold tracking-wider text-[#F5EFE6]">T-${tNo}</span>
+              <span class="text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full font-bold ${isOcc ? "bg-amber-400/20 text-amber-300" : "bg-emerald-500/15 text-emerald-300"}">
+                ${isOcc ? "Occupied" : "Free"}
+              </span>
+            </div>
+            <div class="my-2 min-h-[38px]">
+              ${isOcc ? `
+                <p class="text-[11px] text-[#F5EFE6]/85 truncate">${esc(row.guest_name || "Dine-In Guest")}</p>
+                <p data-seated-at="${esc(row.seated_at || "")}" class="mts-dwell-timer font-mono text-xs font-bold mt-0.5 ${isLongStay ? "text-red-400" : "text-[#D5B36A]"}">
+                  ${formatDuration(row.seated_at)}
+                </p>
+              ` : `
+                <p class="text-[11px] text-[#F5EFE6]/40 mt-2">Available for seating</p>
+              `}
+            </div>
+            ${isOcc ? `
+              <button onclick="window.mtsFreeTable('${tNo}')" class="w-full py-1.5 rounded-lg border border-[#D5B36A]/40 text-[10px] uppercase tracking-wider text-[#D5B36A] hover:bg-[#D5B36A] hover:text-[#070605] font-semibold transition cursor-pointer">
+                Mark Free
+              </button>
+            ` : `
+              <button onclick="window.mtsSeatTable('${tNo}')" class="w-full py-1.5 rounded-lg border border-[#F5EFE6]/15 text-[10px] uppercase tracking-wider text-[#F5EFE6]/55 hover:border-[#D5B36A]/40 hover:text-[#D5B36A] transition cursor-pointer">
+                Seat Walk-In
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = cardsHtml;
+      document.getElementById("mts-occ-count").textContent = `${occ} Occupied`;
+      document.getElementById("mts-free-count").textContent = `${15 - occ} Free`;
+    }
+
+    window.mtsFreeTable = async function(tNo) {
+      const client = window._mtsAuthClient;
+      if (!client) return;
+      await client.from("table_sessions").update({
+        is_occupied: false,
+        seated_at: null,
+        guest_name: null,
+        active_orders: 0,
+        updated_at: new Date().toISOString()
+      }).eq("table_no", tNo);
+      await fetchSessions();
+    };
+
+    window.mtsSeatTable = async function(tNo) {
+      const client = window._mtsAuthClient;
+      if (!client) return;
+      await client.from("table_sessions").upsert({
+        table_no: tNo,
+        is_occupied: true,
+        seated_at: new Date().toISOString(),
+        guest_name: "Walk-In Guest",
+        active_orders: 0,
+        updated_at: new Date().toISOString()
+      });
+      await fetchSessions();
+    };
+
+    async function fetchSessions() {
+      const client = window._mtsAuthClient;
+      if (!client) return;
+      const { data: { session } } = await client.auth.getSession();
+      if (!session) return;
+      const { data } = await client.from("table_sessions").select("*").order("table_no");
+      if (data) {
+        sessionsMap = {};
+        data.forEach(r => { sessionsMap[r.table_no] = r; });
+        renderFloor();
+      }
+    }
+
+    // Tick live dwell timers every second without re-fetching DB
+    setInterval(() => {
+      document.querySelectorAll(".mts-dwell-timer").forEach(el => {
+        const ts = el.getAttribute("data-seated-at");
+        if (ts) el.textContent = formatDuration(ts);
+      });
+    }, 1000);
+
+    // Poll & subscribe once authenticated
+    const bootCheck = setInterval(async () => {
+      const client = window._mtsAuthClient;
+      if (!client) return;
+      const { data: { session } } = await client.auth.getSession();
+      if (!session) return;
+      clearInterval(bootCheck);
+      await fetchSessions();
+      client.channel("admin-table-sessions")
+        .on("postgres_changes", { event: "*", schema: "public", table: "table_sessions" }, () => fetchSessions())
+        .subscribe();
+    }, 600);
+  })();
+</script>
 </body>
 </html>
