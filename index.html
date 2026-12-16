@@ -1759,7 +1759,7 @@
     mtsUpdateDockBadge();
     const savedCode = localStorage.getItem("mts_active_order_code");
     if (savedCode) {
-      const { data } = await mtsDb.from("orders").select("*").eq("order_code", savedCode).maybeSingle();
+      const { data } = await mtsDb.rpc("mts_track_order", { p_order_code: savedCode });
       if (data && data.status !== "Served" && data.status !== "Cancelled") {
         mtsRenderTracker(data);
         mtsSubscribeOrder(savedCode);
