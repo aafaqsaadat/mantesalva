@@ -703,7 +703,7 @@ async function triggerDailyDigest() {
     if (res.ok && data.ok) {
       btn.innerHTML = `<span>✅ Sent (₹${Number(data.totalRevenue || 0).toLocaleString('en-IN')})</span>`;
     } else {
-      btn.innerHTML = `<span>❌ ${data.error || res.status}</span>`;
+      const errMsg = typeof data.error === 'object' ? JSON.stringify(data.error) : (data.error || res.status); btn.innerHTML = `<span>❌ ${errMsg}</span>`;
       console.error('Digest error:', data);
     }
   } catch (e) {
