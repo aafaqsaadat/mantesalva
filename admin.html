@@ -77,7 +77,7 @@
       .replace(/'/g, "&#39;");
   };
 </script>
-<div id="mts-auth-gate" class="fixed inset-0 z-[9999] bg-[#070605]/98 backdrop-blur-md flex items-center justify-center p-4">
+<div id="mts-auth-gate" class="fixed inset-0 z-[9999] bg-[#070605] flex items-center justify-center p-4">
   <div class="w-full max-w-sm rounded-2xl border border-[#D5B36A]/45 bg-[#0F0C09] p-6 text-[#F5EFE6] shadow-2xl">
     <p class="text-[10px] uppercase tracking-[0.25em] text-[#D5B36A]">Mann té Salva • Restricted</p>
     <h2 class="text-lg font-semibold text-[#F5EFE6] mt-1">Staff & Owner Sign In</h2>
@@ -100,6 +100,9 @@
     </form>
   </div>
 </div>
+
+
+
 
 
   <!-- Luxury PIN Lock Screen -->
@@ -404,6 +407,7 @@
   </script>
 
 
+
 <script>
   (async () => {
     const SB_URL = "https://nqrocveoczivnzlpsifu.supabase.co";
@@ -413,55 +417,37 @@
     const errEl = document.getElementById("mts-auth-err");
     const btn = document.getElementById("mts-auth-btn");
 
-    if (!window.supabase || !SB_URL || !SB_KEY) {
-      if (errEl) {
-        errEl.textContent = "Supabase SDK or config missing on page.";
-        errEl.classList.remove("hidden");
-      }
-      return;
-    }
-
-    // Reuse existing client if accessible, otherwise create dedicated auth client
     const client = (typeof adminDb !== "undefined" ? adminDb :
-                   (typeof kdsDb !== "undefined" ? kdsDb :
                    (typeof mtsDb !== "undefined" ? mtsDb :
-                    window.supabase.createClient(SB_URL, SB_KEY))));
+                    window.supabase.createClient(SB_URL, SB_KEY)));
     window._mtsAuthClient = client;
 
-    async function onAuthenticated() {
+    async function revealAdmin() {
       if (gate) gate.style.display = "none";
-      // Hide any legacy lock overlay if still present
-      document.querySelectorAll('[id*="lock"], [id*="pin"]').forEach(el => {
-        if (el.id !== "kds-daily-code" && el.classList.contains("fixed")) {
-          el.style.display = "none";
+      // Hide old PIN overlay by ID or by matching "SECURITY PASSCODE" text
+      const oldPin = document.getElementById("");
+      if (oldPin) oldPin.style.display = "none";
+      document.querySelectorAll("div").forEach(d => {
+        if (d.id !== "mts-auth-gate" && d.classList.contains("fixed") && d.textContent.includes("SECURITY PASSCODE")) {
+          d.style.display = "none";
         }
       });
-
-      if ("admin.html" === "kitchen.html") {
-        try {
-          const { data } = await client.rpc("mts_compute_daily_pin");
-          if (data) {
-            window._kdsRealPin = data;
-            const el = document.getElementById("kds-daily-code");
-            if (el) el.textContent = window._kdsPinVisible ? data : "••••";
-          }
-        } catch (e) { console.warn(e); }
-        if (typeof loadKds === "function") loadKds();
-      } else {
-        if (typeof unlockAdmin === "function") {
-          try { unlockAdmin(); } catch (e) {}
+      // Unhide main dashboard wrapper if hidden
+      const dash = document.getElementById("dashboard");
+      if (dash) dash.classList.remove("hidden");
+      document.querySelectorAll("main.hidden, div.hidden").forEach(el => {
+        if (el.id && /dash|content|suite|main|app/i.test(el.id)) el.classList.remove("hidden");
+      });
+      // Trigger data loader functions if defined
+      for (const fnName of ['unlockAdmin', 'subscribeRealtime', 'loadAnalytics', 'exportCSV']) {
+        if (/load|fetch|init|render|refresh/i.test(fnName) && typeof window[fnName] === "function") {
+          try { await window[fnName](); } catch (e) {}
         }
-        if (typeof loadAdminData === "function") loadAdminData();
-        if (typeof loadDashboard === "function") loadDashboard();
-        if (typeof fetchOrders === "function") fetchOrders();
       }
     }
 
-    // Check existing session on page load
     const { data: { session } } = await client.auth.getSession();
-    if (session) {
-      await onAuthenticated();
-    }
+    if (session) await revealAdmin();
 
     if (form) {
       form.addEventListener("submit", async (e) => {
@@ -469,22 +455,17 @@
         errEl.classList.add("hidden");
         btn.disabled = true;
         btn.textContent = "SIGNING IN...";
-
         const email = document.getElementById("mts-auth-email").value.trim();
         const password = document.getElementById("mts-auth-pass").value;
-
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         btn.disabled = false;
         btn.textContent = "UNLOCK PORTAL";
-
         if (error) {
           errEl.textContent = error.message;
           errEl.classList.remove("hidden");
           return;
         }
-        if (data && data.session) {
-          await onAuthenticated();
-        }
+        if (data && data.session) await revealAdmin();
       });
     }
   })();
