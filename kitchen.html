@@ -411,7 +411,14 @@
           if (data) {
             window._kdsRealPin = data;
             const el = document.getElementById("kds-daily-code");
-            if (el) el.textContent = window._kdsPinVisible ? data : "••••";
+            if (el) {
+          el.textContent = window._kdsPinVisible ? data : "•••• (Show)";
+          el.style.cursor = "pointer";
+          el.onclick = () => {
+            window._kdsPinVisible = !window._kdsPinVisible;
+            el.textContent = window._kdsPinVisible ? window._kdsRealPin : "•••• (Show)";
+          };
+        }
           }
         } catch (e) { console.warn(e); }
         if (typeof loadKds === "function") loadKds();
