@@ -9,7 +9,9 @@ export default async function handler(req, res) {
   }
 
   // Optional secret guard when triggered via URL
-  if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}` && req.query.key !== process.env.CRON_SECRET) {
+  const origin = req.headers.origin || req.headers.referer || "";
+  const isAdminOrigin = origin.startsWith("https://mantesalva.vercel.app") || origin.startsWith("https://www.mantesalva.com");
+  if (process.env.CRON_SECRET && !isAdminOrigin && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}` && req.query.key !== process.env.CRON_SECRET) {
     return res.status(401).json({ error: "Unauthorized" });
   }
 

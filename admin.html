@@ -74,6 +74,7 @@
 <script>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init("phc_xjPgxwdxK6uULEh98iiqkFPBb8LxGzNaPmqL9Lfs8AB8", {
+        disable_session_recording: true,
     api_host: "https://eu.i.posthog.com",
     person_profiles: "identified_only",
     mask_all_text: false,
@@ -683,5 +684,34 @@
       }, 400);
     })();
     </script>
+
+<!-- Daily Digest Quick Trigger -->
+<div id="digest-widget" style="position:fixed;bottom:20px;right:20px;z-index:9999;">
+  <button id="send-digest-btn" onclick="triggerDailyDigest()" style="background:#070605;color:#d4af37;border:1px solid #d4af37;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,0.45);display:flex;align-items:center;gap:8px;">
+    <span>📧 Email Today's Summary</span>
+  </button>
+</div>
+<script>
+async function triggerDailyDigest() {
+  const btn = document.getElementById('send-digest-btn');
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳ Sending Report...</span>';
+  try {
+    const res = await fetch('/api/daily-digest', { method: 'POST' });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      btn.innerHTML = `<span>✅ Sent (₹${Number(data.totalRevenue || 0).toLocaleString('en-IN')})</span>`;
+    } else {
+      btn.innerHTML = '<span>❌ Failed — Check Logs</span>';
+      console.error('Digest error:', data);
+    }
+  } catch (e) {
+    btn.innerHTML = '<span>❌ Network Error</span>';
+  }
+  setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 4000);
+}
+</script>
+
 </body>
 </html>
