@@ -177,7 +177,15 @@
       background-size: 100% 100%, 180px 180px;
       background-position: center, center;
     }
-  </style>
+  @media (prefers-reduced-motion: reduce) {
+  #mts-welcome-splash,
+  .mts-welcome-emblem {
+    display: none !important;
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+</style>
 <script src="https://js-de.sentry-cdn.com/58daf56ab4f7698cc9d9b2e5ce70f3c8.min.js" crossorigin="anonymous"></script>
 
 <!-- PostHog Analytics (PII-Masked) -->
@@ -194,10 +202,11 @@
 </head>
 <body class="bg-[#070605] text-[#F5F0E6] antialiased selection:bg-[#D5B36A] selection:text-black pb-24">
   <!-- RESTAURANT LOGO WELCOME INTRO (TRANSLUCENT GIRIH TILE WATERMARK + AUTO-MERGE) -->
-  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 975ms ease-out;" class="mts-girih-splash-bg fixed inset-0 z-[100] overflow-hidden flex flex-col items-center justify-center px-6 select-none pointer-events-none">
+  <div id="mts-welcome-splash" aria-hidden="true" style="transition: opacity 250ms ease-out;" class="mts-girih-splash-bg fixed inset-0 z-[100] overflow-hidden flex flex-col items-center justify-center px-6 select-none pointer-events-none">
     <div class="relative z-10 flex flex-col items-center text-center">
       <!-- Radial Gold Ambient Glow -->
       <div class="absolute -inset-12 rounded-full bg-[#D5B36A]/15 blur-2xl pointer-events-none"></div>
+
 
       <!-- Geometric 8-Point Gold Emblem -->
       <svg viewBox="0 0 100 100" class="mts-welcome-emblem w-24 h-24 sm:w-28 sm:h-28 mb-5" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1186,10 +1195,14 @@
     (function() {
       const splash = document.getElementById('mts-welcome-splash');
       if (!splash) return;
+      if (navigator.webdriver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        splash.remove();
+        return;
+      }
       setTimeout(() => {
         splash.style.opacity = '0';
-        setTimeout(() => { splash.remove(); }, 1020);
-      }, 1725);
+        setTimeout(() => { splash.remove(); }, 400);
+      }, 900);
     })();
 
     // INIT
