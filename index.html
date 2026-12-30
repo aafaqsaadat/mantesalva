@@ -269,7 +269,10 @@
   <!-- SECTION 1: HERO (MOBILE-RESPONSIVE) -->
   <section id="home" class="khatamband-bg relative md:min-h-[88vh] w-full overflow-hidden bg-[#070504] flex flex-col md:flex-row md:items-center pt-16 sm:pt-20">
     <!-- Desktop Background Image -->
-    <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="hidden md:block absolute inset-0 w-full h-full object-cover object-[70%_center] select-none pointer-events-none z-0" />
+    <picture class="hidden md:block absolute inset-0 w-full h-full select-none pointer-events-none z-0">
+      <source srcset="./burger-closed-desktop.webp" type="image/webp">
+      <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" width="1200" height="800" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover object-[70%_center]" />
+    </picture>
     <div class="hidden md:block absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-[#070504] via-[#070504]/90 to-transparent pointer-events-none z-10"></div>
     <div class="hidden md:block absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070605] to-transparent pointer-events-none z-10"></div>
 
@@ -310,7 +313,10 @@
     <!-- Mobile Framed Hero Visual (Zero Cropping on 360px-430px Phones) -->
     <div class="md:hidden relative w-full h-56 sm:h-72 overflow-hidden mt-1">
       <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#070504] to-transparent z-10"></div>
-      <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" class="w-full h-full object-cover object-[66%_center]" />
+      <picture class="w-full h-full block">
+        <source srcset="./burger-closed-mobile.webp" type="image/webp">
+        <img src="./burger-closed.png" alt="Mann té Salva Flame-Grilled Signature" width="800" height="600" loading="eager" fetchpriority="high" decoding="sync" class="w-full h-full object-cover object-[66%_center]" />
+      </picture>
       <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#070605] to-transparent z-10"></div>
     </div>
   </section>
@@ -1590,7 +1596,7 @@
   }
 
   document.addEventListener("click", () => setTimeout(mtsUpdateDockBadge, 80));
-  setInterval(mtsUpdateDockBadge, 1000);
+  setInterval(() => { if (!document.hidden) mtsUpdateDockBadge(); }, 2500);
 
   document.addEventListener("click", function(e) {
     const target = e.target.closest("button, a");
