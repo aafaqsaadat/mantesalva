@@ -1,0 +1,23 @@
+{
+  "name": "mantesalva",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aafaqsaadat/mantesalva.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aafaqsaadat/mantesalva/issues"
+  },
+  "homepage": "https://github.com/aafaqsaadat/mantesalva#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
