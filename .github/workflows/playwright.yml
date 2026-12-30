@@ -18,12 +18,14 @@ jobs:
           node-version: lts/*
       - name: Install dependencies
         run: npm ci
+      - name: Run unit tests
+        run: npm run test:unit
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run Playwright tests
         env:
           BASE_URL: https://mantesalva.vercel.app
-        run: npx playwright test tests/mantesalva.spec.js --project=chromium --workers=1
+        run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: always()
         with:
